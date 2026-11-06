@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>রাজশাহী বিশ্ববিদ্যালয় সিএসই ২য় বর্ষ ১ম সেমিস্টার মাস্টারি হাব (ভার্সন ৩.০)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center font-bold text-xl shadow-md">
+          রাবি
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-white">
+            সিএসই ২য় বর্ষ ১ম সেমিস্টার মাস্টারি হাব (ভার্সন ৩.০)
+          </h1>
+          <p class="text-xs text-slate-400">সরাসরি পিডিএফ বইয়ের পৃষ্ঠা (#page), ইন-পেজ কোড, শর্ট নোট ও ৯০ দিনের ডেইলি ট্র্যাকার</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-1.5 flex items-center gap-3">
+          <div class="text-xs">
+            <span class="text-slate-400 block">সামগ্রিক অগ্রগতি</span>
+            <span id="headerProgressText" class="font-bold text-emerald-400 text-sm">০% সম্পন্ন</span>
+          </div>
+          <div class="w-24 h-2.5 bg-slate-700 rounded-full overflow-hidden">
+            <div id="headerProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button id="themeToggleBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold transition flex items-center gap-1.5 hover:bg-slate-700">
+          <span id="themeToggleIcon">☀️</span>
+          <span id="themeToggleText">লাইট থিম</span>
+        </button>
+
+        <button id="pdfExportBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-semibold transition flex items-center gap-1.5 hover:bg-emerald-500/30">
+          <span>🖨️ পিডিএফ রুটিন এক্সপোর্ট</span>
+        </button>
+
+        <button id="exportBtn" type="button" class="px-3 py-2 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition flex items-center gap-1.5 hover:bg-indigo-500/30">
+          <span>ব্যাকআপ ডাউনলোড</span>
+        </button>
+
+        <button id="resetProgressBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold transition hover:bg-rose-500/30">
+          রিসেট
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Navigation Tabs -->
+    <div class="max-w-7xl px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-slate-900/60">
+      <nav class="flex space-x-1 overflow-x-auto custom-scrollbar py-2" aria-label="প্রধান মেনু">
+        <button data-tab="dashboard" type="button" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap bg-indigo-600 text-white shadow">
+          📊 ড্যাশবোর্ড ও পিডিএফ বই লাইব্রেরি
+        </button>
+        <button data-tab="subjects" type="button" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          📚 বিষয়ভিত্তিক নোট, সূত্র, কোড ও পিডিএফ পৃষ্ঠা
+        </button>
+        <button data-tab="planner" type="button" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          📅 ৯০ দিনের ডেইলি রুটিন (ইউনিক লিংক ও ট্র্যাকার)
+        </button>
+        <button data-tab="qbank" type="button" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          ❓ মডেল প্রশ্নব্যাংক ও আসল রাবি প্রশ্ন সংরক্ষণাগার
+        </button>
+        <button data-tab="labs" type="button" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          🧪 ল্যাব কোডবুক ও সিমুলেশন গাইড (২৮টি ল্যাব)
+        </button>
+        <button data-tab="calculator" type="button" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          🧮 রাবি গ্রেডিং ও উপস্থিতি ক্যালকুলেটর
+        </button>
+        <button data-tab="notes" type="button" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          📝 আমার স্টাডি নোটবুক ও টাইমার
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Toast Notification -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-2xl border border-emerald-400 text-sm font-medium flex items-center gap-2">
+      <span id="toastMessage">সংরক্ষিত হয়েছে!</span>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+        <h3 class="text-lg font-bold text-rose-400">আপনি কি নিশ্চিত?</h3>
+        <p class="text-sm text-slate-300">আপনার সংরক্ষিত সকল অগ্রগতি, রুটিন চেকমার্ক, প্রশ্নব্যাংক এবং নোট মুছে যাবে। আপনি কি রিসেট করতে চান?</p>
+        <div class="flex justify-end gap-3 pt-2">
+          <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-sm font-medium hover:bg-slate-700">বাতিল করুন</button>
+          <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-500">হ্যাঁ, রিসেট করুন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PDF Export Modal -->
+    <div id="pdfModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+        <h3 class="text-lg font-bold text-emerald-400">🖨️ পিডিএফ রুটিন ও গাইড এক্সপোর্ট</h3>
+        <p class="text-xs text-slate-300">আপনি কোন অংশটি পিডিএফ (PDF) হিসেবে সেভ বা প্রিন্ট করতে চান তা নির্বাচন করুন। প্রিন্ট উইন্ডো খুললে <strong>"Save as PDF"</strong> নির্বাচন করবেন।</p>
+        <div class="space-y-2 pt-1">
+          <button data-print-tab="planner" type="button" class="print-choice-btn w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-sm font-semibold text-white text-center hover:bg-slate-800">
+            📅 ৯০ দিনের ডেইলি মাস্টারি রুটিন পিডিএফ করুন
+          </button>
+          <button data-print-tab="subjects" type="button" class="print-choice-btn w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-sm font-semibold text-white text-center hover:bg-slate-800">
+            📚 বিষয়ভিত্তিক নোট, সূত্র ও কোড পিডিএফ করুন
+          </button>
+          <button data-print-tab="qbank" type="button" class="print-choice-btn w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-sm font-semibold text-white text-center hover:bg-slate-800">
+            ❓ প্রশ্নব্যাংক ও সাজেশন পিডিএফ করুন
+          </button>
+          <button data-print-tab="labs" type="button" class="print-choice-btn w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-sm font-semibold text-white text-center hover:bg-slate-800">
+            🧪 ৩টি ল্যাবের ২৮টি এক্সপেরিমেন্ট কোডবুক পিডিএফ করুন
+          </button>
+        </div>
+        <div class="flex justify-end pt-2">
+          <button id="closePdfModalBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold hover:bg-slate-700">বন্ধ করুন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel space-y-6">
+      <div class="hero-banner-gradient border border-indigo-500/30 rounded-2xl p-6 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+          <div class="lg:col-span-2 space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              ভার্সন ৩.০ • রাবি সিএসই ২য় বর্ষ ১ম সেমিস্টার
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white leading-tight">
+              ইন-পেজ শর্ট নোট, সরাসরি পিডিএফ বইয়ের পৃষ্ঠা (#page) ও রানযোগ্য C/Verilog কোডসহ পূর্ণাঙ্গ হাব
+            </h2>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              সকল বাগ সমাধান করে যুক্ত করা হয়েছে: (১) ক্লিক করলেই মূল পিডিএফ বইয়ের নির্দিষ্ট পৃষ্ঠায় (#page=N) ওপেন হওয়ার সুবিধা, (২) হাবের ভেতরেই প্রতিটি অধ্যায়ের গাণিতিক সূত্র, প্রমাণ ও রানযোগ্য C এবং Verilog কোড, (৩) ডিসক্রিট ম্যাথমেটিক্সের কাউন্টিং (Ch. 6) ও রিকারেন্স রিলেশন (Ch. 8), এবং (৪) ৯০ দিনের সম্পূর্ণ ট্র্যাকযোগ্য ইন্টারঅ্যাক্টিভ ডেইলি রুটিন!
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button data-goto="planner" type="button" class="goto-btn px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg transition">
+                🗓️ ৯০ দিনের ডেইলি প্ল্যান দেখুন
+              </button>
+              <button data-goto="subjects" type="button" class="goto-btn px-4 py-2.5 rounded-xl bg-slate-800 text-indigo-300 border border-indigo-500/30 font-semibold text-sm transition hover:bg-slate-700">
+                📖 বিষয়ভিত্তিক নোট ও সূত্র
+              </button>
+              <button data-goto="labs" type="button" class="goto-btn px-4 py-2.5 rounded-xl bg-slate-800 text-emerald-300 border border-emerald-500/40 font-semibold text-sm transition hover:bg-slate-700">
+                💻 ২৮টি ল্যাবের সম্পূর্ণ কোডবুক
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-center">
+              <div class="text-2xl font-bold text-indigo-400">৯টি কোর্স</div>
+              <div class="text-xs text-slate-400 mt-1">৩৪টি সম্পূর্ণ মডিউল</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-center">
+              <div class="text-2xl font-bold text-emerald-400">৮টি বই</div>
+              <div class="text-xs text-slate-400 mt-1">সরাসরি পৃষ্ঠা (#page) ওপেনার</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-center">
+              <div class="text-2xl font-bold text-amber-400">২৮টি ল্যাব</div>
+              <div class="text-xs text-slate-400 mt-1">C ও Verilog কোডবুক</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-center">
+              <div class="text-2xl font-bold text-purple-400">৯০ দিন</div>
+              <div class="text-xs text-slate-400 mt-1">দৈনিক টপিক ও রিসোর্স</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIRECT PDF PAGE OPENER -->
+      <div class="bg-slate-900 border border-amber-500/40 rounded-2xl p-6 space-y-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="text-lg font-bold text-amber-400">📕 মূল টেক্সটবই সরাসরি পৃষ্ঠা ওপেনার (Direct PDF Deep-Linker)</h3>
+            <p class="text-xs text-slate-300 mt-1">
+              নিচের যেকোনো বই নির্বাচন করে পৃষ্ঠা নম্বর লিখুন এবং বাটনে ক্লিক করুন, সরাসরি ওই পৃষ্ঠাটি ব্রাউজারে খুলে যাবে।
+            </p>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-950 p-2.5 rounded-xl border border-slate-700 flex-wrap">
+            <select id="quickPdfBookSelect" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+              <option value="https://www.banglabookshelf.com/computer/Bangla/All/1/Complete/Computer%20Programming%20(C)%20-%20by%20Tamim%20Shahriar%20Subeen.pdf">🇧🇩 সুবিনের সি প্রোগ্রামিং (বাংলা PDF)</option>
+              <option value="https://alignspace.it.com/CA/scribd/data-structures-schaum-outline-seymour-lipschutz.pdf">📘 সেমুর লিপশুলজ: Data Structures (PDF)</option>
+              <option value="https://dpvipracollege.in/wp-content/uploads/2023/01/Digital-Logic-Computer-Design.pdf">📙 মরিস মানো: Digital Logic Design (PDF)</option>
+              <option value="https://faculty.ksu.edu.sa/sites/default/files/mcgraw.hill_.discrete.mathematics.and_.its_.applications.7th.edition.jun_.2011_1.pdf">📗 কেনেথ রোজেন: Discrete Math (PDF)</option>
+              <option value="https://teachmint.storage.googleapis.com/public/224619601/StudyMaterial/35957954-ed0c-4c03-9772-f1b2a3dfc756.pdf">📓 ট্রেম্বলে ও মনোহর: Discrete Structures (PDF)</option>
+              <option value="https://ia801500.us.archive.org/33/items/DifferentialEquations3rdEditionShepleyL.Ross/Differential%20equations%203rd%20edition%20Shepley%20L.Ross.pdf">📐 শেপলি রস: Differential Equations (PDF)</option>
+              <option value="https://sistemas.fciencias.unam.mx/~misraim/Mood.pdf">📊 মুড ও গ্রেবিল: Theory of Statistics (PDF)</option>
+              <option value="https://thenaqvis5.files.wordpress.com/2015/09/chap006.pdf">💼 গ্যারিসন: Managerial Accounting (PDF)</option>
+              <option value="https://book.northwind.ir/bookfiles/clean-code-a-handbook-of-agile-software-craftsmanship/Clean.Code.A.Handbook.of.Agile.Software.Craftsmanship.pdf">💻 রবার্ট মার্টিন: Clean Code (PDF)</option>
+            </select>
+            <input id="quickPdfPageInput" type="number" min="1" value="75" placeholder="পৃষ্ঠা" class="w-16 px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white text-center">
+            <button id="openPdfPageBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold hover:bg-amber-500/30">
+              📕 পৃষ্ঠা খুলুন ↗
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Jump Links -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
+            <div class="font-bold text-indigo-400">১. ডাটা স্ট্রাকচার (লিপশুলজ)</div>
+            <div class="flex flex-wrap gap-1.5">
+              <a href="https://alignspace.it.com/CA/scribd/data-structures-schaum-outline-seymour-lipschutz.pdf#page=75" target="_blank" class="px-2 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25">Ch.4 Array (#75)</a>
+              <a href="https://alignspace.it.com/CA/scribd/data-structures-schaum-outline-seymour-lipschutz.pdf#page=121" target="_blank" class="px-2 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25">Ch.5 List (#121)</a>
+              <a href="https://alignspace.it.com/CA/scribd/data-structures-schaum-outline-seymour-lipschutz.pdf#page=170" target="_blank" class="px-2 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25">Ch.6 Stack/Queue (#170)</a>
+              <a href="https://alignspace.it.com/CA/scribd/data-structures-schaum-outline-seymour-lipschutz.pdf#page=220" target="_blank" class="px-2 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25">Ch.7 Tree (#220)</a>
+              <a href="https://alignspace.it.com/CA/scribd/data-structures-schaum-outline-seymour-lipschutz.pdf#page=275" target="_blank" class="px-2 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25">Ch.8 Graph (#275)</a>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
+            <div class="font-bold text-amber-400">২. ডিজিটাল ডিজাইন (মরিস মানো)</div>
+            <div class="flex flex-wrap gap-1.5">
+              <a href="https://dpvipracollege.in/wp-content/uploads/2023/01/Digital-Logic-Computer-Design.pdf#page=125" target="_blank" class="px-2 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25">Ch.4 Combinational (#125)</a>
+              <a href="https://dpvipracollege.in/wp-content/uploads/2023/01/Digital-Logic-Computer-Design.pdf#page=166" target="_blank" class="px-2 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25">Ch.5 CLA/BCD (#166)</a>
+              <a href="https://dpvipracollege.in/wp-content/uploads/2023/01/Digital-Logic-Computer-Design.pdf#page=202" target="_blank" class="px-2 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25">Ch.6 Sequential (#202)</a>
+              <a href="https://dpvipracollege.in/wp-content/uploads/2023/01/Digital-Logic-Computer-Design.pdf#page=254" target="_blank" class="px-2 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25">Ch.7 Counters/PLA (#254)</a>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
+            <div class="font-bold text-purple-400">৩. ডিসক্রিট ম্যাথ (রোজেন ও ট্রেম্বলে)</div>
+            <div class="flex flex-wrap gap-1.5">
+              <a href="https://faculty.ksu.edu.sa/sites/default/files/mcgraw.hill_.discrete.mathematics.and_.its_.applications.7th.edition.jun_.2011_1.pdf#page=22" target="_blank" class="px-2 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25">Ch.1 Logic (#22)</a>
+              <a href="https://teachmint.storage.googleapis.com/public/224619601/StudyMaterial/35957954-ed0c-4c03-9772-f1b2a3dfc756.pdf#page=60" target="_blank" class="px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25">FOPL/Clausal (#60)</a>
+              <a href="https://faculty.ksu.edu.sa/sites/default/files/mcgraw.hill_.discrete.mathematics.and_.its_.applications.7th.edition.jun_.2011_1.pdf#page=406" target="_blank" class="px-2 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25">Ch.6 Counting (#406)</a>
+              <a href="https://faculty.ksu.edu.sa/sites/default/files/mcgraw.hill_.discrete.mathematics.and_.its_.applications.7th.edition.jun_.2011_1.pdf#page=520" target="_blank" class="px-2 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25">Ch.8 Recurrence (#520)</a>
+              <a href="https://faculty.ksu.edu.sa/sites/default/files/mcgraw.hill_.discrete.mathematics.and_.its_.applications.7th.edition.jun_.2011_1.pdf#page=594" target="_blank" class="px-2 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25">Ch.9 POSET (#594)</a>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
+            <div class="font-bold text-emerald-400">৪. ম্যাথ, স্ট্যাট ও একাউন্টিং</div>
+            <div class="flex flex-wrap gap-1.5">
+              <a href="https://ia801500.us.archive.org/33/items/DifferentialEquations3rdEditionShepleyL.Ross/Differential%20equations%203rd%20edition%20Shepley%20L.Ross.pdf#page=38" target="_blank" class="px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25">ODE Ch.2 (#38)</a>
+              <a href="https://ia801500.us.archive.org/33/items/DifferentialEquations3rdEditionShepleyL.Ross/Differential%20equations%203rd%20edition%20Shepley%20L.Ross.pdf#page=122" target="_blank" class="px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25">Higher ODE (#122)</a>
+              <a href="https://sistemas.fciencias.unam.mx/~misraim/Mood.pdf#page=235" target="_blank" class="px-2 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25">Stat Ch.6 (#235)</a>
+              <a href="https://thenaqvis5.files.wordpress.com/2015/09/chap006.pdf#page=1" target="_blank" class="px-2 py-1 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25">CVP/BEP (#1)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Cards Grid -->
+      <div class="space-y-3">
+        <h3 class="text-lg font-bold text-white">সকল কোর্সের একনজরে তালিকা ও আপনার অগ্রগতি</h3>
+        <div id="dashboardCourseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SUBJECTS -->
+    <section id="tab-subjects" class="tab-panel hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">📚 বিষয়ভিত্তিক ইন-পেজ নোট, গাণিতিক সূত্র, কোড ও বইয়ের পৃষ্ঠা</h2>
+          <p class="text-xs text-slate-400">প্রতিটি অধ্যায়ের সূত্র, প্রমাণ, অ্যালগরিদম ও রানযোগ্য কোড হাবের ভেতরেই দেওয়া আছে।</p>
+        </div>
+        <div class="w-full sm:w-auto">
+          <input id="topicSearchInput" type="text" placeholder="যেকোনো টপিক, সূত্র বা কোড খুঁজুন..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100">
+        </div>
+      </div>
+
+      <div id="subjectSelectorPills" class="flex gap-2 overflow-x-auto custom-scrollbar pb-2"></div>
+      <div id="selectedCourseContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- SECTION 3: PLANNER -->
+    <section id="tab-planner" class="tab-panel hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-white">📅 ৯০ দিনের ডেইলি মাস্টারি রুটিন ও ট্র্যাকার</h2>
+            <p class="text-xs text-slate-400 mt-1">
+              প্রতিদিনের কার্ডে ক্লিকযোগ্য চেকবক্স রয়েছে যা সাথে সাথে অগ্রগতি আপডেট করে।
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap no-print">
+            <select id="weekFilterSelect" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-200">
+              <option value="all">সকল সপ্তাহ (১ম - ১৩শ সপ্তাহ)</option>
+              <option value="1">১ম সপ্তাহ: বেসিক ও পরিবেশ</option>
+              <option value="2">২য় সপ্তাহ: লজিক, অ্যারে ও সমীকরণ</option>
+              <option value="3">৩য় সপ্তাহ: স্ট্যাক, কিউ ও সার্কিট</option>
+              <option value="4">৪র্থ সপ্তাহ: রিকার্শন ও সিকোয়েন্সিয়াল</option>
+              <option value="5">৫ম সপ্তাহ: লিংকড লিস্ট ও POSET</option>
+              <option value="6">৬ষ্ঠ সপ্তাহ: ট্রি ও পয়েন্ট এস্টিমেশন</option>
+              <option value="7">৭ম সপ্তাহ: কাউন্টিং ও মেমোরি</option>
+              <option value="8">৮ম সপ্তাহ: গ্রাফ ও রিকারেন্স</option>
+              <option value="9">৯ম সপ্তাহ: MST ও মাল্টিভ্যারিয়েবল</option>
+              <option value="10">১০ম সপ্তাহ: ভেরিলগ ও অপটিমাইজেশন</option>
+              <option value="11">১১শ সপ্তাহ: ল্যাব ফাইনাল প্রস্তুতি</option>
+              <option value="12">১২শ সপ্তাহ: প্রশ্নব্যাংক ও মডেল টেস্ট</option>
+              <option value="13">১৩শ সপ্তাহ: চূড়ান্ত রিভিশন</option>
+            </select>
+            <button id="filterIncompleteDaysBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 text-xs font-semibold text-slate-200 border border-slate-700 transition hover:bg-slate-700">
+              শুধু অসমাপ্ত দিনগুলো
+            </button>
+            <button id="printRoutineDirectBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition">
+              🖨️ রুটিন প্রিন্ট / PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="text-sm font-medium text-slate-300">
+            ডেইলি প্ল্যান অগ্রগতি: <span id="plannerStatsText" class="text-indigo-400 font-bold">০ / ৯০ দিন সম্পন্ন</span>
+          </div>
+          <div class="w-full sm:w-64 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="plannerProgressBar" class="h-full bg-indigo-500 transition-all" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="dailyPlannerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- SECTION 4: QUESTION BANK -->
+    <section id="tab-qbank" class="tab-panel hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-white">❓ মডেল প্রশ্নব্যাংক ও আসল রাবি প্রশ্ন সংরক্ষণাগার</h2>
+            <p class="text-xs text-slate-400 mt-1">সিলেবাসভিত্তিক গুরুত্বপূর্ণ ব্রড প্রশ্ন এবং আপনার সংগৃহীত আসল প্রশ্ন যোগ করার ব্যবস্থা।</p>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap no-print">
+            <select id="qbankCourseSelect" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-200">
+              <option value="all">সকল কোর্স (৬টি তত্ত্বীয় বিষয়)</option>
+              <option value="CSE2121">সিএসই ২১২১: ডাটা স্ট্রাকচার</option>
+              <option value="CSE2111">সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন</option>
+              <option value="CSE2131">সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স</option>
+              <option value="MATH2131">ম্যাথ ২১৩১: ODE & অপটিমাইজেশন</option>
+              <option value="STAT2111">স্ট্যাট ২১১১: থিওরি অব স্ট্যাটিস্টিকস</option>
+              <option value="ACCO2111">এসিসিও ২১১১: ইন্ডাস্ট্রিয়াল ম্যানেজমেন্ট ও একাউন্টিং</option>
+            </select>
+            <button id="printQbankDirectBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition">
+              🖨️ প্রশ্নব্যাংক প্রিন্ট / PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Add Custom Question -->
+        <div class="bg-slate-950 border border-indigo-500/30 rounded-xl p-4 space-y-3 no-print">
+          <div class="text-xs font-bold text-indigo-400">➕ কলেজের সিনিয়র বা বিভাগ থেকে পাওয়া আসল রাবি প্রশ্ন এখানে যোগ করুন:</div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
+            <select id="customQCourse" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+              <option value="CSE2121">সিএসই ২১২১: ডাটা স্ট্রাকচার</option>
+              <option value="CSE2111">সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন</option>
+              <option value="CSE2131">সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স</option>
+              <option value="MATH2131">ম্যাথ ২১৩১: ODE & অপটিমাইজেশন</option>
+              <option value="STAT2111">স্ট্যাট ২১১১: থিওরি অব স্ট্যাটিস্টিকস</option>
+              <option value="ACCO2111">এসিসিও ২১১১: ম্যানেজমেন্ট ও একাউন্টিং</option>
+            </select>
+            <input id="customQYear" type="text" placeholder="সাল ও প্রশ্ন নং (যেমন: রাবি ২০২৩ - প্রশ্ন ২ক)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+            <input id="customQText" type="text" placeholder="প্রশ্নটি লিখুন..." class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+            <button id="addCustomQBtn" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+              ➕ সংরক্ষণ করুন
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="text-sm font-medium text-slate-300">
+            প্রশ্নব্যাংক অনুশীলন অগ্রগতি: <span id="qbankStatsText" class="text-emerald-400 font-bold">০ / ০ প্রশ্ন সম্পন্ন</span>
+          </div>
+          <div class="w-full sm:w-64 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="qbankProgressBar" class="h-full bg-emerald-500 transition-all" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="qbankContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- SECTION 5: LABS -->
+    <section id="tab-labs" class="tab-panel hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2">
+        <h2 class="text-xl font-bold text-white">🧪 ৩টি ল্যাব কোর্সের ২৮টি এক্সপেরিমেন্টের কোডবুক ও গাইড</h2>
+        <p class="text-xs text-slate-400">
+          প্রতিটি এক্সপেরিমেন্টের রানযোগ্য C কোড, Verilog কোড ও পিনআউট দেওয়া আছে। "📋 কোড কপি" বাটনে ক্লিক করে সরাসরি কম্পাইলারে পেস্ট করতে পারবেন।
+        </p>
+      </div>
+
+      <div id="labsContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- SECTION 6: CALCULATOR -->
+    <section id="tab-calculator" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+          <h3 class="text-lg font-bold text-indigo-400">📊 রাবি উপস্থিতি (অ্যাটেনডেন্স) নম্বর ও যোগ্যতা ক্যালকুলেটর</h3>
+          <p class="text-xs text-slate-400">
+            রাজশাহী বিশ্ববিদ্যালয়ের অর্ডিন্যান্স ৬.২.৪ ও ১৩ ধারা অনুযায়ী অনুষ্ঠিত ও উপস্থিত ক্লাসের সংখ্যা দিয়ে প্রাপ্ত নম্বর ও যোগ্যতা যাচাই করুন।
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">কোর্সের পূর্ণমান</label>
+              <select id="attCourseMarks" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                <option value="75">৭৫ নম্বর (উপস্থিতি ৭.৫)</option>
+                <option value="50">৫০ নম্বর (উপস্থিতি ৫.০)</option>
+                <option value="25">২৫ নম্বর (উপস্থিতি ২.৫)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">মোট অনুষ্ঠিত ক্লাস</label>
+              <input id="attTotalClasses" type="number" min="1" value="42" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">উপস্থিত ক্লাস</label>
+              <input id="attAttendedClasses" type="number" min="0" value="38" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+            </div>
+          </div>
+          <button id="calcAttendanceBtn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition">
+            উপস্থিতির নম্বর ও স্ট্যাটাস হিসাব করুন
+          </button>
+          <div id="attResultBox" class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2 text-sm"></div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-emerald-400">🎓 ২য় বর্ষ ১ম সেমিস্টার এসজিপিএ (SGPA) সিমুলেটর</h3>
+              <p class="text-xs text-slate-400">প্রতিটি কোর্সে প্রত্যাশিত শতকরা নম্বর (%) বসিয়ে সেমিস্টার জিপিএ হিসাব করুন (মোট ১৯ ক্রেডিট)</p>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-400">প্রাক্কলিত এসজিপিএ</div>
+              <div id="sgpaDisplayValue" class="text-2xl font-bold text-emerald-400">৪.০০০</div>
+            </div>
+          </div>
+          <div id="sgpaCoursesInputs" class="space-y-2.5 max-h-80 overflow-y-auto custom-scrollbar pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: NOTES & TIMER -->
+    <section id="tab-notes" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="text-lg font-bold text-purple-400">⏱️ ডিপ স্টাডি পোমোডোরো টাইমার</h3>
+            <p class="text-xs text-slate-400">মনোযোগ ধরে পড়ার জন্য ফোকাস সেশন চালু করুন।</p>
+          </div>
+          <div class="py-6 text-center space-y-3 bg-slate-950 rounded-2xl border border-slate-800">
+            <div class="text-xs font-semibold tracking-wider text-indigo-400">ফোকাস স্টাডি সেশন</div>
+            <div id="timerDisplay" class="text-5xl font-extrabold text-white tracking-wider">২৫:০০</div>
+            <div class="flex justify-center gap-2 pt-2">
+              <button data-mins="25" type="button" class="timer-preset px-3 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 hover:bg-slate-700">২৫ মিনিট</button>
+              <button data-mins="50" type="button" class="timer-preset px-3 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 hover:bg-slate-700">৫০ মিনিট</button>
+              <button data-mins="5" type="button" class="timer-preset px-3 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 hover:bg-slate-700">৫ মি. বিরতি</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button id="timerStartPauseBtn" type="button" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+              শুরু করুন
+            </button>
+            <button id="timerResetBtn" type="button" class="py-2.5 rounded-xl bg-slate-800 text-slate-200 font-semibold text-sm transition hover:bg-slate-700">
+              রিসেট
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">📝 বিষয়ভিত্তিক পার্সোনাল স্টাডি নোটবুক</h3>
+              <p class="text-xs text-slate-400">প্রতিটি বিষয়ের গুরুত্বপূর্ণ নোট বা সূত্র লিখে রাখুন (ব্রাউজারে সেভ থাকবে)</p>
+            </div>
+            <select id="noteCourseSelect" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"></select>
+          </div>
+          <textarea id="courseNoteTextarea" rows="8" placeholder="এখানে আপনার নোট, গুরুত্বপূর্ণ সূত্র বা ক্লাস টেস্টের তথ্য লিখে রাখুন..." class="w-full p-4 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 leading-relaxed"></textarea>
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-emerald-400">স্বয়ংক্রিয়ভাবে সংরক্ষিত হচ্ছে</span>
+            <button id="saveNoteManualBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+              নোট সংরক্ষণ করুন
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
