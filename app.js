@@ -247,7 +247,11 @@ function renderSubjectsTab() {
           <span>🔗 ${r.type}:</span>
           <span class="text-white underline">${r.name} ↗</span>
         </a>
-      `).join("");
+      `).concat([
+        `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(m.title + ' ' + course.title)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-slate-600 text-xs font-medium text-slate-400 hover:text-white transition" title="ইউটিউবে আরও ক্লাস খুঁজুন">
+          <span>🔍 আরও ক্লাস ↗</span>
+        </a>`
+      ]).join("");
 
       return `
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-lg">
@@ -339,11 +343,14 @@ function renderDailyPlanner() {
         </div>
 
         <div class="space-y-2 pt-2 border-t border-slate-800">
-          <div class="flex flex-wrap gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
             <a href="${d.pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold hover:bg-amber-500/30 transition">
               📕 পিডিএফ পৃষ্ঠা ↗
             </a>
             ${d.videoUrl ? `<a href="${d.videoUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-semibold hover:bg-rose-500/25 transition">▶️ ${d.videoName} ↗</a>` : ""}
+            <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(d.title + ' ' + (d.course || ''))}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-950 text-slate-400 hover:text-white border border-slate-800 text-xs font-medium hover:bg-slate-800 transition" title="ইউটিউবে আরও ক্লাস খুঁজুন">
+              🔍 আরও ক্লাস ↗
+            </a>
           </div>
 
           <label class="flex items-center justify-between p-2 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500/40 cursor-pointer transition">

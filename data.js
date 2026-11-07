@@ -1,14 +1,16 @@
 // ============================================================================
 // ১. পিডিএফ বুক কনস্ট্যান্টস
 // ============================================================================
-const PDF_LIPSCHUTZ = "https://alignspace.it.com/CA/scribd/data-structures-schaum-outline-seymour-lipschutz.pdf";
+const PDF_LIPSCHUTZ = "https://media.githubusercontent.com/media/rising-flare/books/main/CSE%203/Schaum%27s%20Outline%20of%20Theory%20and%20Problems%20of%20Data%20Structures%20-%20Seymour%20Lipschutz.pdf";
 const PDF_SUBEEN    = "https://www.banglabookshelf.com/computer/Bangla/All/1/Complete/Computer%20Programming%20(C)%20-%20by%20Tamim%20Shahriar%20Subeen.pdf";
 const PDF_MANO      = "https://dpvipracollege.in/wp-content/uploads/2023/01/Digital-Logic-Computer-Design.pdf";
 const PDF_ROSEN     = "https://faculty.ksu.edu.sa/sites/default/files/mcgraw.hill_.discrete.mathematics.and_.its_.applications.7th.edition.jun_.2011_1.pdf";
 const PDF_TREMBLAY  = "https://teachmint.storage.googleapis.com/public/224619601/StudyMaterial/35957954-ed0c-4c03-9772-f1b2a3dfc756.pdf";
 const PDF_ROSS      = "https://ia801500.us.archive.org/33/items/DifferentialEquations3rdEditionShepleyL.Ross/Differential%20equations%203rd%20edition%20Shepley%20L.Ross.pdf";
 const PDF_MOOD      = "https://sistemas.fciencias.unam.mx/~misraim/Mood.pdf";
-const PDF_GARRISON  = "https://thenaqvis5.files.wordpress.com/2015/09/chap006.pdf";
+const PDF_ACCOUNTING_MGR = "https://ia601800.us.archive.org/5/items/principles-of-accounting-volume-2-managerial-accounting/Principles%20of%20Accounting%2C%20Volume%202%20-%20Managerial%20Accounting.pdf";
+const PDF_ACCOUNTING_FIN = "https://ia601504.us.archive.org/11/items/principles-of-accounting-volume-1-financial-accounting/Principles%20of%20Accounting%2C%20Volume%201%20-%20Financial%20Accounting.pdf";
+const PDF_GARRISON  = PDF_ACCOUNTING_MGR;
 const PDF_CLEANCODE = "https://book.northwind.ir/bookfiles/clean-code-a-handbook-of-agile-software-craftsmanship/Clean.Code.A.Handbook.of.Agile.Software.Craftsmanship.pdf";
 
 // ============================================================================
@@ -62,7 +64,7 @@ LOC(A[J, K]) = Base(A) + w * [ (K - c1) * M + (J - r1) ]</code></pre>
         `,
         masterySteps: "লিপশুলজের পৃষ্ঠা ৭৫ খুলে Row-Major ও Column-Major-এর উদাহরণ খাতায় কষে ফেলুন।",
         resources: [
-          { type: "ভিডিও", name: "Array in C (Bangla)", url: "https://www.youtube.com/watch?v=e4ti2f21bf4" },
+          { type: "ভিডিও", name: "Array in C (Bangla) — Anisul Islam", url: "https://www.youtube.com/watch?v=LvSycgEeafE" },
           { type: "ভিডিও", name: "2D Array Address Calculation", url: "https://www.youtube.com/watch?v=BNA6Sb1wM8E" }
         ]
       },
@@ -220,7 +222,7 @@ for (int k = 0; k < n; k++)
           "বাইনারি সার্চ ট্রি (BST), হাফম্যান, গ্রাফ BFS/DFS ও হ্যাশ টেবিল"
         ],
         masterySteps: "ল্যাব ট্যাবে গিয়ে কোডগুলো কপি করে Code::Blocks-এ টেস্ট করুন।",
-        resources: [{ type: "ভিডিও", name: "C Programming Lab in Bangla", url: "https://www.youtube.com/watch?v=e4ti2f21bf4" }]
+        resources: [{ type: "ভিডিও", name: "C Programming Lab: Array Operations", url: "https://www.youtube.com/watch?v=-MPP3-3DwEQ" }]
       }
     ]
   },
@@ -286,7 +288,7 @@ T : Q(t+1) = T ⊕ Q</code></pre>
           </div>
         `,
         masterySteps: "এক্সাইটেশন টেবিল মুখস্থ করুন এবং JK দিয়ে Mod-6 কাউন্টার ডিজাইন করুন।",
-        resources: [{ type: "ভিডিও", name: "Flip-Flops & Counters", url: "https://www.youtube.com/watch?v=t2LZ1X2pN2c" }]
+        resources: [{ type: "ভিডিও", name: "Master-Slave JK Flip-Flop — Neso Academy", url: "https://www.youtube.com/watch?v=t2LZtaNck_g" }]
       },
       {
         id: "cse2111_m3",
@@ -302,7 +304,7 @@ T : Q(t+1) = T ⊕ Q</code></pre>
           "মেমোরি ও প্রোগ্রামেবল লজিক: RAM, ROM, PLA প্রোগ্রামিং টেবিল"
         ],
         masterySteps: "৪-বিট ইউনিভার্সাল শিফট রেজিস্টার ও PLA প্রোগ্রামিং টেবিল আঁকুন।",
-        resources: [{ type: "ভিডিও", name: "Registers & Counters", url: "https://www.youtube.com/watch?v=7Ok9b6_P2_A" }]
+        resources: [{ type: "ভিডিও", name: "Universal Shift Register — Neso Academy", url: "https://www.youtube.com/watch?v=AEGzpMlOsvc" }]
       },
       {
         id: "cse2111_m4",
@@ -391,7 +393,7 @@ T : Q(t+1) = T ⊕ Q</code></pre>
           </div>
         `,
         masterySteps: "ট্রেম্বলের বই থেকে PDNF/PCNF ও রেজোলিউশনের অংক প্র্যাকটিস করুন।",
-        resources: [{ type: "ভিডিও", name: "FOPL & Resolution (Gate Smashers)", url: "https://www.youtube.com/watch?v=pc36a131cCA" }]
+        resources: [{ type: "ভিডিও", name: "FOPL & Resolution Refutation", url: "https://www.youtube.com/watch?v=T6qxLCVnXbk" }]
       },
       {
         id: "cse2131_m2",
@@ -454,7 +456,7 @@ T : Q(t+1) = T ⊕ Q</code></pre>
           "Maximal, Minimal, LUB (Join), GLB (Meet) ও ল্যাটিস (Lattice)"
         ],
         masterySteps: "(D_36, |) বিভাজ্যতা রিলেশনের হ্যাস ডায়াগ্রাম এঁকে ল্যাটিস যাচাই করুন।",
-        resources: [{ type: "ভিডিও", name: "POSET & Lattice", url: "https://www.youtube.com/watch?v=qPtGlrb_s6I" }]
+        resources: [{ type: "ভিডিও", name: "POSET & Hasse Diagram — Gate Smashers", url: "https://www.youtube.com/watch?v=pfKotM__OFg" }]
       },
       {
         id: "cse2131_m5",
@@ -508,7 +510,7 @@ T : Q(t+1) = T ⊕ Q</code></pre>
           </div>
         `,
         masterySteps: "Exact ODE ও বার্নোলির ৫টি অংক সমাধান করুন।",
-        resources: [{ type: "ভিডিও", name: "1st Order ODE in Bangla", url: "https://www.youtube.com/watch?v=GDSo62433Pn" }]
+        resources: [{ type: "ভিডিও", name: "1st Order ODE Solutions — Dr. Gajendra Purohit", url: "https://www.youtube.com/watch?v=4uMoNei2rL0" }]
       },
       {
         id: "math2131_m2",
@@ -542,7 +544,7 @@ T : Q(t+1) = T ⊕ Q</code></pre>
           "Green's Function ও Fredholm/Volterra Integral Equations"
         ],
         masterySteps: "চলক পৃথকীকরণ পদ্ধতিতে তাপ সমীকরণ সমাধান করুন।",
-        resources: [{ type: "ভিডিও", name: "PDE & Integral Equations", url: "https://www.youtube.com/watch?v=9f32632d7d2" }]
+        resources: [{ type: "ভিডিও", name: "PDE Separation of Variables — Dr. Gajendra Purohit", url: "https://www.youtube.com/watch?v=I_Mhu_ZBKfQ" }]
       },
       {
         id: "math2131_m4",
@@ -582,7 +584,7 @@ T : Q(t+1) = T ⊕ Q</code></pre>
           </div>
         `,
         masterySteps: "৪টি KKT শর্ত মুখস্থ করুন এবং নন-লিনিয়ার প্রোগ্রাম কষুন।",
-        resources: [{ type: "ভিডিও", name: "KKT Conditions Solved Example", url: "https://www.youtube.com/watch?v=s0s6_c3s7nE" }]
+        resources: [{ type: "ভিডিও", name: "KKT Conditions Solved Example — Dr. Harish Garg", url: "https://www.youtube.com/watch?v=FZN7RElmWk8" }]
       }
     ]
   },
@@ -611,7 +613,7 @@ T : Q(t+1) = T ⊕ Q</code></pre>
           "T² = F(1, v) আন্তঃসম্পর্ক প্রমাণ ও কেন্দ্রীয় সীমা উপপাদ্য (CLT)"
         ],
         masterySteps: "MGF থেকে গড় ও ভেদাঙ্ক নির্ণয় এবং χ², t, F সম্পর্ক খাতায় লিখুন।",
-        resources: [{ type: "ভিডিও", name: "Probability Distributions", url: "https://www.youtube.com/watch?v=1f4627392a1" }]
+        resources: [{ type: "ভিডিও", name: "Binomial & Poisson Distributions — JBStatistics", url: "https://www.youtube.com/watch?v=qIzC1-9PwQo" }]
       },
       {
         id: "stat2111_m2",
@@ -641,7 +643,7 @@ T : Q(t+1) = T ⊕ Q</code></pre>
           "Likelihood Ratio Test (LRT) এবং t, F ও Chi-square টেস্ট"
         ],
         masterySteps: "Neyman-Pearson Lemma-এর প্রমাণ ও MP রিজিওন অনুশীলন করুন।",
-        resources: [{ type: "ভিডিও", name: "Neyman-Pearson Lemma", url: "https://www.youtube.com/watch?v=9x25144a1f0" }]
+        resources: [{ type: "ভিডিও", name: "Neyman-Pearson Lemma Examples — Dr. Harish Garg", url: "https://www.youtube.com/watch?v=k0dz7ncWiMA" }]
       },
       {
         id: "stat2111_m4",
@@ -676,53 +678,53 @@ T : Q(t+1) = T ⊕ Q</code></pre>
         id: "acco2111_m1",
         title: "মডিউল ১: শিল্প ব্যবস্থাপনার মূলনীতি ও সংগঠন",
         lectures: "৬ লেকচার",
-        bookRef: "শুক্লা ও গ্যারিসন (#page=1)",
-        pdfUrl: PDF_GARRISON + "#page=1",
-        pdfLabel: "📕 রেফারেন্স PDF (#page=1)",
+        bookRef: "ওপেনস্ট্যাক্স ম্যানেজেরিয়াল একাউন্টিং (#page=273)",
+        pdfUrl: PDF_ACCOUNTING_MGR + "#page=273",
+        pdfLabel: "📕 CVP & ম্যানেজেরিয়াল একাউন্টিং (#page=273)",
         topics: [
           "হেনরি ফেয়লের ১৪টি নীতি ও বৈজ্ঞানিক ব্যবস্থাপনা",
           "সাংগঠনিক কাঠামো: Line, Functional, Matrix Organization",
           "মাসলোর চাহিদা সোপান ও হার্জবার্গের দ্বি-উপাদান তত্ত্ব"
         ],
         masterySteps: "ফেয়লের ১৪টি নীতি ও মাসলোর ৫টি স্তর ছক আকারে সাজান।",
-        resources: [{ type: "ভিডিও", name: "ব্যবস্থাপনার মূলনীতি বাংলা ক্লাস", url: "https://www.youtube.com/watch?v=kZ9F35v9N_w" }]
+        resources: [{ type: "ভিডিও", name: "Henri Fayol's 14 Principles of Management", url: "https://www.youtube.com/watch?v=oNDcy0_HZzI" }]
       },
       {
         id: "acco2111_m2",
         title: "মডিউল ২: প্ল্যান্ট লেআউট ও EOQ ইনভেন্টরি কন্ট্রোল",
         lectures: "৫ লেকচার",
-        bookRef: "শুক্লা Ch.12",
-        pdfUrl: PDF_GARRISON + "#page=2",
-        pdfLabel: "📕 রেফারেন্স PDF (#page=2)",
+        bookRef: "ওপেনস্ট্যাক্স ম্যানেজেরিয়াল একাউন্টিং (#page=105)",
+        pdfUrl: PDF_ACCOUNTING_MGR + "#page=105",
+        pdfLabel: "📕 EOQ ও ইনভেন্টরি (#page=105)",
         topics: [
           "Plant Location ও Plant Layout (Product vs Process Layout)",
           "Economic Order Quantity (EOQ = √(2DS/H)) সূত্র ও অংক"
         ],
         masterySteps: "Product vs Process Layout-এর পার্থক্য ও EOQ অংক কষুন।",
-        resources: [{ type: "ভিডিও", name: "Plant Layout & EOQ", url: "https://www.youtube.com/watch?v=9x25144a1f0" }]
+        resources: [{ type: "ভিডিও", name: "Economic Order Quantity (EOQ) — Farhat's Accounting", url: "https://www.youtube.com/watch?v=Wut4ufeBSHY" }]
       },
       {
         id: "acco2111_m3",
         title: "মডিউল ৩: ফিন্যান্সিয়াল অ্যাকাউন্টিং ও ১০-কলাম ওয়ার্কশিট",
         lectures: "৭ লেকচার",
-        bookRef: "ওয়েগান্ড Ch.1-4",
-        pdfUrl: PDF_GARRISON + "#page=5",
-        pdfLabel: "📕 একাউন্টিং PDF (#page=5)",
+        bookRef: "ওপেনস্ট্যাক্স ফিন্যান্সিয়াল একাউন্টিং (#page=137)",
+        pdfUrl: PDF_ACCOUNTING_FIN + "#page=137",
+        pdfLabel: "📕 ১০-কলাম কার্যপত্র ও জাবেদা (#page=137)",
         topics: [
           "হিসাব সমীকরণ (A = L + OE) ও ডেবিট-ক্রেডিট নিয়ম",
           "জাবেদা, খতিয়ান, রেওয়ামিল ও সমন্বয় দাখিলা",
           "১০-কলাম কার্যপত্র (Worksheet) ও আর্থিক বিবরণী"
         ],
         masterySteps: "একটি পূর্ণাঙ্গ অংকের ১০-কলাম ওয়ার্কশিট খাতায় ছক কেটে করুন।",
-        resources: [{ type: "ভিডিও", name: "জাবেদা, খতিয়ান ও ওয়ার্কশিট", url: "https://www.youtube.com/watch?v=kZ9F35v9N_w" }]
+        resources: [{ type: "ভিডিও", name: "Debits, Credits & Journal Entries — Farhat's Accounting", url: "https://www.youtube.com/watch?v=JcUMrp4DCHw" }]
       },
       {
         id: "acco2111_m4",
         title: "মডিউল ৪: কস্ট অ্যাকাউন্টিং ও CVP / ব্রেক-ইভেন অ্যানালাইসিস",
         lectures: "৬ লেকচার",
-        bookRef: "গ্যারিসন Ch.5/6 (#page=1)",
-        pdfUrl: PDF_GARRISON + "#page=1",
-        pdfLabel: "📕 গ্যারিসন CVP/BEP (#page=1)",
+        bookRef: "ওপেনস্ট্যাক্স ম্যানেজেরিয়াল একাউন্টিং Ch.6 (#page=273)",
+        pdfUrl: PDF_ACCOUNTING_MGR + "#page=273",
+        pdfLabel: "📕 CVP ও ব্রেক-ইভেন অ্যানালাইসিস (#page=273)",
         topics: [
           "Cost Sheet: Prime Cost, Factory Cost, Total Cost",
           "CVP Analysis: CM Ratio, Break-Even Point (BEP = FC / CM)",
@@ -739,7 +741,7 @@ T : Q(t+1) = T ⊕ Q</code></pre>
           </div>
         `,
         masterySteps: "গ্যারিসনের বই থেকে Break-Even Point-এর ৫টি অংক কষুন।",
-        resources: [{ type: "ভিডিও", name: "Break-Even Point (BEP) Bangla", url: "https://www.youtube.com/watch?v=kZ9F35v9N_w" }]
+        resources: [{ type: "ভিডিও", name: "Cost-Volume-Profit CVP & BEP — Farhat's Accounting", url: "https://www.youtube.com/watch?v=thwBRR-Dje8" }]
       }
     ]
   },
@@ -1368,92 +1370,92 @@ class Student {
 // ============================================================================
 const dailyPlanData = [
   // সপ্তাহ ১
-  { day: 1, week: 1, course: "সিএসই ২১২১ + ২১২২", title: "ডাটা স্ট্রাকচার পরিচিতি, বিগ-ও O(n) ও ১ডি অ্যারে", book: "লিপশুলজ Ch.1-2 (#page=18) ও সুবিন (#page=85)", pdfUrl: PDF_LIPSCHUTZ + "#page=18", task: "Time-Space Tradeoff পড়ুন এবং ১ডি অ্যারে ইনসার্ট ও ডিলিট কোড রান করুন।", videoName: "1D Array in C (Bangla)", videoUrl: "https://www.youtube.com/watch?v=e4ti2f21bf4" },
-  { day: 2, week: 1, course: "সিএসই ২১১১ + ২১১২", title: "লজিক গেট রিভিউ, Half ও Full Adder সার্কিট", book: "মরিস মানো Ch.4 (#page=125)", pdfUrl: PDF_MANO + "#page=125", task: "Half ও Full Adder ট্রুথ টেবিল ও সার্কিটভার্সে সিমুলেট করুন।", videoName: "Half & Full Adder", videoUrl: "https://www.youtube.com/watch?v=M0mx8S05v60" },
-  { day: 3, week: 1, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "প্রপোজিশনাল লজিক, ট্রুথ টেবিল ও Tautology", book: "কেনেথ রোজেন Ch.1 (#page=22)", pdfUrl: PDF_ROSEN + "#page=22", task: "De Morgan's Law এবং ট্রুথ টেবিল ছাড়া ইকুইভ্যালেন্স প্রমাণ করুন।", videoName: "Propositional Logic", videoUrl: "https://www.youtube.com/watch?v=zh22H6n2k_s" },
-  { day: 4, week: 1, course: "ম্যাথ ২১৩১ (ODE)", title: "১ম ক্রমের অন্তরক সমীকরণ: Separable ও Homogeneous", book: "শেপলি রস Ch.2 (#page=38)", pdfUrl: PDF_ROSS + "#page=38", task: "y = vx প্রতিস্থাপনে সমমাত্রিক সমীকরণের ৬টি অংক কষুন।", videoName: "1st Order ODEs", videoUrl: "https://www.youtube.com/watch?v=GDSo62433Pn" },
-  { day: 5, week: 1, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "দ্বিপদী (Binomial) ও পয়সন (Poisson) বিন্যাস এবং MGF", book: "মুড ও গ্রেবিল Ch.3 (#page=95)", pdfUrl: PDF_MOOD + "#page=95", task: "Binomial ও Poisson বিন্যাসের গড়, ভেদাঙ্ক ও MGF প্রমাণ করুন।", videoName: "Binomial & Poisson", videoUrl: "https://www.youtube.com/watch?v=1f4627392a1" },
-  { day: 6, week: 1, course: "এসিসিও ২১১১ + সিএসই ২১১৪", title: "হেনরি ফেয়লের ১৪ নীতি ও Clean Code নামকরণ", book: "Clean Code Ch.2 (#page=48)", pdfUrl: PDF_CLEANCODE + "#page=48", task: "ফেয়লের ১৪টি নীতি খাতায় নোট করুন এবং Clean Code রিফ্যাক্টরিং করুন।", videoName: "ব্যবস্থাপনার ১৪ নীতি", videoUrl: "https://www.youtube.com/watch?v=kZ9F35v9N_w" },
-  { day: 7, week: 1, course: "সাপ্তাহিক রিভিশন ১", title: "১ম সপ্তাহের ক্লাস নোট রিভিউ ও ল্যাব কোড যাচাই", book: "সকল পিডিএফ নোট", pdfUrl: PDF_LIPSCHUTZ + "#page=75", task: "১ম সপ্তাহের ৬টি বিষয়ের ইন-পেজ শর্ট নোটগুলো রিভিশন দিন।", videoName: "Week 1 Review", videoUrl: "https://www.youtube.com/watch?v=e4ti2f21bf4" },
+  { day: 1, week: 1, course: "সিএসই ২১২১ + ২১২২", title: "ডাটা স্ট্রাকচার পরিচিতি, বিগ-ও O(n) ও ১ডি অ্যারে", book: "লিপশুলজ Ch.1-2 (#page=18) ও সুবিন (#page=85)", pdfUrl: PDF_LIPSCHUTZ + "#page=18", task: "Time-Space Tradeoff পড়ুন এবং ১ডি অ্যারে ইনসার্ট ও ডিলিট কোড রান করুন।", videoName: "1D Array in C (Bangla)", videoUrl: "https://www.youtube.com/watch?v=LvSycgEeafE" },
+  { day: 2, week: 1, course: "সিএসই ২১১১ + ২১১২", title: "লজিক গেট রিভিউ, Half ও Full Adder সার্কিট", book: "মরিস মানো Ch.4 (#page=125)", pdfUrl: PDF_MANO + "#page=125", task: "Half ও Full Adder ট্রুথ টেবিল ও সার্কিটভার্সে সিমুলেট করুন।", videoName: "Half & Full Adder", videoUrl: "https://www.youtube.com/watch?v=aLUY-s7LSns" },
+  { day: 3, week: 1, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "প্রপোজিশনাল লজিক, ট্রুথ টেবিল ও Tautology", book: "কেনেথ রোজেন Ch.1 (#page=22)", pdfUrl: PDF_ROSEN + "#page=22", task: "De Morgan's Law এবং ট্রুথ টেবিল ছাড়া ইকুইভ্যালেন্স প্রমাণ করুন।", videoName: "Propositional Logic", videoUrl: "https://www.youtube.com/watch?v=7zjhic8uTR4" },
+  { day: 4, week: 1, course: "ম্যাথ ২১৩১ (ODE)", title: "১ম ক্রমের অন্তরক সমীকরণ: Separable ও Homogeneous", book: "শেপলি রস Ch.2 (#page=38)", pdfUrl: PDF_ROSS + "#page=38", task: "y = vx প্রতিস্থাপনে সমমাত্রিক সমীকরণের ৬টি অংক কষুন।", videoName: "1st Order ODEs", videoUrl: "https://www.youtube.com/watch?v=4uMoNei2rL0" },
+  { day: 5, week: 1, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "দ্বিপদী (Binomial) ও পয়সন (Poisson) বিন্যাস এবং MGF", book: "মুড ও গ্রেবিল Ch.3 (#page=95)", pdfUrl: PDF_MOOD + "#page=95", task: "Binomial ও Poisson বিন্যাসের গড়, ভেদাঙ্ক ও MGF প্রমাণ করুন।", videoName: "Binomial & Poisson", videoUrl: "https://www.youtube.com/watch?v=qIzC1-9PwQo" },
+  { day: 6, week: 1, course: "এসিসিও ২১১১ + সিএসই ২১১৪", title: "হেনরি ফেয়লের ১৪ নীতি ও Clean Code নামকরণ", book: "Clean Code Ch.2 (#page=48)", pdfUrl: PDF_CLEANCODE + "#page=48", task: "ফেয়লের ১৪টি নীতি খাতায় নোট করুন এবং Clean Code রিফ্যাক্টরিং করুন।", videoName: "ব্যবস্থাপনার ১৪ নীতি", videoUrl: "https://www.youtube.com/watch?v=oNDcy0_HZzI" },
+  { day: 7, week: 1, course: "সাপ্তাহিক রিভিশন ১", title: "১ম সপ্তাহের ক্লাস নোট রিভিউ ও ল্যাব কোড যাচাই", book: "লিপশুলজ Ch.4 (#page=75)", pdfUrl: PDF_LIPSCHUTZ + "#page=75", task: "১ম সপ্তাহের ৬টি বিষয়ের ইন-পেজ শর্ট নোটগুলো রিভিশন দিন।", videoName: "Array Operations Lab", videoUrl: "https://www.youtube.com/watch?v=-MPP3-3DwEQ" },
 
   // সপ্তাহ ২
   { day: 8, week: 2, course: "সিএসই ২১২১ + ২১২২", title: "বাবল সর্ট, লিনিয়ার সার্চ ও বাইনারি সার্চ O(log n)", book: "লিপশুলজ Ch.4 (#page=80)", pdfUrl: PDF_LIPSCHUTZ + "#page=80", task: "বাইনারি সার্চের কমপ্লেক্সিটি O(log2 n) প্রমাণ করুন ও কোড রান করুন।", videoName: "Binary Search in C", videoUrl: "https://www.youtube.com/watch?v=4cm9PMNikXM" },
   { day: 9, week: 2, course: "সিএসই ২১২১ + ২১২২", title: "2D অ্যারে Row/Column Major ও স্পার্স ম্যাট্রিক্স", book: "লিপশুলজ Ch.4 (#page=88)", pdfUrl: PDF_LIPSCHUTZ + "#page=88", task: "LOC(A[J,K]) সূত্র দিয়ে ৫টি গাণিতিক সমস্যা সমাধান করুন।", videoName: "Row/Column Major", videoUrl: "https://www.youtube.com/watch?v=BNA6Sb1wM8E" },
-  { day: 10, week: 2, course: "সিএসই ২১১১ + ২১১২", title: "বাইনারি-টু-গ্রে কোড ও ৪-বিট প্যারালাল অ্যাডার", book: "মরিস মানো Ch.4 (#page=138)", pdfUrl: PDF_MANO + "#page=138", task: "Binary to Gray Code কনভার্টারের K-Map আঁকুন ও সার্কিট টেস্ট করুন।", videoName: "Code Converters", videoUrl: "https://www.youtube.com/watch?v=t2LZ1X2pN2c" },
-  { day: 11, week: 2, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "PDNF, PCNF এবং ফার্স্ট-অর্ডার প্রেডিকেট লজিক (FOPL)", book: "ট্রেম্বলে Ch.1 (#page=50)", pdfUrl: PDF_TREMBLAY + "#page=50", task: "Principal DNF ও PCNF নির্ণয় এবং কোয়ান্টিফায়ার নেগেশন করুন।", videoName: "PDNF & PCNF Logic", videoUrl: "https://www.youtube.com/watch?v=pc36a131cCA" },
-  { day: 12, week: 2, course: "ম্যাথ ২১৩১ (ODE)", title: "Exact ODE, Integrating Factor ও বার্নোলি", book: "শেপলি রস Ch.2 (#page=45)", pdfUrl: PDF_ROSS + "#page=45", task: "৪টি নিয়মে I.F. নির্ণয় এবং বার্নোলির সমীকরণ কষুন।", videoName: "Exact ODE Examples", videoUrl: "https://www.youtube.com/watch?v=9f32632d7d2" },
+  { day: 10, week: 2, course: "সিএসই ২১১১ + ২১১২", title: "বাইনারি-টু-গ্রে কোড ও ৪-বিট প্যারালাল অ্যাডার", book: "মরিস মানো Ch.4 (#page=138)", pdfUrl: PDF_MANO + "#page=138", task: "Binary to Gray Code কনভার্টারের K-Map আঁকুন ও সার্কিট টেস্ট করুন।", videoName: "Code Converters", videoUrl: "https://www.youtube.com/watch?v=-qMm9hhvp9Y" },
+  { day: 11, week: 2, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "PDNF, PCNF এবং ফার্স্ট-অর্ডার প্রেডিকেট লজিক (FOPL)", book: "ট্রেম্বলে Ch.1 (#page=50)", pdfUrl: PDF_TREMBLAY + "#page=50", task: "Principal DNF ও PCNF নির্ণয় এবং কোয়ান্টিফায়ার নেগেশন করুন।", videoName: "PDNF & PCNF Logic", videoUrl: "https://www.youtube.com/watch?v=zItFroaSmR0" },
+  { day: 12, week: 2, course: "ম্যাথ ২১৩১ (ODE)", title: "Exact ODE, Integrating Factor ও বার্নোলি", book: "শেপলি রস Ch.2 (#page=45)", pdfUrl: PDF_ROSS + "#page=45", task: "৪টি নিয়মে I.F. নির্ণয় এবং বার্নোলির সমীকরণ কষুন।", videoName: "Exact ODE Examples", videoUrl: "https://www.youtube.com/watch?v=rizo1Jx95ww" },
   { day: 13, week: 2, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "নরমাল, এক্সপোনেনশিয়াল ও গামা বিন্যাস", book: "মুড ও গ্রেবিল Ch.3 (#page=115)", pdfUrl: PDF_MOOD + "#page=115", task: "নরমাল বিন্যাসের MGF প্রমাণ ও Z-টেস্ট অনুশীলন করুন।", videoName: "Normal Distribution", videoUrl: "https://www.youtube.com/watch?v=I_dhPETvll8" },
   { day: 14, week: 2, course: "এসিসিও ২১১১ + সিএসই ২১১৪", title: "সাংগঠনিক কাঠামো ও কোড স্মেল রিফ্যাক্টরিং", book: "Clean Code Ch.3 (#page=65)", pdfUrl: PDF_CLEANCODE + "#page=65", task: "Line vs Functional Organization ও কোড স্মেল দূর করুন।", videoName: "Code Smells & Functions", videoUrl: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
 
   // সপ্তাহ ৩
   { day: 15, week: 3, course: "সিএসই ২১২১ + ২১২২", title: "স্ট্যাক ও Infix থেকে Postfix রূপান্তর ও মূল্যায়ন", book: "লিপশুলজ Ch.6 (#page=170)", pdfUrl: PDF_LIPSCHUTZ + "#page=170", task: "Infix থেকে Postfix রূপান্তর করুন এবং ল্যাব কোড রান করুন।", videoName: "Infix to Postfix", videoUrl: "https://www.youtube.com/watch?v=92TmPsNRjwk" },
   { day: 16, week: 3, course: "সিএসই ২১১১ + ২১১২", title: "Carry Look-Ahead (CLA) ও ৪-বিট BCD Adder", book: "মরিস মানো Ch.5 (#page=166)", pdfUrl: PDF_MANO + "#page=166", task: "CLA সমীকরণ C1, C2, C3, C4 প্রতিপাদন ও BCD Adder আঁকুন।", videoName: "CLA Adder Design", videoUrl: "https://www.youtube.com/watch?v=fauYE4riy0s" },
-  { day: 17, week: 3, course: "সিএসই ২১১১ + ২১১২", title: "মাল্টিপ্লেক্সার (8-to-1 MUX) ও ডিকোডার (3-to-8)", book: "মরিস মানো Ch.5 (#page=182)", pdfUrl: PDF_MANO + "#page=182", task: "8-to-1 MUX দিয়ে ৪-চলক ফাংশন বাস্তবায়ন করুন।", videoName: "Multiplexers & Decoders", videoUrl: "https://www.youtube.com/watch?v=t2LZ1X2pN2c" },
-  { day: 18, week: 3, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "Skolemization, Unification ও Resolution", book: "ট্রেম্বলে Ch.1 (#page=60)", pdfUrl: PDF_TREMBLAY + "#page=60", task: "FOPL কে Clausal Form-এ রূপান্তর করে রেজোলিউশন প্রমাণ করুন।", videoName: "Resolution Refutation", videoUrl: "https://www.youtube.com/watch?v=pc36a131cCA" },
-  { day: 19, week: 3, course: "ম্যাথ ২১৩১ (ODE)", title: "উচ্চতর ক্রমের সমমাত্রিক সমীকরণ ও Auxiliary Eq", book: "শেপলি রস Ch.4 (#page=122)", pdfUrl: PDF_ROSS + "#page=122", task: "ধ্রুবক সহগযুক্ত ODE-র ৩টি কেস সমাধান করুন।", videoName: "Higher Order ODEs", videoUrl: "https://www.youtube.com/watch?v=3j0c_FhG4bU" },
-  { day: 20, week: 3, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "Chi-Square (χ²), Student's t ও F বিন্যাস", book: "মুড ও গ্রেবিল Ch.6 (#page=235)", pdfUrl: PDF_MOOD + "#page=235", task: "χ², t এবং F বিন্যাসের সংজ্ঞা ও T² = F(1,v) প্রমাণ করুন।", videoName: "Sampling Distributions", videoUrl: "https://www.youtube.com/watch?v=9x25144a1f0" },
-  { day: 21, week: 3, course: "এসিসিও ২১১১ (ব্যবস্থাপনা)", title: "মাসলোর প্রেষণা তত্ত্ব, প্ল্যান্ট লেআউট ও EOQ", book: "গ্যারিসন (#page=2)", pdfUrl: PDF_GARRISON + "#page=2", task: "মাসলোর চাহিদা সোপান ও EOQ সূত্রের অংক কষুন।", videoName: "মাসলো ও EOQ", videoUrl: "https://www.youtube.com/watch?v=kZ9F35v9N_w" },
+  { day: 17, week: 3, course: "সিএসই ২১১১ + ২১১২", title: "মাল্টিপ্লেক্সার (8-to-1 MUX) ও ডিকোডার (3-to-8)", book: "মরিস মানো Ch.5 (#page=182)", pdfUrl: PDF_MANO + "#page=182", task: "8-to-1 MUX দিয়ে ৪-চলক ফাংশন বাস্তবায়ন করুন।", videoName: "Multiplexers & Decoders", videoUrl: "https://www.youtube.com/watch?v=FKvnmxte98A" },
+  { day: 18, week: 3, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "Skolemization, Unification ও Resolution", book: "ট্রেম্বলে Ch.1 (#page=60)", pdfUrl: PDF_TREMBLAY + "#page=60", task: "FOPL কে Clausal Form-এ রূপান্তর করে রেজোলিউশন প্রমাণ করুন।", videoName: "Resolution Refutation", videoUrl: "https://www.youtube.com/watch?v=T6qxLCVnXbk" },
+  { day: 19, week: 3, course: "ম্যাথ ২১৩১ (ODE)", title: "উচ্চতর ক্রমের সমমাত্রিক সমীকরণ ও Auxiliary Eq", book: "শেপলি রস Ch.4 (#page=122)", pdfUrl: PDF_ROSS + "#page=122", task: "ধ্রুবক সহগযুক্ত ODE-র ৩টি কেস সমাধান করুন।", videoName: "Higher Order ODEs", videoUrl: "https://www.youtube.com/watch?v=4uMoNei2rL0" },
+  { day: 20, week: 3, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "Chi-Square (χ²), Student's t ও F বিন্যাস", book: "মুড ও গ্রেবিল Ch.6 (#page=235)", pdfUrl: PDF_MOOD + "#page=235", task: "χ², t এবং F বিন্যাসের সংজ্ঞা ও T² = F(1,v) প্রমাণ করুন।", videoName: "Sampling Distributions", videoUrl: "https://www.youtube.com/watch?v=hcDb12fsbBU" },
+  { day: 21, week: 3, course: "এসিসিও ২১১১ (ব্যবস্থাপনা)", title: "মাসলোর প্রেষণা তত্ত্ব, প্ল্যান্ট লেআউট ও EOQ", book: "ওপেনস্ট্যাক্স (#page=105)", pdfUrl: PDF_ACCOUNTING_MGR + "#page=105", task: "মাসলোর চাহিদা সোপান ও EOQ সূত্রের অংক কষুন।", videoName: "মাসলোর তত্ত্ব", videoUrl: "https://www.youtube.com/watch?v=O-4ithG_07Q" },
 
   // সপ্তাহ ৪
   { day: 22, week: 4, course: "সিএসই ২১২১ + ২১২২", title: "রিকার্শন, Towers of Hanoi ও সার্কুলার কিউ", book: "লিপশুলজ Ch.6 (#page=184)", pdfUrl: PDF_LIPSCHUTZ + "#page=184", task: "Towers of Hanoi ও সার্কুলার কিউ C প্রোগ্রাম রান করুন।", videoName: "Circular Queue in C", videoUrl: "https://www.youtube.com/watch?v=iXpPL80-MGs" },
-  { day: 23, week: 4, course: "সিএসই ২১১১ + ২১১২", title: "ফ্লিপ-ফ্লপ: SR, D, JK, Master-Slave ও Excitation Table", book: "মরিস মানো Ch.6 (#page=202)", pdfUrl: PDF_MANO + "#page=202", task: "Race Around সমাধান ও ৪টি ফ্লিপ-ফ্লপের এক্সাইটেশন টেবিল শিখুন।", videoName: "Master-Slave JK", videoUrl: "https://www.youtube.com/watch?v=t2LZ1X2pN2c" },
+  { day: 23, week: 4, course: "সিএসই ২১১১ + ২১১২", title: "ফ্লিপ-ফ্লপ: SR, D, JK, Master-Slave ও Excitation Table", book: "মরিস মানো Ch.6 (#page=202)", pdfUrl: PDF_MANO + "#page=202", task: "Race Around সমাধান ও ৪টি ফ্লিপ-ফ্লপের এক্সাইটেশন টেবিল শিখুন।", videoName: "Master-Slave JK", videoUrl: "https://www.youtube.com/watch?v=t2LZtaNck_g" },
   { day: 24, week: 4, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "গাণিতিক প্রমাণ কৌশল ও গাণিতিক আরোহ", book: "রোজেন Ch.1, 5 (#page=330)", pdfUrl: PDF_ROSEN + "#page=330", task: "গাণিতিক আরোহে ধারা ও বিভাজ্যতার প্রমাণ করুন।", videoName: "Mathematical Induction", videoUrl: "https://www.youtube.com/watch?v=wblW_M_HVQ8" },
-  { day: 25, week: 4, course: "ম্যাথ ২১৩১ (ODE)", title: "Variation of Parameters ও Cauchy-Euler", book: "শেপলি রস Ch.4 (#page=142)", pdfUrl: PDF_ROSS + "#page=142", task: "Wronskian ও Cauchy-Euler সমীকরণ সমাধান করুন।", videoName: "Variation of Parameters", videoUrl: "https://www.youtube.com/watch?v=3j0c_FhG4bU" },
+  { day: 25, week: 4, course: "ম্যাথ ২১৩১ (ODE)", title: "Variation of Parameters ও Cauchy-Euler", book: "শেপলি রস Ch.4 (#page=142)", pdfUrl: PDF_ROSS + "#page=142", task: "Wronskian ও Cauchy-Euler সমীকরণ সমাধান করুন।", videoName: "Variation of Parameters", videoUrl: "https://www.youtube.com/watch?v=bTeWAkfPbYY" },
   { day: 26, week: 4, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "উত্তম প্রাক্কলক (Unbiased, Consistent, Sufficient)", book: "মুড ও গ্রেবিল Ch.7 (#page=280)", pdfUrl: PDF_MOOD + "#page=280", task: "X̄ ও S² নিরপেক্ষ প্রাক্কলক প্রমাণ করুন।", videoName: "Point Estimation", videoUrl: "https://www.youtube.com/watch?v=I_dhPETvll8" },
-  { day: 27, week: 4, course: "এসিসিও ২১১১ + সিএসই ২১১৪", title: "হিসাব সমীকরণ ও ডিফেনসিভ কোডিং", book: "Clean Code Ch.7 (#page=130)", pdfUrl: PDF_CLEANCODE + "#page=130", task: "হিসাব সমীকরণ টেবিল ও এক্সেপশন হ্যান্ডলিং ল্যাব করুন।", videoName: "হিসাব সমীকরণ", videoUrl: "https://www.youtube.com/watch?v=kZ9F35v9N_w" },
-  { day: 28, week: 4, course: "১ম মূল্যায়ন (দিন ১-২৮)", title: "১ম ক্লাস টেস্ট প্রস্তুতি ও রিভিশন", book: "১ম-৪র্থ সপ্তাহের নোট", pdfUrl: PDF_LIPSCHUTZ + "#page=170", task: "অ্যারে অ্যাড্রেস, স্ট্যাক-কিউ, CLA ও FOPL রিভিশন দিন।", videoName: "Month 1 Review", videoUrl: "https://www.youtube.com/watch?v=8BBf-O0OV-Y" },
+  { day: 27, week: 4, course: "এসিসিও ২১১১ + সিএসই ২১১৪", title: "হিসাব সমীকরণ ও ডিফেনসিভ কোডিং", book: "Clean Code Ch.7 (#page=130)", pdfUrl: PDF_CLEANCODE + "#page=130", task: "হিসাব সমীকরণ টেবিল ও এক্সেপশন হ্যান্ডলিং ল্যাব করুন।", videoName: "হিসাব সমীকরণ", videoUrl: "https://www.youtube.com/watch?v=mq4Qh3zGN_c" },
+  { day: 28, week: 4, course: "১ম মূল্যায়ন (দিন ১-২৮)", title: "১ম ক্লাস টেস্ট প্রস্তুতি ও রিভিশন", book: "লিপশুলজ (#page=170)", pdfUrl: PDF_LIPSCHUTZ + "#page=170", task: "অ্যারে অ্যাড্রেস, স্ট্যাক-কিউ, CLA ও FOPL রিভিশন দিন।", videoName: "Month 1 Review", videoUrl: "https://www.youtube.com/watch?v=8BBf-O0OV-Y" },
 
   // সপ্তাহ ৫
   { day: 29, week: 5, course: "সিএসই ২১২১ + ২১২২", title: "সিঙ্গলি লিংকড লিস্ট: ইনসার্ট, ডিলিট ও AVAIL লিস্ট", book: "লিপশুলজ Ch.5 (#page=121)", pdfUrl: PDF_LIPSCHUTZ + "#page=121", task: "সিঙ্গলি লিংকড লিস্টের C কোড রান করুন।", videoName: "Singly Linked List", videoUrl: "https://www.youtube.com/watch?v=R9PTBwOzceo" },
   { day: 30, week: 5, course: "সিএসই ২১২১ + ২১২২", title: "পলিনোমিয়াল যোগফল ও ডাবলি লিংকড লিস্ট", book: "লিপশুলজ Ch.5 (#page=142)", pdfUrl: PDF_LIPSCHUTZ + "#page=142", task: "পলিনোমিয়াল যোগ ও ডাবলি লিংকড লিস্ট বাস্তবায়ন করুন।", videoName: "Polynomial Addition", videoUrl: "https://www.youtube.com/watch?v=N57sFxecxVE" },
-  { day: 31, week: 5, course: "সিএসই ২১১১ (ডিজিটাল)", title: "সিকোয়েন্সিয়াল সার্কিট বিশ্লেষণ ও স্টেট রিডাকশন", book: "মরিস মানো Ch.6 (#page=220)", pdfUrl: PDF_MANO + "#page=220", task: "স্টেট টেবিল রিডাকশন ও Mealy/Moore সার্কিট আঁকুন।", videoName: "State Reduction", videoUrl: "https://www.youtube.com/watch?v=7Ok9b6_P2_A" },
-  { day: 32, week: 5, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "সেট, পাওয়ার সেট ও ফাংশন (Injective, Bijective)", book: "রোজেন Ch.2 (#page=135)", pdfUrl: PDF_ROSEN + "#page=135", task: "Bijective Function ও Floor/Ceiling অংক করুন।", videoName: "Sets & Functions", videoUrl: "https://www.youtube.com/watch?v=zh22H6n2k_s" },
-  { day: 33, week: 5, course: "ম্যাথ ২১৩১ (ODE)", title: "Method of Frobenius সিরিজ সমাধান", book: "শেপলি রস Ch.6 (#page=225)", pdfUrl: PDF_ROSS + "#page=225", task: "Regular Singular Point ও Indicial Eq সমাধান করুন।", videoName: "Method of Frobenius", videoUrl: "https://www.youtube.com/watch?v=3j0c_FhG4bU" },
+  { day: 31, week: 5, course: "সিএসই ২১১১ (ডিজিটাল)", title: "সিকোয়েন্সিয়াল সার্কিট বিশ্লেষণ ও স্টেট রিডাকশন", book: "মরিস মানো Ch.6 (#page=220)", pdfUrl: PDF_MANO + "#page=220", task: "স্টেট টেবিল রিডাকশন ও Mealy/Moore সার্কিট আঁকুন।", videoName: "State Reduction", videoUrl: "https://www.youtube.com/watch?v=IXORIs1dHs0" },
+  { day: 32, week: 5, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "সেট, পাওয়ার সেট ও ফাংশন (Injective, Bijective)", book: "রোজেন Ch.2 (#page=135)", pdfUrl: PDF_ROSEN + "#page=135", task: "Bijective Function ও Floor/Ceiling অংক করুন।", videoName: "Sets & Functions", videoUrl: "https://www.youtube.com/watch?v=7zjhic8uTR4" },
+  { day: 33, week: 5, course: "ম্যাথ ২১৩১ (ODE)", title: "Method of Frobenius সিরিজ সমাধান", book: "শেপলি রস Ch.6 (#page=225)", pdfUrl: PDF_ROSS + "#page=225", task: "Regular Singular Point ও Indicial Eq সমাধান করুন।", videoName: "Method of Frobenius", videoUrl: "https://www.youtube.com/watch?v=qCottDAh07Q" },
   { day: 34, week: 5, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "Cramer-Rao Lower Bound (CRLB) ও MLE", book: "মুড ও গ্রেবিল Ch.7 (#page=318)", pdfUrl: PDF_MOOD + "#page=318", task: "CRLB অসমতা প্রমাণ ও প্যারামিটারের MLE বের করুন।", videoName: "MLE & CRLB", videoUrl: "https://www.youtube.com/watch?v=I_dhPETvll8" },
-  { day: 35, week: 5, course: "এসিসিও ২১১১ + সিএসই ২১১৪", title: "জাবেদা, খতিয়ান, রেওয়ামিল ও assert ইউনিট টেস্টিং", book: "Clean Code (#page=150)", pdfUrl: PDF_CLEANCODE + "#page=150", task: "রেওয়ামিল তৈরি ও C প্রোগ্রামে assert টেস্ট চালান।", videoName: "জাবেদা ও খতিয়ান", videoUrl: "https://www.youtube.com/watch?v=kZ9F35v9N_w" },
+  { day: 35, week: 5, course: "এসিসিও ২১১১ + সিএসই ২১১৪", title: "জাবেদা, খতিয়ান, রেওয়ামিল ও assert ইউনিট টেস্টিং", book: "Clean Code (#page=150)", pdfUrl: PDF_CLEANCODE + "#page=150", task: "রেওয়ামিল তৈরি ও C প্রোগ্রামে assert টেস্ট চালান।", videoName: "জাবেদা ও খতিয়ান", videoUrl: "https://www.youtube.com/watch?v=JcUMrp4DCHw" },
 
   // সপ্তাহ ৬
   { day: 36, week: 6, course: "সিএসই ২১২১ + ২১২২", title: "বাইনারি ট্রি ও ট্রাভার্সাল (Preorder, Inorder, Postorder)", book: "লিপশুলজ Ch.7 (#page=220)", pdfUrl: PDF_LIPSCHUTZ + "#page=220", task: "স্ট্যাক দিয়ে নন-রিকার্সিভ ট্রাভার্সাল প্র্যাকটিস করুন।", videoName: "Binary Tree Traversals", videoUrl: "https://www.youtube.com/watch?v=hEa-TnV-tg0" },
   { day: 37, week: 6, course: "সিএসই ২১২১ + ২১২২", title: "বাইনারি সার্চ ট্রি (BST): ইনসার্ট ও ৩টি কেসে ডিলিট", book: "লিপশুলজ Ch.7 (#page=235)", pdfUrl: PDF_LIPSCHUTZ + "#page=235", task: "BST-তে ২ চাইল্ড নোড ডিলিট ও C কোড রান করুন।", videoName: "BST in C", videoUrl: "https://www.youtube.com/watch?v=hEa-TnV-tg0" },
-  { day: 38, week: 6, course: "সিএসই ২১১১ + ২১১২", title: "রেজিস্টার ও ৪-বিট Universal Shift Register", book: "মরিস মানো Ch.7 (#page=254)", pdfUrl: PDF_MANO + "#page=254", task: "Universal Shift Register সার্কিট ডায়াগ্রাম আঁকুন।", videoName: "Universal Shift Register", videoUrl: "https://www.youtube.com/watch?v=7Ok9b6_P2_A" },
+  { day: 38, week: 6, course: "সিএসই ২১১১ + ২১১২", title: "রেজিস্টার ও ৪-বিট Universal Shift Register", book: "মরিস মানো Ch.7 (#page=254)", pdfUrl: PDF_MANO + "#page=254", task: "Universal Shift Register সার্কিট ডায়াগ্রাম আঁকুন।", videoName: "Universal Shift Register", videoUrl: "https://www.youtube.com/watch?v=AEGzpMlOsvc" },
   { day: 39, week: 6, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "কাউন্টিং: বিন্যাস-সমাবেশ ও Pigeonhole Principle (Ch.6)", book: "রোজেন Ch.6 (#page=406)", pdfUrl: PDF_ROSEN + "#page=406", task: "Generalized Pigeonhole Principle ⌈N/k⌉ এর ১০টি অংক কষুন।", videoName: "Pigeonhole Principle", videoUrl: "https://www.youtube.com/watch?v=ALqugnIW4Es" },
   { day: 40, week: 6, course: "ম্যাথ ২১৩১ (ODE)", title: "ল্যাপ্লাস রূপান্তর (Laplace Transform) ও IVP সমাধান", book: "শেপলি রস Ch.9 (#page=390)", pdfUrl: PDF_ROSS + "#page=390", task: "Convolution Theorem ও ল্যাপ্লাস দিয়ে ODE সমাধান করুন।", videoName: "Laplace Transform", videoUrl: "https://www.youtube.com/watch?v=NqeUG8FEvCo" },
-  { day: 41, week: 6, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "ইন্টারভ্যাল এস্টিমেশন: গড়ের Confidence Interval", book: "মুড ও গ্রেবিল Ch.8 (#page=375)", pdfUrl: PDF_MOOD + "#page=375", task: "গড়ের ৯৫% ও ৯৯% Confidence Interval নির্ণয় করুন।", videoName: "Confidence Intervals", videoUrl: "https://www.youtube.com/watch?v=9x25144a1f0" },
+  { day: 41, week: 6, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "ইন্টারভ্যাল এস্টিমেশন: গড়ের Confidence Interval", book: "মুড ও গ্রেবিল Ch.8 (#page=375)", pdfUrl: PDF_MOOD + "#page=375", task: "গড়ের ৯৫% ও ৯৯% Confidence Interval নির্ণয় করুন।", videoName: "Confidence Intervals", videoUrl: "https://www.youtube.com/watch?v=hcDb12fsbBU" },
   { day: 42, week: 6, course: "সিএসই ২১১৪ (প্রফেশনাল ল্যাব)", title: "Git ও GitHub: ব্রাঞ্চিং, মার্জ ও পুশ", book: "Clean Code (#page=48)", pdfUrl: PDF_CLEANCODE + "#page=48", task: "Git রিপোজিটরি ইনিশিয়ালাইজ ও রিমোট পুশ করুন।", videoName: "Git & GitHub Guide", videoUrl: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
 
   // সপ্তাহ ৭
   { day: 43, week: 7, course: "সিএসই ২১২১ + ২১২২", title: "থ্রেডেড ট্রি, হিপ ট্রি (Heap Sort) ও হাফম্যান কোডিং", book: "লিপশুলজ Ch.7 (#page=249)", pdfUrl: PDF_LIPSCHUTZ + "#page=249", task: "Max-Heap গঠন ও হাফম্যান কোডিং টেবিল বানান।", videoName: "Huffman Coding & Heap", videoUrl: "https://www.youtube.com/watch?v=uDS8AkTAcIU" },
   { day: 44, week: 7, course: "সিএসই ২১২১ (ডাটা স্ট্রাকচার)", title: "AVL ট্রি (LL, RR, LR, RL রোটেশন)", book: "লিপশুলজ Ch.7 (#page=255)", pdfUrl: PDF_LIPSCHUTZ + "#page=255", task: "ব্যালেন্স ফ্যাক্টর হিসাব ও ৪টি AVL রোটেশন খাতায় আঁকুন।", videoName: "AVL Rotations", videoUrl: "https://www.youtube.com/watch?v=jDM6_TnYIqE" },
-  { day: 45, week: 7, course: "সিএসই ২১১১ + ২১১২", title: "রিপল ও সিনক্রোনাস কাউন্টার (BCD, Ring, Johnson)", book: "মরিস মানো Ch.7 (#page=268)", pdfUrl: PDF_MANO + "#page=268", task: "JK ফ্লিপ-ফ্লপ দিয়ে Mod-10 সিনক্রোনাস কাউন্টার বানান।", videoName: "Synchronous Counters", videoUrl: "https://www.youtube.com/watch?v=7Ok9b6_P2_A" },
+  { day: 45, week: 7, course: "সিএসই ২১১১ + ২১১২", title: "রিপল ও সিনক্রোনাস কাউন্টার (BCD, Ring, Johnson)", book: "মরিস মানো Ch.7 (#page=268)", pdfUrl: PDF_MANO + "#page=268", task: "JK ফ্লিপ-ফ্লপ দিয়ে Mod-10 সিনক্রোনাস কাউন্টার বানান।", videoName: "Synchronous Counters", videoUrl: "https://www.youtube.com/watch?v=Q-YijeajALc" },
   { day: 46, week: 7, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "রিকারেন্স রিলেশন সমাধান (Rosen Ch.8)", book: "রোজেন Ch.8 (#page=520)", pdfUrl: PDF_ROSEN + "#page=520", task: "Characteristic Equation দিয়ে রিকারেন্স সমাধান করুন।", videoName: "Solving Recurrence Relations", videoUrl: "https://www.youtube.com/watch?v=1sZxmHICwUU" },
-  { day: 47, week: 7, course: "ম্যাথ ২১৩১ (PDE)", title: "PDE শ্রেণীবিভাগ ও চলক পৃথকীকরণ (Heat & Wave)", book: "শেপলি রস (#page=450)", pdfUrl: PDF_ROSS + "#page=450", task: "Elliptic/Parabolic/Hyperbolic ও ১ডি তাপ সমীকরণ কষুন।", videoName: "PDE Separation of Variables", videoUrl: "https://www.youtube.com/watch?v=9f32632d7d2" },
-  { day: 48, week: 7, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "হাইপোথিসিস টেস্ট ও Neyman-Pearson Lemma প্রমাণ", book: "মুড ও গ্রেবিল Ch.9 (#page=410)", pdfUrl: PDF_MOOD + "#page=410", task: "Type-I/II Error ও Neyman-Pearson Lemma প্রমাণ করুন।", videoName: "Neyman-Pearson Lemma", videoUrl: "https://www.youtube.com/watch?v=9x25144a1f0" },
-  { day: 49, week: 7, course: "এসিসিও ২১১১ (হিসাববিজ্ঞান)", title: "সমন্বয় দাখিলা ও ১০-কলাম ওয়ার্কশিট", book: "গ্যারিসন (#page=5)", pdfUrl: PDF_GARRISON + "#page=5", task: "বকেয়া, অগ্রিম ও অবচয় সমন্বয় করে ১০-কলাম কার্যপত্র করুন।", videoName: "১০-কলাম কার্যপত্র", videoUrl: "https://www.youtube.com/watch?v=kZ9F35v9N_w" },
+  { day: 47, week: 7, course: "ম্যাথ ২১৩১ (PDE)", title: "PDE শ্রেণীবিভাগ ও চলক পৃথকীকরণ (Heat & Wave)", book: "শেপলি রস (#page=450)", pdfUrl: PDF_ROSS + "#page=450", task: "Elliptic/Parabolic/Hyperbolic ও ১ডি তাপ সমীকরণ কষুন।", videoName: "PDE Separation of Variables", videoUrl: "https://www.youtube.com/watch?v=I_Mhu_ZBKfQ" },
+  { day: 48, week: 7, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "হাইপোথিসিস টেস্ট ও Neyman-Pearson Lemma প্রমাণ", book: "মুড ও গ্রেবিল Ch.9 (#page=410)", pdfUrl: PDF_MOOD + "#page=410", task: "Type-I/II Error ও Neyman-Pearson Lemma প্রমাণ করুন।", videoName: "Neyman-Pearson Lemma", videoUrl: "https://www.youtube.com/watch?v=k0dz7ncWiMA" },
+  { day: 49, week: 7, course: "এসিসিও ২১১১ (হিসাববিজ্ঞান)", title: "সমন্বয় দাখিলা ও ১০-কলাম ওয়ার্কশিট", book: "ওপেনস্ট্যাক্স (#page=137)", pdfUrl: PDF_ACCOUNTING_FIN + "#page=137", task: "বকেয়া, অগ্রিম ও অবচয় সমন্বয় করে ১০-কলাম কার্যপত্র করুন।", videoName: "১০-কলাম কার্যপত্র", videoUrl: "https://www.youtube.com/watch?v=HIbjCmIK390" },
 
   // সপ্তাহ ৮
   { day: 50, week: 8, course: "সিএসই ২১২১ + ২১২২", title: "গ্রাফ Adjacency Matrix ও Warshall's Path Matrix", book: "লিপশুলজ Ch.8 (#page=275)", pdfUrl: PDF_LIPSCHUTZ + "#page=275", task: "ওয়ারশালের অ্যালগরিদমে পাথ ম্যাট্রিক্স P বের করুন।", videoName: "Warshall's Algorithm", videoUrl: "https://www.youtube.com/watch?v=4ZlRH0eK-qQ" },
   { day: 51, week: 8, course: "সিএসই ২১২১ + ২১২২", title: "গ্রাফ ট্রাভার্সাল: BFS (Queue) ও DFS (Stack)", book: "লিপশুলজ Ch.8 (#page=291)", pdfUrl: PDF_LIPSCHUTZ + "#page=291", task: "BFS ও DFS স্টেপ ট্রেস করে C প্রোগ্রাম রান করুন।", videoName: "BFS & DFS Traversal", videoUrl: "https://www.youtube.com/watch?v=shd5A35nAlQ" },
-  { day: 52, week: 8, course: "সিএসই ২১১১ (ডিজিটাল)", title: "মেমোরি ইউনিট (RAM, ROM), PLA ও FPGA", book: "মরিস মানো Ch.7 (#page=295)", pdfUrl: PDF_MANO + "#page=295", task: "PLA Programming Table ও ফিউজ ম্যাপ আঁকুন।", videoName: "ROM & PLA Design", videoUrl: "https://www.youtube.com/watch?v=7Ok9b6_P2_A" },
-  { day: 53, week: 8, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "Equivalence Relation, POSET ও Hasse Diagram", book: "রোজেন Ch.9 (#page=594)", pdfUrl: PDF_ROSEN + "#page=594", task: "(D_24, |) বিভাজ্যতার হ্যাস ডায়াগ্রাম ও ল্যাটিস প্রমাণ করুন।", videoName: "POSET & Lattice", videoUrl: "https://www.youtube.com/watch?v=qPtGlrb_s6I" },
-  { day: 54, week: 8, course: "ম্যাথ ২১৩১ (PDE & IE)", title: "Laplace, Green's Function ও Integral Equations", book: "শেপলি রস (#page=455)", pdfUrl: PDF_ROSS + "#page=455", task: "Volterra ও Fredholm Integral Equation সমাধান করুন।", videoName: "Integral Equations", videoUrl: "https://www.youtube.com/watch?v=9f32632d7d2" },
+  { day: 52, week: 8, course: "সিএসই ২১১১ (ডিজিটাল)", title: "মেমোরি ইউনিট (RAM, ROM), PLA ও FPGA", book: "মরিস মানো Ch.7 (#page=295)", pdfUrl: PDF_MANO + "#page=295", task: "PLA Programming Table ও ফিউজ ম্যাপ আঁকুন।", videoName: "ROM & PLA Design", videoUrl: "https://www.youtube.com/watch?v=jrQ1YYgiOTo" },
+  { day: 53, week: 8, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "Equivalence Relation, POSET ও Hasse Diagram", book: "রোজেন Ch.9 (#page=594)", pdfUrl: PDF_ROSEN + "#page=594", task: "(D_24, |) বিভাজ্যতার হ্যাস ডায়াগ্রাম ও ল্যাটিস প্রমাণ করুন।", videoName: "POSET & Lattice", videoUrl: "https://www.youtube.com/watch?v=pfKotM__OFg" },
+  { day: 54, week: 8, course: "ম্যাথ ২১৩১ (PDE & IE)", title: "Laplace, Green's Function ও Integral Equations", book: "শেপলি রস (#page=455)", pdfUrl: PDF_ROSS + "#page=455", task: "Volterra ও Fredholm Integral Equation সমাধান করুন।", videoName: "Integral Equations", videoUrl: "https://www.youtube.com/watch?v=I_Mhu_ZBKfQ" },
   { day: 55, week: 8, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "Likelihood Ratio Test (LRT) ও t/F/Chi-square", book: "মুড ও গ্রেবিল Ch.9 (#page=440)", pdfUrl: PDF_MOOD + "#page=440", task: "LRT স্ট্যাটিস্টিক λ(x) ও Paired t-test সমাধান করুন।", videoName: "LRT & t-test", videoUrl: "https://www.youtube.com/watch?v=I_dhPETvll8" },
-  { day: 56, week: 8, course: "এসিসিও ২১১১ (হিসাববিজ্ঞান)", title: "বিষদ আয় বিবরণী ও উদ্বৃত্তপত্র (Balance Sheet)", book: "গ্যারিসন (#page=8)", pdfUrl: PDF_GARRISON + "#page=8", task: "Income Statement ও Balance Sheet প্রস্তুত করুন।", videoName: "আর্থিক বিবরণী", videoUrl: "https://www.youtube.com/watch?v=kZ9F35v9N_w" },
+  { day: 56, week: 8, course: "এসিসিও ২১১১ (হিসাববিজ্ঞান)", title: "বিষদ আয় বিবরণী ও উদ্বৃত্তপত্র (Balance Sheet)", book: "ওপেনস্ট্যাক্স (#page=203)", pdfUrl: PDF_ACCOUNTING_FIN + "#page=203", task: "Income Statement ও Balance Sheet প্রস্তুত করুন।", videoName: "আর্থিক বিবরণী", videoUrl: "https://www.youtube.com/watch?v=WUsBkDvWGkY" },
 
   // সপ্তাহ ৯
   { day: 57, week: 9, course: "সিএসই ২১২১ + ২১২২", title: "হ্যাশ টেবিল ও কলিশন রেজোলিউশন (Probing & Chaining)", book: "লিপশুলজ Ch.9 (#page=320)", pdfUrl: PDF_LIPSCHUTZ + "#page=320", task: "Linear Probing ও Chaining-এর অংক ও C কোড রান করুন।", videoName: "Hashing & Probing", videoUrl: "https://www.youtube.com/watch?v=shs0KM3wKv8" },
-  { day: 58, week: 9, course: "সিএসই ২১১১ + ২১১২", title: "ভেরিলগ এইচডিএল ও ASM চার্ট ডিজাইন", book: "মরিস মানো Ch.8 (#page=315)", pdfUrl: PDF_MANO + "#page=315", task: "MUX ও কাউন্টারের Verilog কোড টেস্ট করুন।", videoName: "Verilog Modeling", videoUrl: "https://www.youtube.com/watch?v=t2LZ1X2pN2c" },
-  { day: 59, week: 9, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "গ্রাফ থিওরি: Handshaking, Bipartite ও Euler/Hamilton", book: "রোজেন Ch.10 (#page=662)", pdfUrl: PDF_ROSEN + "#page=662", task: "Handshaking উপপাদ্য ও Euler Circuit শর্ত যাচাই করুন।", videoName: "Euler & Hamilton", videoUrl: "https://www.youtube.com/watch?v=zh22H6n2k_s" },
-  { day: 60, week: 9, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "Planar Graph (K5, K3,3 প্রমাণ) ও Dijkstra/MST", book: "রোজেন Ch.10-11 (#page=718)", pdfUrl: PDF_ROSEN + "#page=718", task: "K5 ও K3,3 অ-সমতলীয় প্রমাণ ও Kruskal MST কষুন।", videoName: "Dijkstra & Prim/Kruskal", videoUrl: "https://www.youtube.com/watch?v=4ZlRH0eK-qQ" },
+  { day: 58, week: 9, course: "সিএসই ২১১১ + ২১১২", title: "ভেরিলগ এইচডিএল ও ASM চার্ট ডিজাইন", book: "মরিস মানো Ch.8 (#page=315)", pdfUrl: PDF_MANO + "#page=315", task: "MUX ও কাউন্টারের Verilog কোড টেস্ট করুন।", videoName: "Verilog Modeling", videoUrl: "https://www.youtube.com/watch?v=ss9FpyRgIjw" },
+  { day: 59, week: 9, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "গ্রাফ থিওরি: Handshaking, Bipartite ও Euler/Hamilton", book: "রোজেন Ch.10 (#page=662)", pdfUrl: PDF_ROSEN + "#page=662", task: "Handshaking উপপাদ্য ও Euler Circuit শর্ত যাচাই করুন।", videoName: "Euler & Hamilton", videoUrl: "https://www.youtube.com/watch?v=FoiLXsV-bnI" },
+  { day: 60, week: 9, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "Planar Graph (K5, K3,3 প্রমাণ) ও Dijkstra/MST", book: "রোজেন Ch.10-11 (#page=718)", pdfUrl: PDF_ROSEN + "#page=718", task: "K5 ও K3,3 অ-সমতলীয় প্রমাণ ও Kruskal MST কষুন।", videoName: "Planar Graph & MST", videoUrl: "https://www.youtube.com/watch?v=rRidTv8MSAI" },
   { day: 61, week: 9, course: "ম্যাথ ২১৩১ (মাল্টিভ্যারিয়েবল)", title: "গ্রেডিয়েন্ট (∇f), হেসিয়ান H(x) ও চরম বিন্দু", book: "শেপলি রস (#page=350)", pdfUrl: PDF_ROSS + "#page=350", task: "হেসিয়ান ম্যাট্রিক্স দিয়ে লোকাল মিনিমা ও স্যাডল পয়েন্ট বের করুন।", videoName: "Hessian Matrix Extrema", videoUrl: "https://www.youtube.com/watch?v=TYLyAfFn_ME" },
   { day: 62, week: 9, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "লিনিয়ার মডেল Y = Xβ + ε ও Gauss-Markov Theorem", book: "মুড ও গ্রেবিল Ch.10 (#page=485)", pdfUrl: PDF_MOOD + "#page=485", task: "OLS প্রাক্কলক β̂ ও Gauss-Markov BLUE প্রমাণ করুন।", videoName: "Gauss-Markov Theorem", videoUrl: "https://www.youtube.com/watch?v=nk2CQITm_eo" },
-  { day: 63, week: 9, course: "এসিসিও ২১১১ (ম্যানেজেরিয়াল)", title: "Cost Sheet ও Cost-Volume-Profit (CVP / BEP)", book: "গ্যারিসন (#page=1)", pdfUrl: PDF_GARRISON + "#page=1", task: "Break-Even Point ও Margin of Safety-এর অংক কষুন।", videoName: "Break-Even Point (BEP)", videoUrl: "https://www.youtube.com/watch?v=kZ9F35v9N_w" },
+  { day: 63, week: 9, course: "এসিসিও ২১১১ (ম্যানেজেরিয়াল)", title: "Cost Sheet ও Cost-Volume-Profit (CVP / BEP)", book: "ওপেনস্ট্যাক্স (#page=273)", pdfUrl: PDF_ACCOUNTING_MGR + "#page=273", task: "Break-Even Point ও Margin of Safety-এর অংক কষুন।", videoName: "Break-Even Point (BEP)", videoUrl: "https://www.youtube.com/watch?v=thwBRR-Dje8" },
 
   // সপ্তাহ ১০
   { day: 64, week: 10, course: "সিএসই ২১২১ (ডাটা স্ট্রাকচার)", title: "ফাইল ইনডেক্সিং, ISAM ও B-Tree", book: "লিপশুলজ (#page=258)", pdfUrl: PDF_LIPSCHUTZ + "#page=258", task: "B-Tree ইনসার্শন ও স্প্লিটিং চিত্রসহ আঁকুন।", videoName: "B-Tree Indexing", videoUrl: "https://www.youtube.com/watch?v=aZjYr87r1b8" },
   { day: 65, week: 10, course: "ম্যাথ ২১৩১ (অপটিমাইজেশন)", title: "স্টিপেস্ট ডিসেন্ট ও ল্যাগ্রাঞ্জ মাল্টিপ্লায়ার", book: "শেপলি রস (#page=380)", pdfUrl: PDF_ROSS + "#page=380", task: "Steepest Descent ইটারেশন ও ল্যাগ্রাঞ্জ অংক কষুন।", videoName: "Steepest Descent", videoUrl: "https://www.youtube.com/watch?v=NlLnJjNhKao" },
-  { day: 66, week: 10, course: "ম্যাথ ২১৩১ (অপটিমাইজেশন)", title: "কারুশ-কুন-টাকার (KKT Conditions) ও SQP", book: "শেপলি রস (#page=385)", pdfUrl: PDF_ROSS + "#page=385", task: "৪টি KKT শর্ত দিয়ে অসমতা অপটিমাইজেশন সমাধান করুন।", videoName: "KKT Conditions", videoUrl: "https://www.youtube.com/watch?v=s0s6_c3s7nE" },
+  { day: 66, week: 10, course: "ম্যাথ ২১৩১ (অপটিমাইজেশন)", title: "কারুশ-কুন-টাকার (KKT Conditions) ও SQP", book: "শেপলি রস (#page=385)", pdfUrl: PDF_ROSS + "#page=385", task: "৪টি KKT শর্ত দিয়ে অসমতা অপটিমাইজেশন সমাধান করুন।", videoName: "KKT Conditions", videoUrl: "https://www.youtube.com/watch?v=FZN7RElmWk8" },
   { day: 67, week: 10, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "ভেদাঙ্ক বিশ্লেষণ (One-Way ANOVA) ও GLM", book: "মুড ও গ্রেবিল Ch.10 (#page=508)", pdfUrl: PDF_MOOD + "#page=508", task: "ANOVA F-টেবিল পূরণ ও GLM লিংক ফাংশন নোট করুন।", videoName: "ANOVA Table", videoUrl: "https://www.youtube.com/watch?v=nk2CQITm_eo" },
-  { day: 68, week: 10, course: "এসিসিও ২১১১ (হিসাববিজ্ঞান)", title: "আর্থিক অনুপাত বিশ্লেষণ (Ratio Analysis)", book: "গ্যারিসন (#page=12)", pdfUrl: PDF_GARRISON + "#page=12", task: "Current Ratio, Quick Ratio ও Debt-Equity অংক করুন।", videoName: "Ratio Analysis", videoUrl: "https://www.youtube.com/watch?v=kZ9F35v9N_w" },
+  { day: 68, week: 10, course: "এসিসিও ২১১১ (হিসাববিজ্ঞান)", title: "আর্থিক অনুপাত বিশ্লেষণ (Ratio Analysis)", book: "ওপেনস্ট্যাক্স (#page=815)", pdfUrl: PDF_ACCOUNTING_FIN + "#page=815", task: "Current Ratio, Quick Ratio ও Debt-Equity অংক করুন।", videoName: "Ratio Analysis", videoUrl: "https://www.youtube.com/watch?v=XH5MmSjFUyo" },
   { day: 69, week: 10, course: "সিএসই ২১১৪ (প্রফেশনাল ল্যাব)", title: "UML ডায়াগ্রাম ও LaTeX রিপোর্ট রাইটিং", book: "Clean Code (#page=165)", pdfUrl: PDF_CLEANCODE + "#page=165", task: "Class Diagram আঁকুন ও LaTeX রিপোর্ট কম্পাইল করুন।", videoName: "UML & LaTeX", videoUrl: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
   { day: 70, week: 10, course: "২য় মূল্যায়ন (দিন ২৯-৭০)", title: "২য় ক্লাস টেস্ট প্রস্তুতি ও সম্পূর্ণ সিলেবাস চেক", book: "রোজেন (#page=520)", pdfUrl: PDF_ROSEN + "#page=520", task: "১০০% সিলেবাস সম্পন্ন! সব মডিউলের প্রোগ্রেস মিলিয়ে নিন।", videoName: "Course Review", videoUrl: "https://www.youtube.com/watch?v=1sZxmHICwUU" },
 
@@ -1461,8 +1463,8 @@ const dailyPlanData = [
   { day: 71, week: 11, course: "সিএসই ২১২২ ল্যাব ফাইনাল ১", title: "ডাটা স্ট্রাকচার ল্যাব এক্সপেরিমেন্ট ১–৫ রিভিশন", book: "ল্যাব ট্যাব এক্সপেরিমেন্ট ১–৫", pdfUrl: PDF_LIPSCHUTZ + "#page=75", task: "অ্যারে, বাইনারি সার্চ, ম্যাট্রিক্স ও স্ট্যাক কোড রান করুন।", videoName: "Array & Stack Lab", videoUrl: "https://www.youtube.com/watch?v=92TmPsNRjwk" },
   { day: 72, week: 11, course: "সিএসই ২১২২ ল্যাব ফাইনাল ২", title: "ডাটা স্ট্রাকচার ল্যাব এক্সপেরিমেন্ট ৬–৯ রিভিশন", book: "ল্যাব ট্যাব এক্সপেরিমেন্ট ৬–৯", pdfUrl: PDF_LIPSCHUTZ + "#page=121", task: "Hanoi, সার্কুলার কিউ, লিংকড লিস্ট কোড টেস্ট করুন।", videoName: "Linked List Lab", videoUrl: "https://www.youtube.com/watch?v=R9PTBwOzceo" },
   { day: 73, week: 11, course: "সিএসই ২১২২ ল্যাব ফাইনাল ৩", title: "ডাটা স্ট্রাকচার ল্যাব এক্সপেরিমেন্ট ১০–১৩ রিভিশন", book: "ল্যাব ট্যাব এক্সপেরিমেন্ট ১০–১৩", pdfUrl: PDF_LIPSCHUTZ + "#page=235", task: "BST, Huffman, Warshall, Linear Probing কোড রান করুন।", videoName: "BST & Graph Lab", videoUrl: "https://www.youtube.com/watch?v=shd5A35nAlQ" },
-  { day: 74, week: 11, course: "সিএসই ২১১২ ল্যাব ফাইনাল ১", title: "ডিজিটাল ল্যাব এক্সপেরিমেন্ট ১–৪ রিভিশন", book: "ল্যাব ট্যাব এক্সপেরিমেন্ট ১–৪", pdfUrl: PDF_MANO + "#page=130", task: "7400, 7402, 7486, 7483 আইসির পিনআউট ও সত্যক সারণি পড়ুন।", videoName: "Logic Gates & Adder Lab", videoUrl: "https://www.youtube.com/watch?v=M0mx8S05v60" },
-  { day: 75, week: 11, course: "সিএসই ২১১২ ল্যাব ফাইনাল ২", title: "ডিজিটাল ল্যাব এক্সপেরিমেন্ট ৫–৮ রিভিশন", book: "ল্যাব ট্যাব এক্সপেরিমেন্ট ৫–৮", pdfUrl: PDF_MANO + "#page=206", task: "74151 MUX, 7476 JK ও Verilog কোড টেস্ট করুন।", videoName: "Flip-Flop & Counter Lab", videoUrl: "https://www.youtube.com/watch?v=7Ok9b6_P2_A" },
+  { day: 74, week: 11, course: "সিএসই ২১১২ ল্যাব ফাইনাল ১", title: "ডিজিটাল ল্যাব এক্সপেরিমেন্ট ১–৪ রিভিশন", book: "ল্যাব ট্যাব এক্সপেরিমেন্ট ১–৪", pdfUrl: PDF_MANO + "#page=130", task: "7400, 7402, 7486, 7483 আইসির পিনআউট ও সত্যক সারণি পড়ুন।", videoName: "Logic Gates & Adder Lab", videoUrl: "https://www.youtube.com/watch?v=RK3P9L2ZXk4" },
+  { day: 75, week: 11, course: "সিএসই ২১১২ ল্যাব ফাইনাল ২", title: "ডিজিটাল ল্যাব এক্সপেরিমেন্ট ৫–৮ রিভিশন", book: "ল্যাব ট্যাব এক্সপেরিমেন্ট ৫–৮", pdfUrl: PDF_MANO + "#page=206", task: "74151 MUX, 7476 JK ও Verilog কোড টেস্ট করুন।", videoName: "Flip-Flop & Counter Lab", videoUrl: "https://www.youtube.com/watch?v=t2LZtaNck_g" },
   { day: 76, week: 11, course: "সিএসই ২১১৪ ল্যাব ফাইনাল", title: "ক্লিন কোড, Git ও LaTeX প্রজেক্ট রিভিশন", book: "Clean Code (#page=48)", pdfUrl: PDF_CLEANCODE + "#page=48", task: "ক্লিন কোড ও LaTeX রিপোর্ট ফাইনাল সাবমিশনের জন্য প্রস্তুত করুন।", videoName: "Git & Clean Code Final", videoUrl: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
   { day: 77, week: 11, course: "ল্যাব ফাইনাল মক টেস্ট", title: "৩টি ল্যাবের ২৮টি এক্সপেরিমেন্ট ভাইভা প্রস্তুতি", book: "ল্যাব ট্যাব", pdfUrl: PDF_LIPSCHUTZ + "#page=170", task: "২৮টি ল্যাব এক্সপেরিমেন্টের সবকটি সম্পন্ন নিশ্চিত করুন।", videoName: "Lab Viva Master Review", videoUrl: "https://www.youtube.com/watch?v=hEa-TnV-tg0" },
 
@@ -1472,7 +1474,7 @@ const dailyPlanData = [
   { day: 80, week: 12, course: "সিএসই ২১৩১ মডেল টেস্ট", title: "ডিসক্রিট ম্যাথ প্রশ্নব্যাংক সমাধান (Counting/Recurrence)", book: "রোজেন (#page=520)", pdfUrl: PDF_ROSEN + "#page=520", task: "FOPL, Pigeonhole, Recurrence, POSET ও Planar Graph লিখুন।", videoName: "Discrete Math Exam Review", videoUrl: "https://www.youtube.com/watch?v=ALqugnIW4Es" },
   { day: 81, week: 12, course: "ম্যাথ ২১৩১ মডেল টেস্ট", title: "ডিফারেনশিয়াল ইকুয়েশনস ও অপটিমাইজেশন সমাধান", book: "শেপলি রস (#page=225)", pdfUrl: PDF_ROSS + "#page=225", task: "Variation of Parameters, Frobenius, PDE, Hessian ও KKT লিখুন।", videoName: "ODE & Optimization Review", videoUrl: "https://www.youtube.com/watch?v=NqeUG8FEvCo" },
   { day: 82, week: 12, course: "স্ট্যাট ২১১১ মডেল টেস্ট", title: "থিওরি অব স্ট্যাটিস্টিকস ব্রড প্রশ্নব্যাংক সমাধান", book: "মুড ও গ্রেবিল (#page=280)", pdfUrl: PDF_MOOD + "#page=280", task: "MGF, CRLB, MLE, Neyman-Pearson ও Gauss-Markov BLUE লিখুন।", videoName: "Statistics Exam Review", videoUrl: "https://www.youtube.com/watch?v=I_dhPETvll8" },
-  { day: 83, week: 12, course: "এসিসিও ২১১১ মডেল টেস্ট", title: "ইন্ডাস্ট্রিয়াল ম্যানেজমেন্ট ও একাউন্টিং সমাধান", book: "গ্যারিসন (#page=1)", pdfUrl: PDF_GARRISON + "#page=1", task: "ফেয়লের ১৪ নীতি, ১০-কলাম কার্যপত্র ও Break-Even Point অংক কষুন।", videoName: "Accounting Exam Review", videoUrl: "https://www.youtube.com/watch?v=kZ9F35v9N_w" },
+  { day: 83, week: 12, course: "এসিসিও ২১১১ মডেল টেস্ট", title: "ইন্ডাস্ট্রিয়াল ম্যানেজমেন্ট ও একাউন্টিং সমাধান", book: "ওপেনস্ট্যাক্স (#page=273)", pdfUrl: PDF_ACCOUNTING_MGR + "#page=273", task: "ফেয়লের ১৪ নীতি, ১০-কলাম কার্যপত্র ও Break-Even Point অংক কষুন।", videoName: "Accounting Exam Review", videoUrl: "https://www.youtube.com/watch?v=LSTqF7eASK4" },
   { day: 84, week: 12, course: "আসল রাবি প্রশ্ন যাচাই", title: "কলেজের আসল বিগত বছরের প্রশ্ন সমাধান", book: "প্রশ্নব্যাংক ট্যাব", pdfUrl: PDF_LIPSCHUTZ + "#page=170", task: "প্রশ্নব্যাংক ট্যাবে কাস্টম প্রশ্ন যোগ করে সমাধান সম্পন্ন করুন।", videoName: "Past Papers Review", videoUrl: "https://www.youtube.com/watch?v=UxohwEqua_s" },
 
   // সপ্তাহ ১৩: ফাইনাল কুইক রিভিশন
@@ -1481,5 +1483,5 @@ const dailyPlanData = [
   { day: 87, week: 13, course: "ফাইনাল রিভিশন ৩", title: "সিএসই ২১৩১: ডিসক্রিট ম্যাথ চূড়ান্ত উপপাদ্য", book: "রোজেন (#page=406)", pdfUrl: PDF_ROSEN + "#page=406", task: "Skolemization, Pigeonhole, Recurrence, Planar Graph রিভিশন দিন।", videoName: "Discrete Final Rules", videoUrl: "https://www.youtube.com/watch?v=ALqugnIW4Es" },
   { day: 88, week: 13, course: "ফাইনাল রিভিশন ৪", title: "ম্যাথ ২১৩১: ODE ও অপটিমাইজেশন শিট", book: "শেপলি রস (#page=122)", pdfUrl: PDF_ROSS + "#page=122", task: "I.F., Frobenius, PDE, Hessian ও ৪টি KKT শর্ত রিভিশন দিন।", videoName: "Math Final Formulas", videoUrl: "https://www.youtube.com/watch?v=NlLnJjNhKao" },
   { day: 89, week: 13, course: "ফাইনাল রিভিশন ৫", title: "স্ট্যাট ২১১১: স্ট্যাটিস্টিকস চূড়ান্ত উপপাদ্য", book: "মুড ও গ্রেবিল (#page=410)", pdfUrl: PDF_MOOD + "#page=410", task: "MGF, χ²-t-F, CRLB, Neyman-Pearson ও Gauss-Markov রিভিশন দিন।", videoName: "Stat Final Formulas", videoUrl: "https://www.youtube.com/watch?v=nk2CQITm_eo" },
-  { day: 90, week: 13, course: "ফাইনাল রিভিশন ৬", title: "এসিসিও ২১১১: একাউন্টিং ও সেমিস্টার জয়!", book: "গ্যারিসন (#page=1)", pdfUrl: PDF_GARRISON + "#page=1", task: "অভিনন্দন! আপনার ৯০ দিনের পূর্ণাঙ্গ মাস্টারি রুটিন শেষ হয়েছে!", videoName: "Exam Ready Confidence", videoUrl: "https://www.youtube.com/watch?v=5jbVdXutZME" }
+  { day: 90, week: 13, course: "ফাইনাল রিভিশন ৬", title: "এসিসিও ২১১১: একাউন্টিং ও সেমিস্টার জয়!", book: "ওপেনস্ট্যাক্স (#page=273)", pdfUrl: PDF_ACCOUNTING_MGR + "#page=273", task: "অভিনন্দন! আপনার ৯০ দিনের পূর্ণাঙ্গ মাস্টারি রুটিন শেষ হয়েছে!", videoName: "Exam Ready Confidence", videoUrl: "https://www.youtube.com/watch?v=5jbVdXutZME" }
 ];
