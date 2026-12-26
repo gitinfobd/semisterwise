@@ -12,7 +12,7 @@ let appState = {
   courseNotes: {},
   sgpaMarks: {
     CSE2121: 82, CSE2122: 85, CSE2111: 80, CSE2112: 84,
-    CSE2131: 81, MATH2131: 78, STAT2111: 80, ACCO2111: 82, CSE2114: 88
+    CSE2131: 81, MATH2131: 78, STAT2111: 80, ACCO2111: 82, CSE2142: 88
   },
   selectedCourseCode: "CSE2121",
   showOnlyIncompleteDays: false,
@@ -258,6 +258,7 @@ function renderSubjectsTab() {
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-3">
             <div>
               <h4 class="text-base sm:text-lg font-bold text-indigo-300">${m.title}</h4>
+              ${typeof modulePriorityData !== "undefined" && modulePriorityData[m.id] ? `<p class="text-xs font-bold mt-1 ${modulePriorityData[m.id].tier === 1 ? "text-rose-300" : modulePriorityData[m.id].tier === 2 ? "text-amber-300" : "text-slate-400"}">🎯 প্রশ্ন-প্যাটার্ন অগ্রাধিকার: টিয়ার-${toBanNum(modulePriorityData[m.id].tier)} — ${modulePriorityData[m.id].note}</p>` : ""}
               <p class="text-xs text-amber-300 font-medium mt-1">📖 পাঠ্যবই ও পৃষ্ঠা: ${m.bookRef}</p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -520,7 +521,7 @@ const sgpaCourseCredits = [
   { code: "MATH2131", name: "ম্যাথ ২১৩১: ODE & অপটিমাইজেশন", cr: 3.0 },
   { code: "STAT2111", name: "স্ট্যাট ২১১১: থিওরি অব স্ট্যাটিস্টিকস", cr: 2.0 },
   { code: "ACCO2111", name: "এসিসিও ২১১১: ম্যানেজমেন্ট ও একাউন্টিং", cr: 2.0 },
-  { code: "CSE2114", name: "সিএসই ২১১৪: প্রফেশনাল কোড ল্যাব", cr: 1.0 }
+  { code: "CSE2142", name: "সিএসই ২১৪২: প্রফেশনাল কোড ল্যাব", cr: 1.0 }
 ];
 
 function renderSgpaSimulator() {
@@ -591,6 +592,51 @@ function updateTimerDisplay() {
 // ============================================================================
 // ১০. প্রধান ট্যাব নেভিগেশন (১০০% নির্ভরযোগ্য সমাধান)
 // ============================================================================
+
+// ============================================================================
+// প্রশ্ন-প্যাটার্ন ট্যাব রেন্ডার (বিগত বছরের প্রশ্নপত্র বিশ্লেষণ)
+// ============================================================================
+function renderExamPattern() {
+  const box = document.getElementById("examPatternContainer");
+  if (!box || typeof examPatternData === "undefined") return;
+  const tierStyle = [
+    "border-rose-500/40 bg-rose-500/10 text-rose-200",
+    "border-amber-500/40 bg-amber-500/10 text-amber-200",
+    "border-slate-600 bg-slate-800/60 text-slate-300"
+  ];
+  box.innerHTML = `
+    <div class="bg-slate-900 border border-rose-500/30 rounded-2xl p-5 space-y-2">
+      <h3 class="text-xl font-bold text-white">🎯 প্রশ্ন-প্যাটার্ন ও টপিক অগ্রাধিকার</h3>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed"><strong>উৎস:</strong> ${examPatternMeta.source} • আপডেট: ${examPatternMeta.updated}</p>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed"><strong>পদ্ধতি:</strong> ${examPatternMeta.method}</p>
+      <p class="text-xs sm:text-sm text-amber-300 leading-relaxed">⚠️ ${examPatternMeta.warning}</p>
+    </div>
+  ` + examPatternData.map(c => `
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-lg">
+      <div class="border-b border-slate-800 pb-3">
+        <span class="text-xs font-bold text-indigo-400">${c.code}</span>
+        <h4 class="text-lg font-bold text-white">${c.title}</h4>
+        <p class="text-xs text-slate-400 mt-1">📄 বিশ্লেষণ করা পেপার: ${c.papers}</p>
+        <p class="text-xs sm:text-sm text-amber-200 mt-2 leading-relaxed">${c.recentShift}</p>
+      </div>
+      ${c.tiers.map((t, i) => `
+        <div class="border rounded-xl p-4 space-y-2 ${tierStyle[i] || tierStyle[2]}">
+          <div class="text-sm font-bold">${t.tier}</div>
+          <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm leading-relaxed">
+            ${t.items.map(it => `<li>${it}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("")}
+      <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-4 space-y-2">
+        <div class="text-sm font-bold text-emerald-300">🔮 সবচেয়ে সম্ভাব্য প্রশ্ন (পুনরাবৃত্তি অনুযায়ী)</div>
+        <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          ${c.topPredicted.map(q => `<li>${q}</li>`).join("")}
+        </ol>
+      </div>
+    </div>
+  `).join("");
+}
+
 function switchTab(tabName) {
   document.querySelectorAll(".tab-panel").forEach(sec => sec.classList.add("hidden"));
   const target = document.getElementById(`tab-${tabName}`);
@@ -624,6 +670,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSubjectsTab();
   renderDailyPlanner();
   renderQuestionBank();
+  renderExamPattern();
   renderLabsTab();
   calculateAttendance();
   renderSgpaSimulator();

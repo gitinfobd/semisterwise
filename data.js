@@ -746,8 +746,8 @@ T : Q(t+1) = T ⊕ Q</code></pre>
     ]
   },
   {
-    code: "CSE2114",
-    banCode: "সিএসই ২১১৪",
+    code: "CSE2142",
+    banCode: "সিএসই ২১৪২",
     title: "প্র্যাকটিসেস ইন প্রফেশনাল কোড ডেভেলপমেন্ট ল্যাব (Professional Code Development Lab)",
     type: "ল্যাব কোর্স",
     credits: "১.০ ক্রেডিট",
@@ -758,7 +758,7 @@ T : Q(t+1) = T ⊕ Q</code></pre>
     books: ["Robert C. Martin — Clean Code", "Pragmatic Programmer"],
     modules: [
       {
-        id: "cse2114_m1",
+        id: "cse2142_m1",
         title: "ল্যাব মডিউল: ৭টি প্রফেশনাল কোডিং প্র্যাকটিস",
         lectures: "৭ সপ্তাহ",
         bookRef: "Clean Code (#page=48)",
@@ -784,33 +784,51 @@ T : Q(t+1) = T ⊕ Q</code></pre>
 // ৩. সিলেবাসভিত্তিক মডেল ব্রড প্রশ্নব্যাংক
 // ============================================================================
 const questionBankData = [
-  { id: "q_cse2121_1", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৪)", question: "১. একটি ২ডি অ্যারে A[25, 4] মেমোরিতে সংরক্ষিত আছে যেখানে প্রতিটি উপাদানের জন্য ৪ বাইট জায়গা লাগে। যদি Base(A) = 200 হয়, তবে Row-Major এবং Column-Major Order-এ A[12, 3]-এর মেমোরি ঠিকানা নির্ণয়ের সূত্র প্রতিপাদন করুন এবং মান বের করুন।", hint: "লিপশুলজ PDF #page=88: Row-Major = 384; Column-Major = 444।" },
-  { id: "q_cse2121_2", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৬)", question: "২. স্ট্যাক ব্যবহার করে Infix রাশি থেকে Postfix রাশিতে রূপান্তরের অ্যালগরিদম লিখুন এবং A + (B * C - (D / E ^ F) * G) * H রাশিটিকে Postfix-এ রূপান্তর করুন।", hint: "লিপশুলজ PDF #page=176: উত্তর A B C * D E F ^ / G * - H * +।" },
-  { id: "q_cse2121_3", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৬)", question: "৩. রৈখিক কিউয়ের সীমাবদ্ধতা কী? সার্কুলার কিউতে QINSERT ও QDELETE অ্যালগরিদম লিখুন এবং Overflow শর্ত ব্যাখ্যা করুন।", hint: "লিপশুলজ PDF #page=192: (front == 0 && rear == N-1) || (front == rear + 1)।" },
-  { id: "q_cse2121_4", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৫)", question: "৪. ডাবলি লিংকড লিস্ট থেকে নির্দিষ্ট নোড ডিলিট এবং পলিনোমিয়াল যোগ করার অ্যালগরিদম চিত্রসহ লিখুন।", hint: "লিপশুলজ PDF #page=148: FORW ও BACK পয়েন্টার আপডেট।" },
-  { id: "q_cse2121_5", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৭)", question: "৫. Inorder ও Preorder দেওয়া থাকলে বাইনারি ট্রি পুনর্গঠন এবং হাফম্যান কোডিং (A:15, B:7, C:6, D:6, E:5) দিয়ে অপটিমাল কোড ও WPL নির্ণয় করুন।", hint: "লিপশুলজ PDF #page=249: মিন-হিপ দিয়ে মার্জ করুন।" },
-  { id: "q_cse2121_6", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৭-৮)", question: "৬. AVL ট্রিতে LL, RR, LR, RL রোটেশন চিত্রসহ ব্যাখ্যা করুন এবং ওয়ারশালের পাথ ম্যাট্রিক্স অ্যালগরিদম লিখুন।", hint: "লিপশুলজ PDF #page=255 ও #page=282।" },
+  { id: "q_cse2121_1", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "১০ নম্বর", freq: "টিয়ার-২ (11/14 সেটে, 2025-এ নেই)", question: "১. একটি ২ডি অ্যারে A[25, 4] মেমোরিতে সংরক্ষিত আছে যেখানে প্রতিটি উপাদানের জন্য ৪ বাইট জায়গা লাগে। যদি Base(A) = 200 হয়, তবে Row-Major এবং Column-Major Order-এ A[12, 3]-এর মেমোরি ঠিকানা নির্ণয়ের সূত্র প্রতিপাদন করুন এবং মান বের করুন।", hint: "লিপশুলজ PDF #page=88: Row-Major = 384; Column-Major = 444।" },
+  { id: "q_cse2121_2", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "১০ নম্বর", freq: "টিয়ার-২ (12/14 সেটে, 2025-এ নেই)", question: "২. স্ট্যাক ব্যবহার করে Infix রাশি থেকে Postfix রাশিতে রূপান্তরের অ্যালগরিদম লিখুন এবং A + (B * C - (D / E ^ F) * G) * H রাশিটিকে Postfix-এ রূপান্তর করুন।", hint: "লিপশুলজ PDF #page=176: উত্তর A B C * D E F ^ / G * - H * +।" },
+  { id: "q_cse2121_3", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "১০ নম্বর", freq: "টিয়ার-২ (stack/queue 12/14)", question: "৩. রৈখিক কিউয়ের সীমাবদ্ধতা কী? সার্কুলার কিউতে QINSERT ও QDELETE অ্যালগরিদম লিখুন এবং Overflow শর্ত ব্যাখ্যা করুন।", hint: "লিপশুলজ PDF #page=192: (front == 0 && rear == N-1) || (front == rear + 1)।" },
+  { id: "q_cse2121_4", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "১০ নম্বর", freq: "টিয়ার-১ (linked list 14/14)", question: "৪. ডাবলি লিংকড লিস্ট থেকে নির্দিষ্ট নোড ডিলিট এবং পলিনোমিয়াল যোগ করার অ্যালগরিদম চিত্রসহ লিখুন।", hint: "লিপশুলজ PDF #page=148: FORW ও BACK পয়েন্টার আপডেট।" },
+  { id: "q_cse2121_5", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "১০ নম্বর", freq: "টিয়ার-১/২ (tree 14/14, Huffman 2023-24)", question: "৫. Inorder ও Preorder দেওয়া থাকলে বাইনারি ট্রি পুনর্গঠন এবং হাফম্যান কোডিং (A:15, B:7, C:6, D:6, E:5) দিয়ে অপটিমাল কোড ও WPL নির্ণয় করুন।", hint: "লিপশুলজ PDF #page=249: মিন-হিপ দিয়ে মার্জ করুন।" },
+  { id: "q_cse2121_6", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "১০ নম্বর", freq: "টিয়ার-২ (AVL কম, Warshall 13/14)", question: "৬. AVL ট্রিতে LL, RR, LR, RL রোটেশন চিত্রসহ ব্যাখ্যা করুন এবং ওয়ারশালের পাথ ম্যাট্রিক্স অ্যালগরিদম লিখুন।", hint: "লিপশুলজ PDF #page=255 ও #page=282।" },
 
-  { id: "q_cse2111_1", course: "CSE2111", courseName: "সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৫)", question: "১. ৪-বিট Carry Look-Ahead (CLA) Adder-এর সমীকরণ (C1, C2, C3, C4) প্রতিপাদন করুন এবং লজিক ডায়াগ্রাম অঙ্কন করুন।", hint: "মরিস মানো PDF #page=166: Gi = AiBi, Pi = Ai ⊕ Bi।" },
-  { id: "q_cse2111_2", course: "CSE2111", courseName: "সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৫)", question: "২. ৪-বিট BCD Adder-এ যোগফল > ৯ হলে ০১১০ যোগ করার লজিক, সত্যক সারণি ও ক্যারি সমীকরণ (C = K + Z8Z4 + Z8Z2) প্রতিপাদন করুন।", hint: "মরিস মানো PDF #page=170।" },
-  { id: "q_cse2111_3", course: "CSE2111", courseName: "সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৫)", question: "৩. 8-to-1 MUX দিয়ে F(A,B,C,D) = ∑m(1,3,4,11,12,13,14,15) বাস্তবায়ন এবং 3-to-8 Decoder দিয়ে Full Adder ডিজাইন করুন।", hint: "মরিস মানো PDF #page=182।" },
-  { id: "q_cse2111_4", course: "CSE2111", courseName: "সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৬)", question: "৪. JK ফ্লিপ-ফ্লপে Race Around Condition কী? Master-Slave JK Flip-Flop কীভাবে এটি দূর করে চিত্রসহ লিখুন।", hint: "মরিস মানো PDF #page=210।" },
-  { id: "q_cse2111_5", course: "CSE2111", courseName: "সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৭)", question: "৫. JK ফ্লিপ-ফ্লপ দিয়ে ৪-বিট সিনক্রোনাস BCD (Mod-10) কাউন্টার ডিজাইন করুন।", hint: "মরিস মানো PDF #page=268: এক্সাইটেশন টেবিল ও K-Map।" },
+  { id: "q_cse2111_1", course: "CSE2111", courseName: "সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন", marks: "১০ নম্বর", freq: "টিয়ার-১ (adder প্রায় সব পেপারে)", question: "১. ৪-বিট Carry Look-Ahead (CLA) Adder-এর সমীকরণ (C1, C2, C3, C4) প্রতিপাদন করুন এবং লজিক ডায়াগ্রাম অঙ্কন করুন।", hint: "মরিস মানো PDF #page=166: Gi = AiBi, Pi = Ai ⊕ Bi।" },
+  { id: "q_cse2111_2", course: "CSE2111", courseName: "সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন", marks: "১০ নম্বর", freq: "টিয়ার-১ (BCD adder প্রায় সব)", question: "২. ৪-বিট BCD Adder-এ যোগফল > ৯ হলে ০১১০ যোগ করার লজিক, সত্যক সারণি ও ক্যারি সমীকরণ (C = K + Z8Z4 + Z8Z2) প্রতিপাদন করুন।", hint: "মরিস মানো PDF #page=170।" },
+  { id: "q_cse2111_3", course: "CSE2111", courseName: "সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন", marks: "১০ নম্বর", freq: "টিয়ার-১ (MUX/decoder প্রায় সব)", question: "৩. 8-to-1 MUX দিয়ে F(A,B,C,D) = ∑m(1,3,4,11,12,13,14,15) বাস্তবায়ন এবং 3-to-8 Decoder দিয়ে Full Adder ডিজাইন করুন।", hint: "মরিস মানো PDF #page=182।" },
+  { id: "q_cse2111_4", course: "CSE2111", courseName: "সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন", marks: "১০ নম্বর", freq: "টিয়ার-১ (flip-flop 8/11)", question: "৪. JK ফ্লিপ-ফ্লপে Race Around Condition কী? Master-Slave JK Flip-Flop কীভাবে এটি দূর করে চিত্রসহ লিখুন।", hint: "মরিস মানো PDF #page=210।" },
+  { id: "q_cse2111_5", course: "CSE2111", courseName: "সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন", marks: "১০ নম্বর", freq: "টিয়ার-১ (counter প্রায় সব পেপারে)", question: "৫. JK ফ্লিপ-ফ্লপ দিয়ে ৪-বিট সিনক্রোনাস BCD (Mod-10) কাউন্টার ডিজাইন করুন।", hint: "মরিস মানো PDF #page=268: এক্সাইটেশন টেবিল ও K-Map।" },
 
-  { id: "q_cse2131_1", course: "CSE2131", courseName: "সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ১)", question: "১. FOPL ফর্মুলাকে Clausal Form-এ রূপান্তরের ৭টি ধাপ লিখুন এবং Resolution Refutation পদ্ধতিতে উপপাদ্য প্রমাণ করুন।", hint: "ট্রেম্বলে PDF #page=60: Skolemization ও CNF।" },
-  { id: "q_cse2131_2", course: "CSE2131", courseName: "সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৬ ও ৮)", question: "২. (ক) Generalized Pigeonhole Principle বর্ণনা করুন। (খ) a_n = 6a_(n-1) - 9a_(n-2) রিকারেন্স রিলেশন সমাধান করুন।", hint: "রোজেন PDF #page=406 ও #page=520: (r-3)² = 0, a_n = (α1 + α2.n)3^n।" },
-  { id: "q_cse2131_3", course: "CSE2131", courseName: "সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ৯)", question: "৩. (D_24, |) বিভাজ্যতা সম্পর্কের Hasse Diagram অঙ্কন করুন এবং দেখান এটি একটি ল্যাটিস (Lattice)।", hint: "রোজেন PDF #page=615: LUB = lcm, GLB = gcd।" },
-  { id: "q_cse2131_4", course: "CSE2131", courseName: "সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন (অধ্যায় ১০)", question: "৪. অয়লারের সূত্র (v - e + r = 2) প্রমাণ করুন এবং দেখান সম্পূর্ণ গ্রাফ K5 ও K3,3 সমতলীয় নয়।", hint: "রোজেন PDF #page=718: e <= 3v - 6 ও e <= 2v - 4 লঙ্ঘিত হয়।" },
+  { id: "q_cse2131_1", course: "CSE2131", courseName: "সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স", marks: "১০ নম্বর", freq: "টিয়ার-৩ (FOPL resolution প্রশ্নে কম)", question: "১. FOPL ফর্মুলাকে Clausal Form-এ রূপান্তরের ৭টি ধাপ লিখুন এবং Resolution Refutation পদ্ধতিতে উপপাদ্য প্রমাণ করুন।", hint: "ট্রেম্বলে PDF #page=60: Skolemization ও CNF।" },
+  { id: "q_cse2131_2", course: "CSE2131", courseName: "সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স", marks: "১০ নম্বর", freq: "টিয়ার-৩ (Counting/Recurrence কারিকুলামে নেই)", question: "২. (ক) Generalized Pigeonhole Principle বর্ণনা করুন। (খ) a_n = 6a_(n-1) - 9a_(n-2) রিকারেন্স রিলেশন সমাধান করুন।", hint: "রোজেন PDF #page=406 ও #page=520: (r-3)² = 0, a_n = (α1 + α2.n)3^n।" },
+  { id: "q_cse2131_3", course: "CSE2131", courseName: "সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স", marks: "১০ নম্বর", freq: "টিয়ার-১ (Hasse/lattice 7/8)", question: "৩. (D_24, |) বিভাজ্যতা সম্পর্কের Hasse Diagram অঙ্কন করুন এবং দেখান এটি একটি ল্যাটিস (Lattice)।", hint: "রোজেন PDF #page=615: LUB = lcm, GLB = gcd।" },
+  { id: "q_cse2131_4", course: "CSE2131", courseName: "সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স", marks: "১০ নম্বর", freq: "টিয়ার-১ (graph/planar 8/8)", question: "৪. অয়লারের সূত্র (v - e + r = 2) প্রমাণ করুন এবং দেখান সম্পূর্ণ গ্রাফ K5 ও K3,3 সমতলীয় নয়।", hint: "রোজেন PDF #page=718: e <= 3v - 6 ও e <= 2v - 4 লঙ্ঘিত হয়।" },
 
-  { id: "q_math2131_1", course: "MATH2131", courseName: "ম্যাথ ২১৩১: ODE & Optimization", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন", question: "১. Exact ODE শর্ত (∂M/∂y = ∂N/∂x) প্রমাণ করুন এবং dy/dx + Py = Qy^n বার্নোলির সমীকরণ সমাধান করুন।", hint: "শেপলি রস PDF #page=45: v = y^(1-n) প্রতিস্থাপন।" },
-  { id: "q_math2131_2", course: "MATH2131", courseName: "ম্যাথ ২১৩১: ODE & Optimization", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন", question: "২. Variation of Parameters পদ্ধতিতে y'' + y = sec(x) এবং Method of Frobenius দিয়ে 2x²y'' + xy' - (x+1)y = 0 সমাধান করুন।", hint: "শেপলি রস PDF #page=142 ও #page=225。" },
-  { id: "q_math2131_3", course: "MATH2131", courseName: "ম্যাথ ২১৩১: ODE & Optimization", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন", question: "৩. বহুচলক ফাংশনের জন্য হেসিয়ান ম্যাট্রিক্স টেস্ট এবং নন-লিনিয়ার অপটিমাইজেশনের ৪টি KKT শর্তাবলি লিখুন।", hint: "ইন-পেজ নোট মডিউল ৪ ও ৫ দেখুন।" },
+  { id: "q_math2131_1", course: "MATH2131", courseName: "ম্যাথ ২১৩১: ODE & Optimization", marks: "১০ নম্বর", freq: "টিয়ার-১ (exact/Bernoulli 4/5)", question: "১. Exact ODE শর্ত (∂M/∂y = ∂N/∂x) প্রমাণ করুন এবং dy/dx + Py = Qy^n বার্নোলির সমীকরণ সমাধান করুন।", hint: "শেপলি রস PDF #page=45: v = y^(1-n) প্রতিস্থাপন।" },
+  { id: "q_math2131_2", course: "MATH2131", courseName: "ম্যাথ ২১৩১: ODE & Optimization", marks: "১০ নম্বর", freq: "টিয়ার-১/২ (series 5/5, variation 2/5)", question: "২. Variation of Parameters পদ্ধতিতে y'' + y = sec(x) এবং Method of Frobenius দিয়ে 2x²y'' + xy' - (x+1)y = 0 সমাধান করুন।", hint: "শেপলি রস PDF #page=142 ও #page=225。" },
+  { id: "q_math2131_3", course: "MATH2131", courseName: "ম্যাথ ২১৩১: ODE & Optimization", marks: "১০ নম্বর", freq: "টিয়ার-৩ (KKT প্রশ্নে আসেনি; Hessian টিয়ার-২)", question: "৩. বহুচলক ফাংশনের জন্য হেসিয়ান ম্যাট্রিক্স টেস্ট এবং নন-লিনিয়ার অপটিমাইজেশনের ৪টি KKT শর্তাবলি লিখুন।", hint: "ইন-পেজ নোট মডিউল ৪ ও ৫ দেখুন।" },
 
-  { id: "q_stat2111_1", course: "STAT2111", courseName: "স্ট্যাট ২১১১: থিওরি অব স্ট্যাটিস্টিকস", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন", question: "১. নরমাল বিন্যাসের MGF নির্ণয় করুন এবং χ², t ও F বিন্যাসের আন্তঃসম্পর্ক (T² = F(1,v)) প্রমাণ করুন।", hint: "মুড ও গ্রেবিল PDF #page=235।" },
-  { id: "q_stat2111_2", course: "STAT2111", courseName: "স্ট্যাট ২১১১: থিওরি অব স্ট্যাটিস্টিকস", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন", question: "২. Cramer-Rao Inequality (CRLB) এবং Neyman-Pearson Lemma বিবৃতি ও প্রমাণ করুন।", hint: "মুড ও গ্রেবিল PDF #page=280 ও #page=410।" },
+  { id: "q_stat2111_1", course: "STAT2111", courseName: "স্ট্যাট ২১১১: থিওরি অব স্ট্যাটিস্টিকস", marks: "১০ নম্বর", freq: "টিয়ার-১ (χ²/F/t 9/10)", question: "১. নরমাল বিন্যাসের MGF নির্ণয় করুন এবং χ², t ও F বিন্যাসের আন্তঃসম্পর্ক (T² = F(1,v)) প্রমাণ করুন।", hint: "মুড ও গ্রেবিল PDF #page=235।" },
+  { id: "q_stat2111_2", course: "STAT2111", courseName: "স্ট্যাট ২১১১: থিওরি অব স্ট্যাটিস্টিকস", marks: "১০ নম্বর", freq: "টিয়ার-৩ (CRLB/Neyman-Pearson প্রশ্নে কম)", question: "২. Cramer-Rao Inequality (CRLB) এবং Neyman-Pearson Lemma বিবৃতি ও প্রমাণ করুন।", hint: "মুড ও গ্রেবিল PDF #page=280 ও #page=410।" },
 
-  { id: "q_acco2111_1", course: "ACCO2111", courseName: "এসিসিও ২১১১: একাউন্টিং", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন", question: "১. হেনরি ফেয়লের ১৪টি নীতি এবং মাসলো বনাম হার্জবার্গের প্রেষণা তত্ত্ব আলোচনা করুন।", hint: "ইন-পেজ নোট মডিউল ১ দেখুন।" },
-  { id: "q_acco2111_2", course: "ACCO2111", courseName: "এসিসিও ২১১১: একাউন্টিং", marks: "১০ নম্বর", freq: "মডেল প্রশ্ন", question: "২. একক প্রতি বিক্রয় ৫০ টাকা, পরিবর্তনশীল ব্যয় ৩০ টাকা এবং স্থির ব্যয় ১,০০,০০০ টাকা হলে Break-Even Point (এককে ও টাকায়) এবং ৬০,০০০ টাকা লাভের প্রয়োজনীয় বিক্রয় নির্ণয় করুন।", hint: "গ্যারিসন PDF #page=1: Unit CM = 20, BEP = 5,000 একক (2,50,000 টাকা), Target = 8,000 একক।" }
+  { id: "q_acco2111_1", course: "ACCO2111", courseName: "এসিসিও ২১১১: একাউন্টিং", marks: "১০ নম্বর", freq: "টিয়ার-১ (Maslow ঘনঘন; Fayol টিয়ার-২)", question: "১. হেনরি ফেয়লের ১৪টি নীতি এবং মাসলো বনাম হার্জবার্গের প্রেষণা তত্ত্ব আলোচনা করুন।", hint: "ইন-পেজ নোট মডিউল ১ দেখুন।" },
+  { id: "q_acco2111_2", course: "ACCO2111", courseName: "এসিসিও ২১১১: একাউন্টিং", marks: "১০ নম্বর", freq: "টিয়ার-১ (break-even ঘনঘন)", question: "২. একক প্রতি বিক্রয় ৫০ টাকা, পরিবর্তনশীল ব্যয় ৩০ টাকা এবং স্থির ব্যয় ১,০০,০০০ টাকা হলে Break-Even Point (এককে ও টাকায়) এবং ৬০,০০০ টাকা লাভের প্রয়োজনীয় বিক্রয় নির্ণয় করুন।", hint: "গ্যারিসন PDF #page=1: Unit CM = 20, BEP = 5,000 একক (2,50,000 টাকা), Target = 8,000 একক।" },
+  // --- প্রশ্ন-প্যাটার্ন বিশ্লেষণ (2026-12-26) থেকে যোগ করা সবচেয়ে সম্ভাব্য প্রশ্ন ---
+  { id: "q_pred_ds_1", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (2025 ধাঁচ)", question: "Linked list থেকে নির্দিষ্ট node delete, max/min বের করা, even/odd count ও list reverse করার C প্রোগ্রাম লিখুন।", hint: "2025-এর পেপারে প্রোগ্রাম লেখা আকারে এসেছে।" },
+  { id: "q_pred_ds_2", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (2025 ধাঁচ)", question: "Adjacency list বনাম adjacency matrix-এর memory analysis করুন এবং BFS বনাম DFS-এর তুলনা করুন। ADT ও static/dynamic data structure-এর পার্থক্য লিখুন।", hint: "2025-এর নতুন প্যাটার্ন।" },
+  { id: "q_pred_ds_3", course: "CSE2121", courseName: "সিএসই ২১২১: ডাটা স্ট্রাকচার", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (heap 9/14)", question: "Heapify পদ্ধতিতে heap sort-এর ধাপগুলো simulation সহ দেখান। Recursion দিয়ে factorial-এর C প্রোগ্রাম লিখুন।", hint: "2025-এ heap sort/heapify ও recursion এসেছে।" },
+  { id: "q_pred_dsd_1", course: "CSE2111", courseName: "সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (counter প্রায় সব পেপারে)", question: "JK flip-flop দিয়ে synchronous counter (sequence/MOD counter) design করুন: excitation table, K-map ও circuit diagram সহ।", hint: "প্রায় প্রতি পেপারে একাধিক counter প্রশ্ন।" },
+  { id: "q_pred_dsd_2", course: "CSE2111", courseName: "সিএসই ২১১১: ডিজিটাল সিস্টেম ডিজাইন", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (Verilog প্রায় সব পেপারে)", question: "Verilog HDL-এ 8-to-1 multiplexer ও একটি counter-এর module লিখুন এবং modeling style ব্যাখ্যা করুন।", hint: "HDL প্রশ্ন প্রায় প্রতি বছরই থাকে।" },
+  { id: "q_pred_dis_1", course: "CSE2131", courseName: "সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (8/8)", question: "Quantifier দিয়ে বাক্য অনুবাদ করুন, truth table দিয়ে tautology যাচাই করুন এবং rules of inference দিয়ে প্রমাণ করুন।", hint: "Proposition/quantifier প্রতি পেপারেই আছে।" },
+  { id: "q_pred_dis_2", course: "CSE2131", courseName: "সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (relation 8/8, Warshall 6/8)", question: "একটি binary relation-এর properties যাচাই করুন এবং Warshall algorithm দিয়ে transitive closure বের করুন। Hasse diagram এঁকে lattice যাচাই করুন।", hint: "Relation + Warshall + Hasse সবচেয়ে নিয়মিত।" },
+  { id: "q_pred_dis_3", course: "CSE2131", courseName: "সিএসই ২১৩১: ডিসক্রিট ম্যাথমেটিক্স", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১/২ (2024-এ Dijkstra)", question: "Euler/Hamilton path যাচাই, bipartite graph যাচাই এবং Dijkstra algorithm দিয়ে shortest path বের করুন।", hint: "Graph 8/8; Dijkstra সাম্প্রতিক (2024)।" },
+  { id: "q_pred_math_1", course: "MATH2131", courseName: "ম্যাথ ২১৩১: ODE & Optimization", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (5/5)", question: "ODE-এর order ও degree নির্ণয় করুন, homogeneous ODE (x³+y³)dx−3xy²dy=0 এবং Bernoulli সমীকরণ dy/dx+xy=xy² সমাধান করুন।", hint: "একই ধরনের অংক বারবার হুবহু এসেছে।" },
+  { id: "q_pred_math_2", course: "MATH2131", courseName: "ম্যাথ ২১৩১: ODE & Optimization", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (5/5)", question: "Regular singular point যাচাই করুন এবং power series পদ্ধতিতে সমীকরণের সমাধান বের করুন।", hint: "প্রতি পেপারেই এই জোড়া প্রশ্ন থাকে।" },
+  { id: "q_pred_math_3", course: "MATH2131", courseName: "ম্যাথ ২১৩১: ODE & Optimization", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (4/5, হুবহু পুনরাবৃত্ত)", question: "Farm profit 20x₁+26x₂+4x₁x₂−4x₁²−3x₂² maximize করুন এবং steepest descent দিয়ে f=x₁−x₂+2x₁²+2x₁x₂+x₂² minimize করুন (X₁=(0,0) থেকে)।", hint: "2025, 2024, 2022-এ হুবহু একই অংক।" },
+  { id: "q_pred_stat_1", course: "STAT2111", courseName: "স্ট্যাট ২১১১: থিওরি অব স্ট্যাটিস্টিকস", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (9/10)", question: "χ² distribution-এর pdf/MGF ও properties প্রমাণ করুন এবং F, t, χ²-এর আন্তঃসম্পর্ক দেখান।", hint: "2025-এ তিনটি একসাথে এসেছে।" },
+  { id: "q_pred_stat_2", course: "STAT2111", courseName: "স্ট্যাট ২১১১: থিওরি অব স্ট্যাটিস্টিকস", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (9/10)", question: "Normal/Poisson distribution-এর MLE বের করুন, unbiased/consistent যাচাই করুন এবং contingency table দিয়ে independence test করুন।", hint: "Estimation ও contingency test প্রায় প্রতি পেপারে।" },
+  { id: "q_pred_stat_3", course: "STAT2111", courseName: "স্ট্যাট ২১১১: থিওরি অব স্ট্যাটিস্টিকস", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (8/10)", question: "Hypothesis testing-এ Type-I/II error ও critical region ব্যাখ্যা করুন এবং sign test/run test-এর অংক করুন।", hint: "Non-parametric test আগের হাবে ছিল না — এখন টিয়ার-১।" },
+  { id: "q_pred_acco_1", course: "ACCO2111", courseName: "এসিসিও ২১১১: একাউন্টিং", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (প্রায় 12/12)", question: "দেওয়া লেনদেনগুলো journalize করুন এবং trial balance প্রস্তুত/সংশোধন করুন।", hint: "Section-B-তে প্রায় নিশ্চিত প্রশ্ন।" },
+  { id: "q_pred_acco_2", course: "ACCO2111", courseName: "এসিসিও ২১১১: একাউন্টিং", marks: "ব্রড প্রশ্ন", freq: "টিয়ার-১ (প্রায় সব পেপারে)", question: "Business, industry ও commerce-এর পার্থক্য, management-এর functions/levels এবং Maslow-এর need hierarchy আলোচনা করুন।", hint: "Section-A-র নিয়মিত প্রশ্ন।" }
+
 ];
 
 // ============================================================================
@@ -1276,8 +1294,8 @@ endmodule`
     ]
   },
   {
-    courseCode: "CSE2114",
-    title: "সিএসই ২১১৪: প্রফেশনাল কোড ল্যাব (৭টি প্র্যাকটিস)",
+    courseCode: "CSE2142",
+    title: "সিএসই ২১৪২: প্রফেশনাল কোড ল্যাব (৭টি প্র্যাকটিস)",
     subtitle: "Clean Code, Git, ইউনিট টেস্টিং ও LaTeX।",
     experiments: [
       {
@@ -1357,7 +1375,7 @@ class Student {
         pdfUrl: PDF_CLEANCODE + "#page=48",
         codeBlock: `\\documentclass{article}
 \\begin{document}
-\\title{RU CSE 2114 Lab Report}
+\\title{RU CSE 2142 Lab Report}
 \\maketitle
 \\end{document}`
       }
@@ -1375,7 +1393,7 @@ const dailyPlanData = [
   { day: 3, week: 1, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "প্রপোজিশনাল লজিক, ট্রুথ টেবিল ও Tautology", book: "কেনেথ রোজেন Ch.1 (#page=22)", pdfUrl: PDF_ROSEN + "#page=22", task: "De Morgan's Law এবং ট্রুথ টেবিল ছাড়া ইকুইভ্যালেন্স প্রমাণ করুন।", videoName: "Propositional Logic", videoUrl: "https://www.youtube.com/watch?v=7zjhic8uTR4" },
   { day: 4, week: 1, course: "ম্যাথ ২১৩১ (ODE)", title: "১ম ক্রমের অন্তরক সমীকরণ: Separable ও Homogeneous", book: "শেপলি রস Ch.2 (#page=38)", pdfUrl: PDF_ROSS + "#page=38", task: "y = vx প্রতিস্থাপনে সমমাত্রিক সমীকরণের ৬টি অংক কষুন।", videoName: "1st Order ODEs", videoUrl: "https://www.youtube.com/watch?v=4uMoNei2rL0" },
   { day: 5, week: 1, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "দ্বিপদী (Binomial) ও পয়সন (Poisson) বিন্যাস এবং MGF", book: "মুড ও গ্রেবিল Ch.3 (#page=95)", pdfUrl: PDF_MOOD + "#page=95", task: "Binomial ও Poisson বিন্যাসের গড়, ভেদাঙ্ক ও MGF প্রমাণ করুন।", videoName: "Binomial & Poisson", videoUrl: "https://www.youtube.com/watch?v=qIzC1-9PwQo" },
-  { day: 6, week: 1, course: "এসিসিও ২১১১ + সিএসই ২১১৪", title: "হেনরি ফেয়লের ১৪ নীতি ও Clean Code নামকরণ", book: "Clean Code Ch.2 (#page=48)", pdfUrl: PDF_CLEANCODE + "#page=48", task: "ফেয়লের ১৪টি নীতি খাতায় নোট করুন এবং Clean Code রিফ্যাক্টরিং করুন।", videoName: "ব্যবস্থাপনার ১৪ নীতি", videoUrl: "https://www.youtube.com/watch?v=oNDcy0_HZzI" },
+  { day: 6, week: 1, course: "এসিসিও ২১১১ + সিএসই ২১৪২", title: "হেনরি ফেয়লের ১৪ নীতি ও Clean Code নামকরণ", book: "Clean Code Ch.2 (#page=48)", pdfUrl: PDF_CLEANCODE + "#page=48", task: "ফেয়লের ১৪টি নীতি খাতায় নোট করুন এবং Clean Code রিফ্যাক্টরিং করুন।", videoName: "ব্যবস্থাপনার ১৪ নীতি", videoUrl: "https://www.youtube.com/watch?v=oNDcy0_HZzI" },
   { day: 7, week: 1, course: "সাপ্তাহিক রিভিশন ১", title: "১ম সপ্তাহের ক্লাস নোট রিভিউ ও ল্যাব কোড যাচাই", book: "লিপশুলজ Ch.4 (#page=75)", pdfUrl: PDF_LIPSCHUTZ + "#page=75", task: "১ম সপ্তাহের ৬টি বিষয়ের ইন-পেজ শর্ট নোটগুলো রিভিশন দিন।", videoName: "Array Operations Lab", videoUrl: "https://www.youtube.com/watch?v=-MPP3-3DwEQ" },
 
   // সপ্তাহ ২
@@ -1385,7 +1403,7 @@ const dailyPlanData = [
   { day: 11, week: 2, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "PDNF, PCNF এবং ফার্স্ট-অর্ডার প্রেডিকেট লজিক (FOPL)", book: "ট্রেম্বলে Ch.1 (#page=50)", pdfUrl: PDF_TREMBLAY + "#page=50", task: "Principal DNF ও PCNF নির্ণয় এবং কোয়ান্টিফায়ার নেগেশন করুন।", videoName: "PDNF & PCNF Logic", videoUrl: "https://www.youtube.com/watch?v=zItFroaSmR0" },
   { day: 12, week: 2, course: "ম্যাথ ২১৩১ (ODE)", title: "Exact ODE, Integrating Factor ও বার্নোলি", book: "শেপলি রস Ch.2 (#page=45)", pdfUrl: PDF_ROSS + "#page=45", task: "৪টি নিয়মে I.F. নির্ণয় এবং বার্নোলির সমীকরণ কষুন।", videoName: "Exact ODE Examples", videoUrl: "https://www.youtube.com/watch?v=rizo1Jx95ww" },
   { day: 13, week: 2, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "নরমাল, এক্সপোনেনশিয়াল ও গামা বিন্যাস", book: "মুড ও গ্রেবিল Ch.3 (#page=115)", pdfUrl: PDF_MOOD + "#page=115", task: "নরমাল বিন্যাসের MGF প্রমাণ ও Z-টেস্ট অনুশীলন করুন।", videoName: "Normal Distribution", videoUrl: "https://www.youtube.com/watch?v=I_dhPETvll8" },
-  { day: 14, week: 2, course: "এসিসিও ২১১১ + সিএসই ২১১৪", title: "সাংগঠনিক কাঠামো ও কোড স্মেল রিফ্যাক্টরিং", book: "Clean Code Ch.3 (#page=65)", pdfUrl: PDF_CLEANCODE + "#page=65", task: "Line vs Functional Organization ও কোড স্মেল দূর করুন।", videoName: "Code Smells & Functions", videoUrl: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
+  { day: 14, week: 2, course: "এসিসিও ২১১১ + সিএসই ২১৪২", title: "সাংগঠনিক কাঠামো ও কোড স্মেল রিফ্যাক্টরিং", book: "Clean Code Ch.3 (#page=65)", pdfUrl: PDF_CLEANCODE + "#page=65", task: "Line vs Functional Organization ও কোড স্মেল দূর করুন।", videoName: "Code Smells & Functions", videoUrl: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
 
   // সপ্তাহ ৩
   { day: 15, week: 3, course: "সিএসই ২১২১ + ২১২২", title: "স্ট্যাক ও Infix থেকে Postfix রূপান্তর ও মূল্যায়ন", book: "লিপশুলজ Ch.6 (#page=170)", pdfUrl: PDF_LIPSCHUTZ + "#page=170", task: "Infix থেকে Postfix রূপান্তর করুন এবং ল্যাব কোড রান করুন।", videoName: "Infix to Postfix", videoUrl: "https://www.youtube.com/watch?v=92TmPsNRjwk" },
@@ -1402,7 +1420,7 @@ const dailyPlanData = [
   { day: 24, week: 4, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "গাণিতিক প্রমাণ কৌশল ও গাণিতিক আরোহ", book: "রোজেন Ch.1, 5 (#page=330)", pdfUrl: PDF_ROSEN + "#page=330", task: "গাণিতিক আরোহে ধারা ও বিভাজ্যতার প্রমাণ করুন।", videoName: "Mathematical Induction", videoUrl: "https://www.youtube.com/watch?v=wblW_M_HVQ8" },
   { day: 25, week: 4, course: "ম্যাথ ২১৩১ (ODE)", title: "Variation of Parameters ও Cauchy-Euler", book: "শেপলি রস Ch.4 (#page=142)", pdfUrl: PDF_ROSS + "#page=142", task: "Wronskian ও Cauchy-Euler সমীকরণ সমাধান করুন।", videoName: "Variation of Parameters", videoUrl: "https://www.youtube.com/watch?v=bTeWAkfPbYY" },
   { day: 26, week: 4, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "উত্তম প্রাক্কলক (Unbiased, Consistent, Sufficient)", book: "মুড ও গ্রেবিল Ch.7 (#page=280)", pdfUrl: PDF_MOOD + "#page=280", task: "X̄ ও S² নিরপেক্ষ প্রাক্কলক প্রমাণ করুন।", videoName: "Point Estimation", videoUrl: "https://www.youtube.com/watch?v=I_dhPETvll8" },
-  { day: 27, week: 4, course: "এসিসিও ২১১১ + সিএসই ২১১৪", title: "হিসাব সমীকরণ ও ডিফেনসিভ কোডিং", book: "Clean Code Ch.7 (#page=130)", pdfUrl: PDF_CLEANCODE + "#page=130", task: "হিসাব সমীকরণ টেবিল ও এক্সেপশন হ্যান্ডলিং ল্যাব করুন।", videoName: "হিসাব সমীকরণ", videoUrl: "https://www.youtube.com/watch?v=mq4Qh3zGN_c" },
+  { day: 27, week: 4, course: "এসিসিও ২১১১ + সিএসই ২১৪২", title: "হিসাব সমীকরণ ও ডিফেনসিভ কোডিং", book: "Clean Code Ch.7 (#page=130)", pdfUrl: PDF_CLEANCODE + "#page=130", task: "হিসাব সমীকরণ টেবিল ও এক্সেপশন হ্যান্ডলিং ল্যাব করুন।", videoName: "হিসাব সমীকরণ", videoUrl: "https://www.youtube.com/watch?v=mq4Qh3zGN_c" },
   { day: 28, week: 4, course: "১ম মূল্যায়ন (দিন ১-২৮)", title: "১ম ক্লাস টেস্ট প্রস্তুতি ও রিভিশন", book: "লিপশুলজ (#page=170)", pdfUrl: PDF_LIPSCHUTZ + "#page=170", task: "অ্যারে অ্যাড্রেস, স্ট্যাক-কিউ, CLA ও FOPL রিভিশন দিন।", videoName: "Month 1 Review", videoUrl: "https://www.youtube.com/watch?v=8BBf-O0OV-Y" },
 
   // সপ্তাহ ৫
@@ -1412,7 +1430,7 @@ const dailyPlanData = [
   { day: 32, week: 5, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "সেট, পাওয়ার সেট ও ফাংশন (Injective, Bijective)", book: "রোজেন Ch.2 (#page=135)", pdfUrl: PDF_ROSEN + "#page=135", task: "Bijective Function ও Floor/Ceiling অংক করুন।", videoName: "Sets & Functions", videoUrl: "https://www.youtube.com/watch?v=7zjhic8uTR4" },
   { day: 33, week: 5, course: "ম্যাথ ২১৩১ (ODE)", title: "Method of Frobenius সিরিজ সমাধান", book: "শেপলি রস Ch.6 (#page=225)", pdfUrl: PDF_ROSS + "#page=225", task: "Regular Singular Point ও Indicial Eq সমাধান করুন।", videoName: "Method of Frobenius", videoUrl: "https://www.youtube.com/watch?v=qCottDAh07Q" },
   { day: 34, week: 5, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "Cramer-Rao Lower Bound (CRLB) ও MLE", book: "মুড ও গ্রেবিল Ch.7 (#page=318)", pdfUrl: PDF_MOOD + "#page=318", task: "CRLB অসমতা প্রমাণ ও প্যারামিটারের MLE বের করুন।", videoName: "MLE & CRLB", videoUrl: "https://www.youtube.com/watch?v=I_dhPETvll8" },
-  { day: 35, week: 5, course: "এসিসিও ২১১১ + সিএসই ২১১৪", title: "জাবেদা, খতিয়ান, রেওয়ামিল ও assert ইউনিট টেস্টিং", book: "Clean Code (#page=150)", pdfUrl: PDF_CLEANCODE + "#page=150", task: "রেওয়ামিল তৈরি ও C প্রোগ্রামে assert টেস্ট চালান।", videoName: "জাবেদা ও খতিয়ান", videoUrl: "https://www.youtube.com/watch?v=JcUMrp4DCHw" },
+  { day: 35, week: 5, course: "এসিসিও ২১১১ + সিএসই ২১৪২", title: "জাবেদা, খতিয়ান, রেওয়ামিল ও assert ইউনিট টেস্টিং", book: "Clean Code (#page=150)", pdfUrl: PDF_CLEANCODE + "#page=150", task: "রেওয়ামিল তৈরি ও C প্রোগ্রামে assert টেস্ট চালান।", videoName: "জাবেদা ও খতিয়ান", videoUrl: "https://www.youtube.com/watch?v=JcUMrp4DCHw" },
 
   // সপ্তাহ ৬
   { day: 36, week: 6, course: "সিএসই ২১২১ + ২১২২", title: "বাইনারি ট্রি ও ট্রাভার্সাল (Preorder, Inorder, Postorder)", book: "লিপশুলজ Ch.7 (#page=220)", pdfUrl: PDF_LIPSCHUTZ + "#page=220", task: "স্ট্যাক দিয়ে নন-রিকার্সিভ ট্রাভার্সাল প্র্যাকটিস করুন।", videoName: "Binary Tree Traversals", videoUrl: "https://www.youtube.com/watch?v=hEa-TnV-tg0" },
@@ -1421,7 +1439,7 @@ const dailyPlanData = [
   { day: 39, week: 6, course: "সিএসই ২১৩১ (ডিসক্রিট)", title: "কাউন্টিং: বিন্যাস-সমাবেশ ও Pigeonhole Principle (Ch.6)", book: "রোজেন Ch.6 (#page=406)", pdfUrl: PDF_ROSEN + "#page=406", task: "Generalized Pigeonhole Principle ⌈N/k⌉ এর ১০টি অংক কষুন।", videoName: "Pigeonhole Principle", videoUrl: "https://www.youtube.com/watch?v=ALqugnIW4Es" },
   { day: 40, week: 6, course: "ম্যাথ ২১৩১ (ODE)", title: "ল্যাপ্লাস রূপান্তর (Laplace Transform) ও IVP সমাধান", book: "শেপলি রস Ch.9 (#page=390)", pdfUrl: PDF_ROSS + "#page=390", task: "Convolution Theorem ও ল্যাপ্লাস দিয়ে ODE সমাধান করুন।", videoName: "Laplace Transform", videoUrl: "https://www.youtube.com/watch?v=NqeUG8FEvCo" },
   { day: 41, week: 6, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "ইন্টারভ্যাল এস্টিমেশন: গড়ের Confidence Interval", book: "মুড ও গ্রেবিল Ch.8 (#page=375)", pdfUrl: PDF_MOOD + "#page=375", task: "গড়ের ৯৫% ও ৯৯% Confidence Interval নির্ণয় করুন।", videoName: "Confidence Intervals", videoUrl: "https://www.youtube.com/watch?v=hcDb12fsbBU" },
-  { day: 42, week: 6, course: "সিএসই ২১১৪ (প্রফেশনাল ল্যাব)", title: "Git ও GitHub: ব্রাঞ্চিং, মার্জ ও পুশ", book: "Clean Code (#page=48)", pdfUrl: PDF_CLEANCODE + "#page=48", task: "Git রিপোজিটরি ইনিশিয়ালাইজ ও রিমোট পুশ করুন।", videoName: "Git & GitHub Guide", videoUrl: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
+  { day: 42, week: 6, course: "সিএসই ২১৪২ (প্রফেশনাল ল্যাব)", title: "Git ও GitHub: ব্রাঞ্চিং, মার্জ ও পুশ", book: "Clean Code (#page=48)", pdfUrl: PDF_CLEANCODE + "#page=48", task: "Git রিপোজিটরি ইনিশিয়ালাইজ ও রিমোট পুশ করুন।", videoName: "Git & GitHub Guide", videoUrl: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
 
   // সপ্তাহ ৭
   { day: 43, week: 7, course: "সিএসই ২১২১ + ২১২২", title: "থ্রেডেড ট্রি, হিপ ট্রি (Heap Sort) ও হাফম্যান কোডিং", book: "লিপশুলজ Ch.7 (#page=249)", pdfUrl: PDF_LIPSCHUTZ + "#page=249", task: "Max-Heap গঠন ও হাফম্যান কোডিং টেবিল বানান।", videoName: "Huffman Coding & Heap", videoUrl: "https://www.youtube.com/watch?v=uDS8AkTAcIU" },
@@ -1456,7 +1474,7 @@ const dailyPlanData = [
   { day: 66, week: 10, course: "ম্যাথ ২১৩১ (অপটিমাইজেশন)", title: "কারুশ-কুন-টাকার (KKT Conditions) ও SQP", book: "শেপলি রস (#page=385)", pdfUrl: PDF_ROSS + "#page=385", task: "৪টি KKT শর্ত দিয়ে অসমতা অপটিমাইজেশন সমাধান করুন।", videoName: "KKT Conditions", videoUrl: "https://www.youtube.com/watch?v=FZN7RElmWk8" },
   { day: 67, week: 10, course: "স্ট্যাট ২১১১ (পরিসংখ্যান)", title: "ভেদাঙ্ক বিশ্লেষণ (One-Way ANOVA) ও GLM", book: "মুড ও গ্রেবিল Ch.10 (#page=508)", pdfUrl: PDF_MOOD + "#page=508", task: "ANOVA F-টেবিল পূরণ ও GLM লিংক ফাংশন নোট করুন।", videoName: "ANOVA Table", videoUrl: "https://www.youtube.com/watch?v=nk2CQITm_eo" },
   { day: 68, week: 10, course: "এসিসিও ২১১১ (হিসাববিজ্ঞান)", title: "আর্থিক অনুপাত বিশ্লেষণ (Ratio Analysis)", book: "ওপেনস্ট্যাক্স (#page=815)", pdfUrl: PDF_ACCOUNTING_FIN + "#page=815", task: "Current Ratio, Quick Ratio ও Debt-Equity অংক করুন।", videoName: "Ratio Analysis", videoUrl: "https://www.youtube.com/watch?v=XH5MmSjFUyo" },
-  { day: 69, week: 10, course: "সিএসই ২১১৪ (প্রফেশনাল ল্যাব)", title: "UML ডায়াগ্রাম ও LaTeX রিপোর্ট রাইটিং", book: "Clean Code (#page=165)", pdfUrl: PDF_CLEANCODE + "#page=165", task: "Class Diagram আঁকুন ও LaTeX রিপোর্ট কম্পাইল করুন।", videoName: "UML & LaTeX", videoUrl: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
+  { day: 69, week: 10, course: "সিএসই ২১৪২ (প্রফেশনাল ল্যাব)", title: "UML ডায়াগ্রাম ও LaTeX রিপোর্ট রাইটিং", book: "Clean Code (#page=165)", pdfUrl: PDF_CLEANCODE + "#page=165", task: "Class Diagram আঁকুন ও LaTeX রিপোর্ট কম্পাইল করুন।", videoName: "UML & LaTeX", videoUrl: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
   { day: 70, week: 10, course: "২য় মূল্যায়ন (দিন ২৯-৭০)", title: "২য় ক্লাস টেস্ট প্রস্তুতি ও সম্পূর্ণ সিলেবাস চেক", book: "রোজেন (#page=520)", pdfUrl: PDF_ROSEN + "#page=520", task: "১০০% সিলেবাস সম্পন্ন! সব মডিউলের প্রোগ্রেস মিলিয়ে নিন।", videoName: "Course Review", videoUrl: "https://www.youtube.com/watch?v=1sZxmHICwUU" },
 
   // সপ্তাহ ১১: ল্যাব ফাইনাল প্রস্তুতি
@@ -1465,7 +1483,7 @@ const dailyPlanData = [
   { day: 73, week: 11, course: "সিএসই ২১২২ ল্যাব ফাইনাল ৩", title: "ডাটা স্ট্রাকচার ল্যাব এক্সপেরিমেন্ট ১০–১৩ রিভিশন", book: "ল্যাব ট্যাব এক্সপেরিমেন্ট ১০–১৩", pdfUrl: PDF_LIPSCHUTZ + "#page=235", task: "BST, Huffman, Warshall, Linear Probing কোড রান করুন।", videoName: "BST & Graph Lab", videoUrl: "https://www.youtube.com/watch?v=shd5A35nAlQ" },
   { day: 74, week: 11, course: "সিএসই ২১১২ ল্যাব ফাইনাল ১", title: "ডিজিটাল ল্যাব এক্সপেরিমেন্ট ১–৪ রিভিশন", book: "ল্যাব ট্যাব এক্সপেরিমেন্ট ১–৪", pdfUrl: PDF_MANO + "#page=130", task: "7400, 7402, 7486, 7483 আইসির পিনআউট ও সত্যক সারণি পড়ুন।", videoName: "Logic Gates & Adder Lab", videoUrl: "https://www.youtube.com/watch?v=RK3P9L2ZXk4" },
   { day: 75, week: 11, course: "সিএসই ২১১২ ল্যাব ফাইনাল ২", title: "ডিজিটাল ল্যাব এক্সপেরিমেন্ট ৫–৮ রিভিশন", book: "ল্যাব ট্যাব এক্সপেরিমেন্ট ৫–৮", pdfUrl: PDF_MANO + "#page=206", task: "74151 MUX, 7476 JK ও Verilog কোড টেস্ট করুন।", videoName: "Flip-Flop & Counter Lab", videoUrl: "https://www.youtube.com/watch?v=t2LZtaNck_g" },
-  { day: 76, week: 11, course: "সিএসই ২১১৪ ল্যাব ফাইনাল", title: "ক্লিন কোড, Git ও LaTeX প্রজেক্ট রিভিশন", book: "Clean Code (#page=48)", pdfUrl: PDF_CLEANCODE + "#page=48", task: "ক্লিন কোড ও LaTeX রিপোর্ট ফাইনাল সাবমিশনের জন্য প্রস্তুত করুন।", videoName: "Git & Clean Code Final", videoUrl: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
+  { day: 76, week: 11, course: "সিএসই ২১৪২ ল্যাব ফাইনাল", title: "ক্লিন কোড, Git ও LaTeX প্রজেক্ট রিভিশন", book: "Clean Code (#page=48)", pdfUrl: PDF_CLEANCODE + "#page=48", task: "ক্লিন কোড ও LaTeX রিপোর্ট ফাইনাল সাবমিশনের জন্য প্রস্তুত করুন।", videoName: "Git & Clean Code Final", videoUrl: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
   { day: 77, week: 11, course: "ল্যাব ফাইনাল মক টেস্ট", title: "৩টি ল্যাবের ২৮টি এক্সপেরিমেন্ট ভাইভা প্রস্তুতি", book: "ল্যাব ট্যাব", pdfUrl: PDF_LIPSCHUTZ + "#page=170", task: "২৮টি ল্যাব এক্সপেরিমেন্টের সবকটি সম্পন্ন নিশ্চিত করুন।", videoName: "Lab Viva Master Review", videoUrl: "https://www.youtube.com/watch?v=hEa-TnV-tg0" },
 
   // সপ্তাহ ১২: প্রশ্নব্যাংক ও মডেল টেস্ট
@@ -1485,3 +1503,300 @@ const dailyPlanData = [
   { day: 89, week: 13, course: "ফাইনাল রিভিশন ৫", title: "স্ট্যাট ২১১১: স্ট্যাটিস্টিকস চূড়ান্ত উপপাদ্য", book: "মুড ও গ্রেবিল (#page=410)", pdfUrl: PDF_MOOD + "#page=410", task: "MGF, χ²-t-F, CRLB, Neyman-Pearson ও Gauss-Markov রিভিশন দিন।", videoName: "Stat Final Formulas", videoUrl: "https://www.youtube.com/watch?v=nk2CQITm_eo" },
   { day: 90, week: 13, course: "ফাইনাল রিভিশন ৬", title: "এসিসিও ২১১১: একাউন্টিং ও সেমিস্টার জয়!", book: "ওপেনস্ট্যাক্স (#page=273)", pdfUrl: PDF_ACCOUNTING_MGR + "#page=273", task: "অভিনন্দন! আপনার ৯০ দিনের পূর্ণাঙ্গ মাস্টারি রুটিন শেষ হয়েছে!", videoName: "Exam Ready Confidence", videoUrl: "https://www.youtube.com/watch?v=5jbVdXutZME" }
 ];
+
+// ============================================================================
+// ৬. প্রশ্ন-প্যাটার্ন বিশ্লেষণ (বিগত বছরের আসল প্রশ্নপত্র থেকে, ২০২৬-১২-২৬)
+// উৎস: ২১৭ পৃষ্ঠার merged PDF (নাম Math-2131 হলেও ভেতরে ৬টি থিওরি কোর্স +
+// ৩টি ল্যাবের প্রশ্নপত্র) + CSE Curriculum 2024-2025।
+// পদ্ধতি: একই প্রশ্নের দুই সংস্করণ (60 বনাম 52.5/40 বনাম 35 মার্কস) ও হুবহু
+// ডুপ্লিকেট কপি একবারই গোনা হয়েছে। সাম্প্রতিক বছর (2024–2025) সবচেয়ে
+// বেশি ওজন পেয়েছে, তারপর 2022–2023, তারপর পুরনো বছর।
+// সতর্কতা: এটি সম্ভাবনার হিসাব, গ্যারান্টি নয়। সিলেবাসের বাকি অংশ বাদ
+// দেওয়া যাবে না — বিশেষ করে Section থেকে নির্দিষ্ট সংখ্যক প্রশ্ন বাছতে হয়।
+// ============================================================================
+const examPatternMeta = {
+  updated: "২০২৬-১২-২৬",
+  source: "২১৭ পৃষ্ঠার merged প্রশ্নপত্র PDF + CSE Curriculum 2024-2025 (সেশন 2024-25)",
+  method: "ডুপ্লিকেট পেপার (একই প্রশ্ন, শুধু মার্কস আলাদা) একবার গোনা; 2024–2025 সালের প্যাটার্নকে সর্বোচ্চ ওজন, তারপর 2022–2023, তারপর পুরনো বছর।",
+  warning: "এটি সম্ভাবনার হিসাব, গ্যারান্টি নয়। টিয়ার-১ আগে শেষ করুন, তারপর টিয়ার-২; টিয়ার-৩ শুধু সময় থাকলে। সিলেবাস পুরোপুরি বাদ দেবেন না।"
+};
+
+const examPatternData = [
+  {
+    code: "CSE2121",
+    title: "ডাটা স্ট্রাকচার (Data Structure)",
+    papers: "স্বতন্ত্র সেট ১৪টি: 2012, 2014–2025 (2025 ও 2022-এর দুই সংস্করণ একবার গোনা; PDF-এর p92–108 হুবহু ডুপ্লিকেট কপি বাদ)",
+    recentShift: "⚠️ 2025-এ প্যাটার্ন স্পষ্ট বদলেছে: পুরনো array-address, binary search, hashing, infix→postfix বাদ গিয়ে এসেছে ADT, static/dynamic, adjacency list বনাম matrix-এর memory analysis, linked-list প্রোগ্রাম লেখা, recursion/C factorial, heap sort/heapify, BFS বনাম DFS। 2024 মাঝামাঝি ধাঁচের। তাই 2025-এর টপিক-তালিকাই এখন সবচেয়ে গুরুত্বপূর্ণ।",
+    tiers: [
+      { tier: "টিয়ার-১ (আগে শেষ করুন)", items: [
+        "Linked list: insert/delete/reverse, two-way/header list, array-র সঙ্গে তুলনা, প্রোগ্রাম লেখা (14/14 সেটে; 2025-এও প্রোগ্রাম আকারে)",
+        "Tree/BST: traversal (pre/in/postorder), insert/search, depth, array/linked representation (14/14)",
+        "Graph: adjacency matrix/list, BFS/DFS ও তুলনা, path matrix/Warshall, strongly connected (13/14; 2025-এ memory analysis সহ)",
+        "Heap: max-heap simulation, heapify, heap sort, priority queue (9/14; 2025-এ heap sort/heapify)",
+        "ADT, static বনাম dynamic, linear বনাম nonlinear সংজ্ঞা (2025-এর নতুন জোর)",
+        "Recursion: factorial (C প্রোগ্রাম), recursive delete, stack-এর ভূমিকা (2025)"
+      ]},
+      { tier: "টিয়ার-২ (তারপর)", items: [
+        "Stack/Queue/Priority queue + infix→prefix/postfix + postfix evaluation (12/14, তবে 2025-এ নেই — 2024 পর্যন্ত ছিল)",
+        "Hashing: hash function, chaining (একই keys বারবার), linear/plus-3 probing (11/14, 2025-এ নেই)",
+        "Array address: row/column-major, sparse matrix, pointer array (11/14, 2025-এ নেই)",
+        "Binary search simulation ও linear search তুলনা (10/14, 2025-এ নেই)",
+        "Huffman coding tree (2023, 2024-এ ছিল)",
+        "Threaded binary tree (2023, 2024)"
+      ]},
+      { tier: "টিয়ার-৩ (সময় থাকলে)", items: [
+        "Overflow/underflow, garbage collection",
+        "Binary indexed tree / STL vector (শুধু 2022)",
+        "কারিকুলামে থাকলেও প্রশ্নে প্রায় আসে না: segment tree, red-black, splay, K-d tree, suffix tree, B-tree/file indexing"
+      ]}
+    ],
+    topPredicted: [
+      "Linked-list প্রোগ্রাম: delete / max-min / even-odd count / reverse (2025 ধাঁচ)",
+      "Adjacency list বনাম matrix: memory analysis + BFS/DFS তুলনা",
+      "Heapify দিয়ে heap sort simulation",
+      "BST insert + traversal (pre/in/postorder)",
+      "ADT ও static/dynamic পার্থক্য; recursion দিয়ে factorial (C কোড)",
+      "Warshall path matrix / strongly connected যাচাই"
+    ]
+  },
+  {
+    code: "CSE2111",
+    title: "ডিজিটাল সিস্টেম ডিজাইন (Digital System Design)",
+    papers: "স্বতন্ত্র পেপার ~১১টি: 2017–2025 (2025 ও 2022-এর দুই সংস্করণ একবার গোনা)",
+    recentShift: "2024/2025-এ PLA/PAL/FPGA আসেনি (পুরনো বছরে বেশি ছিল)। Counter, adder, Verilog, MUX/decoder প্রতি বছরই আছে। 2025-এ number system/Hamming নেই, 2024-এ ছিল — তাই ওগুলো টিয়ার-২।",
+    tiers: [
+      { tier: "টিয়ার-১ (আগে শেষ করুন)", items: [
+        "Counter design: synchronous sequence, MOD-8 up/down, ripple, Johnson, BCD counter, frequency divider (প্রায় সব পেপারে, একাধিক প্রশ্ন)",
+        "Verilog/HDL: module লেখা (MUX, adder, counter), port rule, modeling style (প্রায় সব পেপারে)",
+        "Adder: full/half, ripple, carry-look-ahead, BCD adder (প্রায় সব)",
+        "MUX/DeMUX/decoder/encoder: design ও implement, 8-to-1 MUX, priority encoder (প্রায় সব)",
+        "Flip-flop: excitation/characteristic table, master-slave JK, D/T/JK conversion, timing (8/11)"
+      ]},
+      { tier: "টিয়ার-২ (তারপর)", items: [
+        "Boolean simplification (don't-care সহ), universal gate/NAND-only, XOR-NAND প্রমাণ (7/11)",
+        "Code converter: BCD↔binary, Excess-3, Gray, 7-segment (6/11)",
+        "Shift register: bidirectional, modes, serial/parallel (5/11)",
+        "Number system/complement, Hamming/parity (2024-এ ছিল, 2025-এ নেই)",
+        "Comparator / multiplier / subtractor"
+      ]},
+      { tier: "টিয়ার-৩ (সময় থাকলে)", items: [
+        "PLA/PAL/FPGA/PROM (6/11, কিন্তু 2024/2025-এ নেই)",
+        "RAM/ROM/SRAM/DRAM (4/11)"
+      ]}
+    ],
+    topPredicted: [
+      "Synchronous counter / MOD counter design (excitation table + K-map)",
+      "Verilog module: 8-to-1 MUX বা counter/adder",
+      "BCD adder বা carry-look-ahead adder design",
+      "MUX/decoder দিয়ে function implement",
+      "JK flip-flop: race-around ও master-slave; excitation table",
+      "Boolean simplification don't-care সহ"
+    ]
+  },
+  {
+    code: "CSE2131",
+    title: "ডিসক্রিট ম্যাথমেটিক্স (Discrete Mathematics)",
+    papers: "স্বতন্ত্র পেপার ৮টি: 2017–2024 (2022-এর দুই সংস্করণ একবার গোনা; 2025-এর পেপার এই PDF-এ নেই)",
+    recentShift: "সাম্প্রতিক (2023–24): Dijkstra (2024), handshaking theorem, planar graph/K₄, ordered rooted tree + traversal। Huffman/BST-words/chromatic number পুরনো (2017) ধারার। ⚠️ Counting/Pigeonhole ও Recurrence এই কোর্সের কারিকুলামে নেই এবং প্রশ্নপত্রেও প্রায় আসে না — আগের হাবে ওটা বেশি গুরুত্ব পেয়েছিল, এখন টিয়ার-৩।",
+    tiers: [
+      { tier: "টিয়ার-১ (আগে শেষ করুন)", items: [
+        "Proposition/predicate/quantifier: truth table, tautology, logical equivalence, quantifier অনুবাদ (8/8)",
+        "Binary relation: properties (reflexive/symmetric/transitive), relation matrix, closure (8/8)",
+        "Graph: bipartite, Euler/Hamilton, adjacency/incidence matrix, isomorphism, planar (8/8)",
+        "Warshall transitive closure (6/8, প্রায় প্রতি বছর একই ধরনের)",
+        "Poset/Hasse diagram/lattice, maximal/minimal, GLB/LUB (7/8)",
+        "Tree/spanning tree: DFS/Prim/Kruskal, traversal (7/8)",
+        "Function (composite, injective/surjective) ও set/bit string (7/8)"
+      ]},
+      { tier: "টিয়ার-২ (তারপর)", items: [
+        "Rules of inference ও proof (contradiction, induction) (6/8)",
+        "DNF/CNF normal form (4/8)",
+        "Dijkstra shortest path (2024-এ এসেছে — সাম্প্রতিক বলে গুরুত্ব বেশি)",
+        "Handshaking theorem, ordered rooted tree traversal"
+      ]},
+      { tier: "টিয়ার-৩ (সময় থাকলে)", items: [
+        "FOPL clausal form / resolution / unification (কারিকুলামে আছে, প্রশ্নে কম)",
+        "Counting/Pigeonhole ও Recurrence relation (কারিকুলামে নেই, প্রশ্নেও প্রায় নেই)",
+        "Graph coloring/chromatic number, algebraic structure"
+      ]}
+    ],
+    topPredicted: [
+      "Quantifier অনুবাদ + tautology/truth table",
+      "Relation properties যাচাই + Warshall transitive closure",
+      "Hasse diagram আঁকা + lattice যাচাই (GLB/LUB)",
+      "Euler/Hamilton path ও bipartite graph যাচাই",
+      "Spanning tree (Prim/Kruskal) বা Dijkstra (2024 ধাঁচ)",
+      "Composite function ও injective/surjective প্রমাণ"
+    ]
+  },
+  {
+    code: "MATH2131",
+    title: "ডিফারেনশিয়াল ইকুয়েশনস ও অপটিমাইজেশন (MATH 2131)",
+    papers: "স্বতন্ত্র সেট ৫টি: 2021, 2022, 2023, 2024, 2025 (2025 ও 2022-এর দুই সংস্করণ একবার গোনা; PDF-এ একই সেট দুই জায়গায় আছে)",
+    recentShift: "2025-এ Section-B-তে partial derivatives (continuity, directional derivative) ও manufacturer graphical optimization নতুন। Farm profit + steepest descent একই function দিয়ে 2025, 2024, 2022-এ হুবহু এসেছে। তাত্ত্বিক convex/SQP শুধু 2021-এ ছিল, পরে আর আসেনি। PDE/Laplace/Helmholtz কারিকুলামে থাকলেও সাম্প্রতিক প্রশ্নে প্রায় নেই।",
+    tiers: [
+      { tier: "টিয়ার-১ (আগে শেষ করুন)", items: [
+        "ODE সংজ্ঞা, order ও degree নির্ণয়, ODE গঠন (5/5)",
+        "Homogeneous ODE সমাধান (4/5)",
+        "Exact ODE + IVP (একই সমীকরণ বারবার) ও exactness-এর শর্ত প্রমাণ (4/5)",
+        "Bernoulli সমীকরণ (4/5)",
+        "Regular singular point যাচাই (5/5)",
+        "Power series solution (5/5)",
+        "Farm profit maximization (4/5, একই অংক হুবহু)",
+        "Steepest descent method (4/5, একই function হুবহু)",
+        "Optimization সংজ্ঞা: constrained/unconstrained, minimizer, arg min (5/5)"
+      ]},
+      { tier: "টিয়ার-২ (তারপর)", items: [
+        "Integrating factor দিয়ে IVP (2025)",
+        "Undetermined coefficients / operator method (3/5)",
+        "Variation of parameters: y''+y=tan x (2/5)",
+        "Graphical LP: z=2x+3y ধরনের (2024, 2023, 2022)",
+        "Partial derivatives: continuity, fxy≠fyx, directional derivative (2025 — সাম্প্রতিক বলে গুরুত্ব বেশি)",
+        "Manufacturer graphical formulation (2025)",
+        "Extreme points ও sphere-এ largest box; first-order necessary condition যাচাই",
+        "Single-variable optimization: f′(x*)=0 প্রমাণ; temperature gradient direction"
+      ]},
+      { tier: "টিয়ার-৩ (সময় থাকলে)", items: [
+        "Lagrange multiplier (শুধু 2023)",
+        "Convex/epigraph/golden section/SQP তত্ত্ব (শুধু 2021)",
+        "PDE, Laplace/Poisson/Helmholtz/diffusion equation, Green's function (কারিকুলামে আছে, সাম্প্রতিক প্রশ্নে নেই)",
+        "KKT শর্তাবলি (আগের হাবে ছিল; প্রশ্নপত্রে সরাসরি আসেনি)"
+      ]}
+    ],
+    topPredicted: [
+      "Order/degree নির্ণয় + y=cx² থেকে ODE গঠন",
+      "Homogeneous ODE: (x³+y³)dx−3xy²dy=0 ধরনের",
+      "Exact ODE IVP ও Bernoulli: dy/dx+xy=xy² ধরনের",
+      "Regular singular point + power series solution",
+      "Farm profit maximization (20x₁+26x₂+4x₁x₂−4x₁²−3x₂²)",
+      "Steepest descent: f=x₁−x₂+2x₁²+2x₁x₂+x₂², X₁=(0,0) থেকে"
+    ]
+  },
+  {
+    code: "STAT2111",
+    title: "থিওরি অব স্ট্যাটিস্টিকস (Theory of Statistics)",
+    papers: "পেপার ১০টি: 2018–2025 (2025 ও 2022-এর দুই সংস্করণসহ; ৬টি প্রশ্নের মধ্যে ৪টি উত্তর)",
+    recentShift: "2025-এ F/t/χ² একসাথে এসেছে। সাম্প্রতিক বছর পুরনো প্রশ্নেরই পুনর্ব্যবহার — নতুন টপিক প্রায় নেই। ⚠️ OLS/ANOVA/Gauss-Markov এই কোর্সের কারিকুলামে নেই এবং প্রশ্নেও আসে না — আগের হাবে ওটা ছিল, এখন টিয়ার-৩।",
+    tiers: [
+      { tier: "টিয়ার-১ (আগে শেষ করুন)", items: [
+        "Chi-square distribution: pdf, MGF, properties (9/10)",
+        "Estimation: estimator/estimate, unbiased/consistent, MLE (normal/Poisson) (9/10)",
+        "Contingency table / chi-square independence test, 2×2 table সহ (9/10)",
+        "Hypothesis testing: Type-I/II error, critical region, mean/variance/proportion test (9/10)",
+        "Non-parametric test: sign test, Mann-Whitney, run test (8/10)"
+      ]},
+      { tier: "টিয়ার-২ (তারপর)", items: [
+        "F ও t distribution এবং χ²-এর সঙ্গে সম্পর্ক (6/10; 2025-এ একসাথে)",
+        "Sampling distribution, Fisher's lemma (5/10)",
+        "Power of test, most powerful test (3/10)",
+        "Bartlett's test, correlation/regression coefficient test (কারিকুলামে আছে)"
+      ]},
+      { tier: "টিয়ার-৩ (সময় থাকলে)", items: [
+        "CRLB ও Neyman-Pearson lemma (কারিকুলামে সরাসরি নেই, প্রশ্নে কম)",
+        "OLS, ANOVA, Gauss-Markov BLUE (কারিকুলামে নেই, প্রশ্নেও নেই)"
+      ]}
+    ],
+    topPredicted: [
+      "χ² distribution-এর MGF/properties প্রমাণ",
+      "MLE নির্ণয় (normal বা Poisson) + unbiased/consistent যাচাই",
+      "Contingency table দিয়ে independence test",
+      "Hypothesis test: critical region ও error-এর হিসাব",
+      "Sign test / run test (non-parametric)",
+      "F, t, χ²-এর আন্তঃসম্পর্ক"
+    ]
+  },
+  {
+    code: "ACCO2111",
+    title: "ইন্ডাস্ট্রিয়াল ম্যানেজমেন্ট ও অ্যাকাউন্ট্যান্সি (ACCO 2111)",
+    papers: "স্বতন্ত্র পেপার ~১১টি: 2016–2025 (2025-এর দুই সংস্করণ একবার গোনা; ৪টি প্রশ্নের উত্তর, প্রতি সেকশন থেকে ২টি)",
+    recentShift: "2025-এ নতুন জোর: planning steps, factory location/plant layout, double-column cash book, accounting cycle। Leadership/Likert শুধু 2022-এ ছিল।",
+    tiers: [
+      { tier: "টিয়ার-১ (আগে শেষ করুন)", items: [
+        "Journalize transactions / tabular analysis (প্রায় 12/12)",
+        "Business/industry/commerce সংজ্ঞা ও পার্থক্য, ব্যবসার প্রকার (প্রায় সব পেপারে)",
+        "Trial balance প্রস্তুত/সংশোধন (8/12)",
+        "Management functions/principles/levels (9/12)",
+        "Maslow/motivation theory (2025, 2024, 2023 সহ ঘনঘন)",
+        "CVP / break-even analysis (2023 পর্যন্ত ঘনঘন; সাম্প্রতিকেও রাখুন)"
+      ]},
+      { tier: "টিয়ার-২ (তারপর)", items: [
+        "Worksheet + financial statements (2025, 2024, 2023, 2019, 2018)",
+        "Factory location ও plant layout (2025-এ নতুন জোর)",
+        "Planning steps, accounting cycle, double-column cash book (2025)",
+        "Ledger T-account, cost classification",
+        "Sole proprietorship/partnership/company: বৈশিষ্ট্য, সুবিধা-অসুবিধা",
+        "Accounting information-এর users, accounting equation"
+      ]},
+      { tier: "টিয়ার-৩ (সময় থাকলে)", items: [
+        "Leadership/Likert (শুধু 2022)",
+        "EOQ inventory, ratio analysis (আগের হাবে ছিল; প্রশ্নে কম)",
+        "Conflict/union management, work environment (কারিকুলামে আছে, প্রশ্নে কম)"
+      ]}
+    ],
+    topPredicted: [
+      "লেনদেন journalize করা (Section-B-তে প্রায় নিশ্চিত)",
+      "Trial balance তৈরি/সংশোধন",
+      "Business বনাম industry বনাম commerce পার্থক্য",
+      "Management functions/principles/levels",
+      "Maslow-এর need hierarchy",
+      "Break-even point-এর অংক / worksheet থেকে financial statements"
+    ]
+  },
+  {
+    code: "LABS",
+    title: "ল্যাব কোর্সসমূহ (CSE2112, CSE2122, CSE2142)",
+    papers: "ল্যাব প্রশ্নপত্র: 2022 ও 2024 (PDF p185–193)",
+    recentShift: "CSE2142-তে একই StudentList refactoring task 2022 ও 2024 দুই বছরেই এসেছে। DSD Lab-এ adder-subtractor, BCD↔Excess-3, counter প্রতি বছর। DS Lab 2024: array/linked list/infix-postfix; 2022: max product/postfix evaluate/Warshall।",
+    tiers: [
+      { tier: "টিয়ার-১ (আগে শেষ করুন)", items: [
+        "CSE2142: StudentList refactoring task (দুই বছরেই হুবহু)",
+        "CSE2112 DSD Lab: adder-subtractor, BCD↔Excess-3 converter, counter",
+        "CSE2122 DS Lab: linked list, infix→postfix ও postfix evaluation, array প্রোগ্রাম"
+      ]},
+      { tier: "টিয়ার-২ (তারপর)", items: [
+        "DS Lab: Warshall, max product ধরনের array প্রোগ্রাম",
+        "DSD Lab: MUX/decoder IC, flip-flop IC pinout"
+      ]},
+      { tier: "টিয়ার-৩ (সময় থাকলে)", items: [
+        "বাকি ল্যাব এক্সপেরিমেন্টের viva প্রশ্ন"
+      ]}
+    ],
+    topPredicted: [
+      "StudentList refactoring (CSE2142)",
+      "Adder-subtractor ও BCD↔Excess-3 (CSE2112)",
+      "Linked list ও postfix evaluation প্রোগ্রাম (CSE2122)"
+    ]
+  }
+];
+
+// মডিউলভিত্তিক অগ্রাধিকার: প্রশ্ন-প্যাটার্ন অনুযায়ী কোন মডিউল আগে পড়বেন।
+// tier: 1 = আগে, 2 = তারপর, 3 = সময় থাকলে। note = কেন এই অগ্রাধিকার।
+const modulePriorityData = {
+  cse2121_m1: { tier: 2, note: "Array address/hashing ধাঁচের প্রশ্ন 2025-এ বাদ গেছে; 2024 পর্যন্ত ছিল। ADT/static-dynamic অংশটা টিয়ার-১।" },
+  cse2121_m2: { tier: 2, note: "Stack/queue ও infix-postfix 12/14 সেটে, কিন্তু 2025-এ নেই। Recursion অংশ টিয়ার-১।" },
+  cse2121_m3: { tier: 1, note: "Linked list 14/14 সেটে; 2025-এ প্রোগ্রাম লেখা আকারে।" },
+  cse2121_m4: { tier: 1, note: "Tree/BST 14/14; heap/heapify/heap sort 2025-এও আছে। AVL/Huffman টিয়ার-২।" },
+  cse2121_m5: { tier: 1, note: "Graph/BFS/DFS/Warshall 13/14; 2025-এ adjacency memory analysis। Hashing/B-tree অংশ টিয়ার-২/৩।" },
+  cse2111_m1: { tier: 1, note: "Adder ও MUX/decoder প্রায় সব পেপারে।" },
+  cse2111_m2: { tier: 1, note: "Flip-flop 8/11 পেপারে; counter design-এর ভিত্তি।" },
+  cse2111_m3: { tier: 1, note: "Counter প্রায় সব পেপারে একাধিক প্রশ্ন। PLA/RAM অংশ টিয়ার-৩ (2024/25-এ নেই)।" },
+  cse2111_m4: { tier: 1, note: "Verilog/HDL প্রায় সব পেপারে।" },
+  cse2131_m1: { tier: 1, note: "Proposition/quantifier 8/8। FOPL resolution অংশ টিয়ার-৩।" },
+  cse2131_m2: { tier: 1, note: "Function/set/proof ঘনঘন আসে।" },
+  cse2131_m3: { tier: 3, note: "Counting/Recurrence কারিকুলামে নেই, প্রশ্নেও প্রায় আসে না।" },
+  cse2131_m4: { tier: 1, note: "Relation 8/8, Warshall 6/8, Hasse/poset 7/8।" },
+  cse2131_m5: { tier: 1, note: "Graph 8/8, spanning tree 7/8, Dijkstra 2024-এ।" },
+  math2131_m1: { tier: 1, note: "Homogeneous/exact/Bernoulli/order-degree প্রতি পেপারে।" },
+  math2131_m2: { tier: 1, note: "Regular singular point ও power series 5/5। Laplace অংশ টিয়ার-৩।" },
+  math2131_m3: { tier: 3, note: "PDE কারিকুলামে আছে, সাম্প্রতিক প্রশ্নে প্রায় নেই।" },
+  math2131_m4: { tier: 2, note: "Partial derivatives 2025-এ নতুন এসেছে — গুরুত্ব বাড়ছে।" },
+  math2131_m5: { tier: 1, note: "Farm profit ও steepest descent একই অংক বারবার। KKT অংশ টিয়ার-৩।" },
+  stat2111_m1: { tier: 1, note: "χ²/F/t distribution 9/10 পেপারে।" },
+  stat2111_m2: { tier: 1, note: "Estimation/MLE 9/10। CRLB অংশ টিয়ার-৩।" },
+  stat2111_m3: { tier: 1, note: "Hypothesis testing ও contingency test 9/10। Neyman-Pearson টিয়ার-৩।" },
+  stat2111_m4: { tier: 3, note: "OLS/ANOVA কারিকুলামে নেই, প্রশ্নেও আসে না। বদলে non-parametric test (sign/run) টিয়ার-১ — প্রশ্ন-প্যাটার্ন ট্যাব দেখুন।" },
+  acco2111_m1: { tier: 1, note: "Business/management/Maslow প্রায় সব পেপারে।" },
+  acco2111_m2: { tier: 2, note: "Plant layout 2025-এ এসেছে; EOQ প্রশ্নে কম।" },
+  acco2111_m3: { tier: 1, note: "Journal/trial balance/worksheet প্রায় নিশ্চিত।" },
+  acco2111_m4: { tier: 1, note: "CVP/break-even ঘনঘন আসে।" }
+};
