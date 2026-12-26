@@ -1,101 +1,61 @@
-# রাজশাহী বিশ্ববিদ্যালয় সিএসই ২য় বর্ষ ১ম সেমিস্টার মাস্টারি হাব (ভার্সন ৩.১)
-### Rajshahi University Department of CSE - 2nd Year 1st Semester Academic Mastery Hub
+# RU CSE 2·1 Exam Radar
 
-সম্পূর্ণ সিলেবাস কভারেজ, ইন-পেজ নোট, গাণিতিক সূত্র, সরাসরি পাঠ্যবইয়ের পৃষ্ঠা (#page) ওপেনার, রানযোগ্য C ও Verilog কোডবুক এবং ৯০ দিনের ইন্টারঅ্যাক্টিভ ডেইলি মাস্টারি রুটিন সম্বলিত একক ওয়েব প্ল্যাটফর্ম।
+**University of Rajshahi (Affiliated Colleges) — Department of Computer Science & Engineering**  
+**2nd Year, 1st Semester (3rd Semester / Part-II Odd) · Curriculum Session 2024–2025 (Exam 2026)**
 
----
-
-## 🌟 প্রধান বৈশিষ্ট্যসমূহ (Key Features)
-
-1. **ডার্ক ও লাইট থিম (Flawless Theme Toggle):**
-   - ডার্ক ও লাইট মোডের মধ্যে তাৎক্ষণিক সুইচ করার সুবিধা।
-   - চোখের জন্য আরামদায়ক কালার প্যালেট ও পারফেক্ট কনট্রাস্ট।
-   - ব্যবহারকারীর পছন্দ স্বয়ংক্রিয়ভাবে `localStorage`-এ সংরক্ষিত থাকে।
-
-2. **বিষয়ভিত্তিক ইন-পেজ মাস্টার নোট ও লাইভ সার্চ (Subject-wise Notes):**
-   - সেমিস্টারের সকল ৯টি কোর্স (৬টি থিওরি ও ৩টি ল্যাব) কভার করা হয়েছে।
-   - প্রতিটি অধ্যায়ের গাণিতিক সূত্র, প্রমাণ, অ্যালগরিদম ও রানযোগ্য কোড পেজের ভেতরেই দেওয়া আছে।
-   - লাইভ ইনস্ট্যান্ট সার্চের মাধ্যমে যেকোনো সূত্র, টপিক বা কোড নিমিষেই খুঁজে বের করা যায়।
-
-3. **সরাসরি পিডিএফ পাঠ্যবইয়ের নির্দিষ্ট পৃষ্ঠা ওপেনার (Direct PDF Deep-Linker):**
-   - প্রতিটি অধ্যায় ও সূত্রের পাশে সরাসরি পাঠ্যবইয়ের নির্দিষ্ট পৃষ্ঠা খোলার বাটন (`#page=N`) যুক্ত।
-   - যেকোনো বই নির্বাচন করে নির্দিষ্ট পৃষ্ঠা নম্বর লিখে সরাসরি ব্রাউজারে জাম্প করার ফিচার।
-
-4. **৯০ দিনের ইন্টারঅ্যাক্টিভ ডেইলি ট্র্যাকার (90-Day Interactive Daily Tracker):**
-   - ১৪ সপ্তাহের দিনভিত্তিক সূচি ও ইউনিক রিসোর্স।
-   - ক্লিকযোগ্য চেকবক্স: টিক দেওয়ার সাথে সাথে রিয়েল-টাইমে ভিজ্যুয়াল স্ট্রাইকথ্রু ও সামগ্রিক অগ্রগতি আপডেট হয় কোনো পেজ রিলোড বা স্ক্রোল জাম্প ছাড়াই।
-   - সপ্তাহভিত্তিক ফিল্টারিং এবং "শুধু অসমাপ্ত দিনগুলো" দেখার অপশন।
-
-5. **মডেল ব্রড প্রশ্নব্যাংক ও আসল রাবি প্রশ্ন সংরক্ষণাগার (Question Bank & Real Past Archive):**
-   - সিলেবাসভিত্তিক গুরুত্বপূর্ণ ব্রড মডেল প্রশ্নাবলি ও উত্তর নির্দেশিকা।
-   - কলেজ বা বিভাগ থেকে পাওয়া বিগত বছরের প্রশ্ন সালসহ সংরক্ষণ ও ট্র্যাকিং করার ব্যবস্থা।
-
-6. **৩টি ল্যাব কোর্সের ২৮টি এক্সপেরিমেন্ট কোডবুক (28 Lab Experiments Codebook):**
-   - সিএসই ২১২২: ডাটা স্ট্রাকচার ল্যাব (১৩টি রানযোগ্য C প্রোগ্রাম)
-   - সিএসই ২১১২: ডিজিটাল সিস্টেম ডিজাইন ল্যাব (৮টি আইসি পিনআউট ও Verilog HDL কোড)
-   - সিএসই ২১৪২: প্র্যাকটিসেস ইন প্রফেশনাল কোড ডেভেলপমেন্ট (৭টি ক্লিন কোড, Git, ইউনিট টেস্ট ও LaTeX প্র্যাকটিস)
-   - এক ক্লিকে সম্পূর্ণ কোড ক্লিপবোর্ডে কপি করার সুবিধা।
-
-7. **রাবি গ্রেডিং ও উপস্থিতি ক্যালকুলেটর (RU Attendance & SGPA Calculator):**
-   - অর্ডিন্যান্স ৬.২.৪ ও ১৩ ধারা অনুযায়ী উপস্থিতি শতাংশ ও প্রাপ্ত নম্বর হিসাব।
-   - ১৯ ক্রেডিটের পূর্ণাঙ্গ SGPA সিমুলেটর।
-
-8. **ডিপ স্টাডি পোমোডোরো টাইমার ও পার্সোনাল নোটবুক:**
-   - ২৫ মিনিট, ৫০ মিনিট ফোকাস সেশন ও ৫ মিনিট বিরতি টাইমার।
-   - স্বয়ংক্রিয়ভাবে সংরক্ষিত কোর্সওয়ারাইজ নোটপ্যাড।
-
-9. **পিডিএফ প্রিন্ট ও ব্যাকআপ ব্যবস্থা:**
-   - এক ক্লিকে ৯০ দিনের রুটিন বা প্রশ্নব্যাংক প্রিন্ট / "Save as PDF" করার সুবিধা।
-   - সমস্ত ডাটা JSON আকারে ব্যাকআপ ডাউনলোড করার সুবিধা।
+A focused, distraction-free exam preparation dashboard rebuilt directly from **actual deduplicated RU past question papers (2017–2025)** and the **official 2024–2025 RU CSE Curriculum**.
 
 ---
 
-## 📚 সিলেবাসের অন্তর্ভুক্ত কোর্সসমূহ
+## What Changed in This Clean Rebrand (v4.0)
 
-| কোর্স কোড | কোর্সের নাম | ক্রেডিট | ধরন |
-|---|---|---|---|
-| **CSE 2121** | Data Structure | ৩.০ | থিওরি |
-| **CSE 2122** | Data Structure Lab | ১.০ | ল্যাব |
-| **CSE 2111** | Digital System Design | ৩.০ | থিওরি |
-| **CSE 2112** | Digital System Design Lab | ১.০ | ল্যাব |
-| **CSE 2131** | Discrete Mathematics | ৩.০ | থিওরি |
-| **MATH 2131** | Differential Equations & Optimization | ৩.০ | থিওরি |
-| **STAT 2111** | Theory of Statistics | ২.০ | থিওরি |
-| **ACCO 2111** | Industrial Management & Accountancy | ২.০ | থিওরি |
-| **CSE 2142** | Practices in Professional Code Development | ১.০ | ল্যাব |
-
----
-
-## 🚀 লোকালি চালু ও ব্যবহার করার নিয়ম
-
-এই প্রজেক্টটি সম্পূর্ণ স্ট্যান্ডার্ড পিওর ওয়েব টেকনোলজি (HTML5, Modern CSS, Vanilla JavaScript) দ্বারা তৈরি। কোনো অতিরিক্ত লাইব্রেরি ইনস্টল করার ঝামেলা নেই।
-
-১. রিপোজিটরিটি ক্লোন করুন:
-\`\`\`bash
-git clone https://github.com/gitinfobd/semisterwise.git
-\`\`\`
-২. ফোল্ডারে প্রবেশ করুন এবং ব্রাউজারে `index.html` ফাইলটি ওপেন করুন:
-\`\`\`bash
-cd semisterwise
-start index.html
-\`\`\`
+- Rebranded cleanly as **RU CSE 2·1 Exam Radar** with a crisp dark/light design (no cluttered widgets or stray files).
+- Fixed official course code **`CSE2142` (Writing Professional Code Lab)** — removed the old incorrect `CSE2114`.
+- Removed out-of-syllabus / unasked topics (Discrete Counting & Recurrence, Statistics CRLB / Neyman-Pearson / ANOVA, Math PDE / KKT, ACCO EOQ / Financial Ratios).
+- Replaced the old generic 90-day calendar with **evidence-based exam intelligence**:
+  1. **Topic × Year × Question-Number Frequency Matrix** (recent 2023–2025 patterns weighted highest).
+  2. **Top 10 Highest-Probability Predictions** per theory course (60 total), each with its exact reason/evidence and expandable concise solution key.
+  3. **Real Past Questions Archive** (deduplicated 60/52.5 and 40/35 mark variants counted once) + custom CT/exam question logger.
+  4. **Short-Time Priority Study Roadmap** (`S-Tier → A-Tier → B-Tier`).
+  5. **Real RU Lab Final Exam Guide** for `CSE2122`, `CSE2112`, and `CSE2142` (2022 & 2024 real exam problems + copyable C, Verilog, Java & Git workflows).
+  6. **100% Verified Working Books & Topic-Accurate YouTube Classes** (replaced dead `Ross` & `Mood` PDFs and mismatched video links).
 
 ---
 
-## 💻 লাইভ ডেপ্লয়মেন্ট
+## Official 9 Courses (19 Credits · 475 Marks)
 
-প্রজেক্টটি GitHub Pages অথবা Vercel-এ সরাসরি ডেপ্লয় করার জন্য সম্পূর্ণ প্রস্তুত।
+| Code | Course Title | Credits | Marks | Type | Data Analyzed |
+|---|---|---:|---:|---|---|
+| `CSE2121` | Data Structure | 3.0 | 75 | Theory | 2018–2025 (8 unique years) |
+| `CSE2111` | Digital System Design | 3.0 | 75 | Theory | 2017–2025 (9 unique years) |
+| `CSE2131` | Discrete Mathematics | 3.0 | 75 | Theory | 2017–2024 (7 unique years)* |
+| `MATH2131` | Differential Equations & Optimization | 3.0 | 75 | Theory | 2021–2025 (5 unique years) |
+| `STAT2111` | Theory of Statistics | 2.0 | 50 | Theory | 2018–2025 (8 unique years) |
+| `ACCO2111` | Industrial Management & Accountancy | 2.0 | 50 | Theory | 2017–2025 (10 sets) |
+| `CSE2122` | Data Structure Lab | 1.0 | 25 | Lab | 2022 & 2024 Finals |
+| `CSE2112` | Digital System Design Lab | 1.0 | 25 | Lab | 2022 & 2024 Finals |
+| `CSE2142` | Writing Professional Code Lab | 1.0 | 25 | Lab | 2022 & 2024 Finals |
+
+*\*2025 `CSE2131` question paper was not present in the merged source PDF.*
+
 ---
 
-## 🎯 প্রশ্ন-প্যাটার্ন আপডেট (২০২৬-১২-২৬)
+## Structure
 
-বিগত বছরের আসল প্রশ্নপত্র (২১৭ পৃষ্ঠার merged PDF — ৬টি থিওরি কোর্স + ৩টি ল্যাব) ও কারিকুলাম মিলিয়ে টপিকগুলো নতুন করে সাজানো হয়েছে:
+```text
+├── index.html          # Semantic UI shell (native dialogs, accessible tabs)
+├── style.css           # Modern dark/light CSS design system + print stylesheet
+├── app.js              # Interactive radar, labs, resources, calculators & backup
+├── data/
+│   ├── curriculum.js   # Official 9 courses, rules, roadmap & verified links
+│   ├── radar-part1.js  # CSE2121, CSE2111, CSE2131 matrix, top 10 & past papers
+│   ├── radar-part2.js  # MATH2131, STAT2111, ACCO2111 matrix, top 10 & past papers
+│   └── labs.js         # CSE2122, CSE2112, CSE2142 real lab exam code & Git guide
+└── vercel.json         # Static Vercel deployment config
+```
 
-- **নতুন ট্যাব:** "🎯 প্রশ্ন-প্যাটার্ন ও টপিক অগ্রাধিকার" — প্রতি কোর্সে টিয়ার-১/২/৩ টপিক, ফ্রিকোয়েন্সি, সাম্প্রতিক প্যাটার্ন বদল ও সবচেয়ে সম্ভাব্য প্রশ্ন।
-- **ডুপ্লিকেট বাদ:** একই প্রশ্নের দুই সংস্করণ (60 বনাম 52.5 মার্কস) ও হুবহু কপি একবার গোনা; 2024–2025 সালের প্যাটার্নকে সর্বোচ্চ ওজন।
-- **মডিউল অগ্রাধিকার:** বিষয়ভিত্তিক নোটে প্রতিটি মডিউলের গায়ে টিয়ার ও কারণ।
-- **প্রশ্নব্যাংক:** মডেল প্রশ্নের ফ্রিকোয়েন্সি আসল হিসাব দিয়ে আপডেট + ১৬টি নতুন সম্ভাব্য প্রশ্ন।
-- বিস্তারিত: [EXAM-PATTERN-ANALYSIS.md](EXAM-PATTERN-ANALYSIS.md)
+## Run Locally
 
-⚠️ এটি সম্ভাবনার হিসাব, গ্যারান্টি নয় — সিলেবাসের বাকি অংশ বাদ দেওয়া যাবে না।
+No build step or dependencies required. Open `index.html` directly in any modern browser, or serve statically.
 
+> **Disclaimer:** Frequency analysis helps prioritize high-yield topics when time is short; it is not a guarantee. Always understand core syllabus concepts alongside past-paper patterns.
