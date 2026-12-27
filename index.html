@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RU CSE 2·1 Exam Radar — ২য় বর্ষ ১ম সেমিস্টার প্রশ্ন বিশ্লেষণ ও প্রস্তুতি</title>
-  <meta name="description" content="রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) CSE ২য় বর্ষ ১ম সেমিস্টারের ২০১৬–২০২৫ সালের আসল প্রশ্নপত্র বিশ্লেষণ, টপিক×সাল ম্যাট্রিক্স, টপ ১০ সম্ভাব্য প্রশ্ন, ল্যাব ফাইনাল গাইড ও ভেরিফায়েড বই-ক্লাস।">
-  <meta property="og:title" content="RU CSE 2·1 Exam Radar">
-  <meta property="og:description" content="আসল রাবি প্রশ্নপত্র (২০১৬–২০২৫) বিশ্লেষণ করে তৈরি ৩য় সেমিস্টারের ফোকাসড এক্সাম প্রিপারেশন হাব।">
+  <meta name="description" content="রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) CSE ২য় বর্ষ ১ম সেমিস্টারের ২০১৭–২০২৫ প্রশ্ন বিশ্লেষণ, ৬০টি খাতায় লেখার মতো পূর্ণাঙ্গ প্রশ্নোত্তর (5★ রেটিং), ৭টি ডাউনলোডযোগ্য Answer Book PDF, বাংলা/হিন্দি প্লেলিস্ট ও বই বুকমার্ক।">
+  <meta property="og:title" content="RU CSE 2·1 Exam Radar (v5.0)">
+  <meta property="og:description" content="৬০টি খাতায় লেখার মতো উত্তর, 5★ রেটিং, ৭টি A4 Answer PDF, বাংলা/হিন্দি ফুল প্লেলিস্ট ও PDF বই রিডিং বুকমার্ক ট্র্যাকার।">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23ffffff' stroke-width='3' opacity='.35'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23ffffff' stroke-width='3' opacity='.65'/%3E%3Cpath d='M32 32L47 17' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4.0">
+  <link rel="stylesheet" href="style.css?v=5.0">
 </head>
 <body>
   <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
@@ -30,7 +30,7 @@
         </div>
         <div class="brand-text">
           <span class="brand-title">RU CSE 2·1 <span class="brand-accent">Exam Radar</span></span>
-          <span class="brand-sub">৩য় সেমিস্টার · সেশন ২০২৪–২৫ · আসল প্রশ্ন বিশ্লেষণ (২০১৭–২০২৫)</span>
+          <span class="brand-sub">৩য় সেমিস্টার · সেশন ২০২৪–২৫ · ৬০টি 5★ প্রশ্নোত্তর, PDF ও বাংলা/হিন্দি প্লেলিস্ট</span>
         </div>
       </div>
 
@@ -48,8 +48,8 @@
           <span id="themeLabel" class="btn-label-sm">লাইট</span>
         </button>
 
-        <button id="openPrintDialogBtn" type="button" class="btn btn-subtle">
-          প্রিন্ট / PDF
+        <button id="openPrintDialogBtn" type="button" class="btn btn-primary btn-sm">
+          ⬇ Answer PDF
         </button>
       </div>
     </div>
@@ -80,9 +80,9 @@
             দিয়ে সম্পূর্ণ নতুনভাবে সাজানো হয়েছে।
           </p>
           <div class="hero-cta">
-            <button type="button" class="btn btn-primary" data-jump-tab="radar">টপিক ম্যাট্রিক্স ও টপ ১০ দেখুন</button>
-            <button type="button" class="btn btn-ghost" data-jump-tab="labs">ল্যাব ফাইনাল গাইড (৩টি ল্যাব)</button>
-            <button type="button" class="btn btn-ghost" data-jump-tab="resources">ভেরিফায়েড বই ও ক্লাস</button>
+            <button type="button" class="btn btn-primary" data-jump-radar-sub="top10">প্রশ্নোত্তর ও 5★ Answer PDF</button>
+            <button type="button" class="btn btn-ghost" data-jump-radar-sub="matrix">টপিক × সাল ম্যাট্রিক্স</button>
+            <button type="button" class="btn btn-ghost" data-jump-tab="resources">বাংলা/হিন্দি প্লেলিস্ট ও বই বুকমার্ক</button>
           </div>
         </div>
 
@@ -90,22 +90,22 @@
           <div class="metric-card">
             <span class="metric-val mono">9</span>
             <span class="metric-key">অফিসিয়াল কোর্স</span>
-            <span class="metric-sub">৬ থিওরি + ৩ ল্যাব</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-val mono">19</span>
-            <span class="metric-key">মোট ক্রেডিট</span>
-            <span class="metric-sub">মোট ৪৭৫ নম্বর</span>
+            <span class="metric-sub">৬ থিওরি + ৩ ল্যাব · ১৯ Cr</span>
           </div>
           <div class="metric-card">
             <span class="metric-val mono">60</span>
-            <span class="metric-key">টপ ১০ প্রেডিকশন</span>
-            <span class="metric-sub">সাল ও প্রমাণসহ</span>
+            <span class="metric-key">পূর্ণাঙ্গ উত্তর</span>
+            <span class="metric-sub">5★ / 4★ / 3★ রেটিংসহ</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val mono">7</span>
+            <span class="metric-key">Answer PDF</span>
+            <span class="metric-sub">১-ক্লিক A4 ডাউনলোড</span>
           </div>
           <div class="metric-card">
             <span class="metric-val mono">2025</span>
             <span class="metric-key">সর্বশেষ প্যাটার্ন</span>
-            <span class="metric-sub">সাম্প্রতিক ওজন বেশি</span>
+            <span class="metric-sub">বাংলা/হিন্দি প্লেলিস্টসহ</span>
           </div>
         </div>
       </div>
@@ -159,8 +159,8 @@
 
       <div class="subtab-bar">
         <div class="subtabs" role="tablist" aria-label="বিশ্লেষণ ভিউ">
-          <button type="button" class="subtab is-active" data-subtab="matrix">টপিক × সাল ম্যাট্রিক্স</button>
-          <button type="button" class="subtab" data-subtab="top10">টপ ১০ সম্ভাব্য প্রশ্ন</button>
+          <button type="button" class="subtab is-active" data-subtab="top10">টপ ১০ প্রশ্নোত্তর (5★)</button>
+          <button type="button" class="subtab" data-subtab="matrix">টপিক × সাল ম্যাট্রিক্স</button>
           <button type="button" class="subtab" data-subtab="archive">আসল প্রশ্ন সংরক্ষণাগার</button>
           <button type="button" class="subtab" data-subtab="roadmap">কম সময়ে পড়ার সিরিয়াল</button>
         </div>
@@ -188,8 +188,8 @@
       <div class="toolbar-card">
         <div class="toolbar-head">
           <div>
-            <h2>ভেরিফায়েড বই, PDF ও টপিক-নির্ভর ক্লাস</h2>
-            <p class="muted">ভাঙা ২টি PDF ও মিসম্যাচড YouTube লিংক সরিয়ে শুধু পরীক্ষিত ও টপিকের সাথে ১০০% মিল থাকা রিসোর্স রাখা হয়েছে।</p>
+            <h2>ভেরিফায়েড বই, বুকমার্ক ও বাংলা/হিন্দি প্লেলিস্ট</h2>
+            <p class="muted">প্রতিটি PDF বইয়ে আপনি শেষ কোন পৃষ্ঠা পর্যন্ত পড়েছেন তা সেভ/বুকমার্ক করুন। পূর্ণাঙ্গ বাংলা ও হিন্দি YouTube কোর্স প্লেলিস্টসহ।</p>
           </div>
         </div>
         <div id="resourceFilterPills" class="pill-row" role="tablist" aria-label="রিসোর্স ফিল্টার"></div>
@@ -273,14 +273,17 @@
   </footer>
 
   <!-- Native HTML5 Dialogs -->
-  <dialog id="printDialog" class="app-dialog">
+  <dialog id="printDialog" class="app-dialog app-dialog-wide">
     <form method="dialog" class="dialog-body">
-      <h3>প্রিন্ট বা PDF এক্সপোর্ট</h3>
-      <p class="muted small">যেকোনো সেকশন বেছে নিন। প্রিন্ট উইন্ডোতে <strong>“Save as PDF”</strong> সিলেক্ট করুন।</p>
+      <h3>Answer Book PDF ডাউনলোড ও প্রিন্ট</h3>
+      <p class="muted small">খাতায় লেখার মতো ৬০টি পূর্ণাঙ্গ উত্তর (5★ রেটিং, প্রমাণ, টেবিল ও কোডসহ) সরাসরি A4 PDF হিসেবে ডাউনলোড করুন:</p>
+      <div id="pdfDownloadList" class="pdf-dialog-list"></div>
+      <div class="dialog-divider"></div>
+      <p class="muted small">অথবা ব্রাউজার থেকে কাস্টম প্রিন্ট নিন:</p>
       <div class="dialog-actions-stack">
-        <button type="button" class="btn btn-subtle" data-print-target="radar">বর্তমান বিষয়ের প্রশ্ন বিশ্লেষণ ও টপ ১০</button>
-        <button type="button" class="btn btn-subtle" data-print-target="overview">ওভারভিউ ও সেমিস্টার রোডম্যাপ</button>
-        <button type="button" class="btn btn-subtle" data-print-target="labs">বর্তমান ল্যাবের প্রশ্ন ও কোড</button>
+        <button type="button" class="btn btn-subtle" data-print-target="radar" data-print-5star="1">বর্তমান বিষয়ের শুধু ★★★★★ প্রশ্নোত্তর প্রিন্ট</button>
+        <button type="button" class="btn btn-subtle" data-print-target="radar">বর্তমান বিষয়ের সব টপ ১০ প্রশ্নোত্তর প্রিন্ট</button>
+        <button type="button" class="btn btn-subtle" data-print-target="labs">বর্তমান ল্যাবের প্রশ্ন ও কোড প্রিন্ট</button>
       </div>
       <div class="dialog-foot">
         <button value="cancel" class="btn btn-ghost">বন্ধ করুন</button>
@@ -301,10 +304,13 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="data/curriculum.js?v=4.0"></script>
-  <script src="data/radar-part1.js?v=4.0"></script>
-  <script src="data/radar-part2.js?v=4.0"></script>
-  <script src="data/labs.js?v=4.0"></script>
-  <script src="app.js?v=4.0"></script>
+  <script src="data/curriculum.js?v=5.0"></script>
+  <script src="data/radar-part1.js?v=5.0"></script>
+  <script src="data/radar-part2.js?v=5.0"></script>
+  <script src="data/answers-cs1.js?v=5.0"></script>
+  <script src="data/answers-cs2.js?v=5.0"></script>
+  <script src="data/answers-stat-acco.js?v=5.0"></script>
+  <script src="data/labs.js?v=5.0"></script>
+  <script src="app.js?v=5.0"></script>
 </body>
 </html>

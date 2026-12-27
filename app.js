@@ -1,26 +1,101 @@
 "use strict";
 
 // ============================================================================
-// RU CSE 2·1 Exam Radar — Application Logic (v4.0)
+// RU CSE 2·1 Exam Radar — Application Logic (v5.0)
+// 60 exam-script answers w/ 5★ ratings, 7 downloadable PDFs,
+// verified Bangla/Hindi playlists & PDF book reading bookmark tracker.
 // Pure ES6, zero var, strict equality, full HTML escaping, IME-safe listeners.
 // ============================================================================
 
 const RADAR_DATA = Object.assign({}, RADAR_PART_1, RADAR_PART_2);
+const ANSWERS_DATA = Object.assign(
+  {},
+  typeof ANSWERS_CS1 !== "undefined" ? ANSWERS_CS1 : {},
+  typeof ANSWERS_CS2 !== "undefined" ? ANSWERS_CS2 : {},
+  typeof ANSWERS_STAT_ACCO !== "undefined" ? ANSWERS_STAT_ACCO : {}
+);
 const THEORY_CODES = CURRICULUM_DATA.courses.filter(c => c.type === "theory").map(c => c.code);
 const LAB_CODES = LABS_DATA.map(l => l.code);
-const STORAGE_KEY = "ru_cse_21_radar_v4";
+const STORAGE_KEY = "ru_cse_21_radar_v4"; // kept for seamless backward compatibility
+
+const MATRIX_CLASS_MAP = {
+  // CSE2121
+  ds_ll: { label: "বাংলা", url: "https://www.youtube.com/watch?v=4bp9xAqddao" },
+  ds_graph_rep: { label: "বাংলা", url: "https://www.youtube.com/watch?v=0L6WPq3bT9w" },
+  ds_bfs_dfs: { label: "বাংলা", url: "https://www.youtube.com/watch?v=shd5A35nAlQ" },
+  ds_tree_trav: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=XRcC7bAtL3c" },
+  ds_heap: { label: "বাংলা", url: "https://www.youtube.com/watch?v=9Qsgv--78L0" },
+  ds_recursion: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=WVhyvblORNE" },
+  ds_stack_polish: { label: "বাংলা", url: "https://www.youtube.com/watch?v=92TmPsNRjwk" },
+  ds_hash: { label: "বাংলা", url: "https://www.youtube.com/watch?v=kWAkC198Mus" },
+  ds_bst: { label: "বাংলা", url: "https://www.youtube.com/watch?v=hEa-TnV-tg0" },
+  ds_warshall_huff: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=pgNE06YbDZ8" },
+  ds_array_bs: { label: "বাংলা", url: "https://www.youtube.com/watch?v=RX1VFaDgz6A" },
+  // CSE2111
+  dsd_kmap: { label: "বাংলা", url: "https://www.youtube.com/watch?v=lL64e062PN4" },
+  dsd_adder_bcd: { label: "বাংলা", url: "https://www.youtube.com/watch?v=fauYE4riy0s" },
+  dsd_mux_enc: { label: "বাংলা", url: "https://www.youtube.com/watch?v=pN3EAYGKc1w" },
+  dsd_hdl: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=SlAL_iGgG08" },
+  dsd_counter: { label: "ক্লাস", url: "https://www.youtube.com/watch?v=dIianWwz-Fw" },
+  dsd_shift: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=NjMX4hohyRI" },
+  dsd_ff: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=IrbF3ew0Qxs" },
+  dsd_code: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=V5Iu52tbZEQ" },
+  dsd_mem_pla: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=-0gGLbXN9AY" },
+  dsd_comp_mult: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=wysI90Xtxvc" },
+  // CSE2131
+  dm_poset: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=Fg8U7mb_SOo" },
+  dm_warshall: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=Hu4pEt-TGJo" },
+  dm_prop_quant: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=7zjhic8uTR4" },
+  dm_euler_ham: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=FoiLXsV-bnI" },
+  dm_graph_bip: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=Led6YwVxko0" },
+  dm_tree_span: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=h6cUkkaKNHw" },
+  dm_inference: { label: "বাংলা", url: "https://www.youtube.com/playlist?list=PLgH5QX0i9K3rYy9DVhk28m8enSo8xxiZ3" },
+  dm_rel_props: { label: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiH2wwES9vPWsEL6ipTaUSl3" },
+  dm_fn_set: { label: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLU6SqdYcYsfJ27O0dvuMwafS3X8CecqUg" },
+  dm_dnf_dijk: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=Gd92jSu_cZk" },
+  // MATH2131
+  m_ode_basic: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=bjJZKTrCBNw" },
+  m_homog_exact: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=Ecc7SHqymPo" },
+  m_power_series: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=qCottDAh07Q" },
+  m_farm_sd: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=gLIyYFPoXpc" },
+  m_higher_ode: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=bTeWAkfPbYY" },
+  m_lpp_opt: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=2EvC1v1FI2k" },
+  m_partial_grad: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=GrlqXl3xnPk" },
+  m_extrema_lagr: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=XbfgdTX51yk" },
+  m_convex_sqp: { label: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLU6SqdYcYsfLewoQPYjgg7SMBLjSV704v" },
+  // STAT2111
+  st_cont: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=-yyw-FT2iPM" },
+  st_nonparam: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=eJHnA5aYk9E" },
+  st_dist: { label: "বাংলা", url: "https://www.youtube.com/watch?v=Xb6ldBKUBMM" },
+  st_est_mle: { label: "বাংলা", url: "https://www.youtube.com/watch?v=1y8ef8vViUI" },
+  st_hypo: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=v6x5dTl1yaA" },
+  // ACCO2111
+  ac_biz: { label: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLnyJK8kcdCdvKDr0zbjZMBkkY2dah8P_l" },
+  ac_journal: { label: "বাংলা", url: "https://www.youtube.com/watch?v=sryclr8C9sc" },
+  ac_tb: { label: "বাংলা", url: "https://www.youtube.com/watch?v=MQ6xYhA4aMo" },
+  ac_mgmt: { label: "বাংলা", url: "https://www.youtube.com/watch?v=XFvl868AclY" },
+  ac_cashbook: { label: "বাংলা", url: "https://www.youtube.com/watch?v=LsgjJtzsWwg" },
+  ac_worksheet: { label: "বাংলা", url: "https://www.youtube.com/watch?v=BlsZ0WdCzTY" },
+  ac_layout: { label: "হিন্দি", url: "https://www.youtube.com/watch?v=IOEOyrPYrB0" },
+  ac_cvp_cost: { label: "বাংলা", url: "https://www.youtube.com/watch?v=C1CABIAya5g" },
+  ac_tabular: { label: "বাংলা", url: "https://www.youtube.com/watch?v=1Jf_lkXo1Uk" }
+};
 
 const DEFAULT_STATE = {
   theme: "dark",
   activeTab: "overview",
   selectedSubject: "CSE2121",
-  radarSubTab: "matrix",
+  radarSubTab: "top10",
+  starFilter: "all",
+  expandAllAnswers: false,
   onlyHot202425: false,
   tierFilter: "all",
   archiveYear: "all",
   archiveSearch: "",
   selectedLab: "CSE2122",
   resourceFilter: "all",
+  resourceLangFilter: "all",
+  bookBookmarks: {},
   masteredTopics: {},
   donePredictions: {},
   donePastQs: {},
@@ -41,8 +116,11 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_STATE);
     const parsed = JSON.parse(raw);
-    const merged = Object.assign({}, DEFAULT_STATE, parsed);
+    const merged = Object.assign(structuredClone(DEFAULT_STATE), parsed);
     if (!Array.isArray(merged.customQuestions)) merged.customQuestions = [];
+    if (typeof merged.bookBookmarks !== "object" || merged.bookBookmarks === null) {
+      merged.bookBookmarks = {};
+    }
     if (typeof merged.sgpaMarks !== "object" || merged.sgpaMarks === null) {
       merged.sgpaMarks = Object.assign({}, DEFAULT_STATE.sgpaMarks);
     }
@@ -68,6 +146,30 @@ function escapeHtml(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function renderStars(count) {
+  const n = Math.max(1, Math.min(5, Number(count) || 3));
+  return "★".repeat(n) + "☆".repeat(5 - n);
+}
+
+function starLabel(count) {
+  if (count >= 5) return "Must-Do";
+  if (count === 4) return "High";
+  return "Backup";
+}
+
+function langBadgeClass(lang) {
+  if (String(lang).includes("বাংলা")) return "lang-bn";
+  if (String(lang).includes("হিন্দি") || String(lang).includes("উর্দু")) return "lang-hi";
+  return "lang-other";
+}
+
+function matchesLangFilter(lang) {
+  if (state.resourceLangFilter === "all") return true;
+  if (state.resourceLangFilter === "বাংলা") return String(lang).includes("বাংলা");
+  if (state.resourceLangFilter === "হিন্দি") return String(lang).includes("হিন্দি") || String(lang).includes("উর্দু");
+  return true;
 }
 
 function showToast(msg) {
@@ -126,6 +228,20 @@ function updateProgressChips() {
     const cs = getCourseStats(state.selectedSubject);
     subStats.textContent = `${cs.done}/${cs.total} (${cs.pct}%) সম্পন্ন`;
   }
+}
+
+function renderPdfDialogList() {
+  const box = document.getElementById("pdfDownloadList");
+  if (!box || !Array.isArray(CURRICULUM_DATA.pdfDownloads)) return;
+  box.innerHTML = CURRICULUM_DATA.pdfDownloads.map(item => `
+    <a class="pdf-dl-item ${item.code === "MASTER" ? "is-master" : ""}" href="${escapeHtml(item.url)}" download>
+      <div>
+        <strong>${escapeHtml(item.title)}</strong>
+        <div class="muted small">${escapeHtml(item.subtitle)}</div>
+      </div>
+      <span class="btn btn-primary btn-sm">⬇ PDF</span>
+    </a>
+  `).join("");
 }
 
 function switchTab(tabId) {
@@ -212,7 +328,7 @@ function renderOverview() {
 }
 
 // ============================================================================
-// TAB 2: EXAM RADAR (MATRIX / TOP 10 / ARCHIVE / ROADMAP)
+// TAB 2: EXAM RADAR (TOP 10 Q&A / MATRIX / ARCHIVE / ROADMAP)
 // ============================================================================
 function renderRadar() {
   const pills = document.getElementById("radarSubjectPills");
@@ -250,6 +366,122 @@ function renderRadar() {
   updateProgressChips();
 }
 
+function renderAnswerSections(sections) {
+  return sections.map(sec => {
+    const head = sec.heading ? `<div class="ans-heading">${escapeHtml(sec.heading)}</div>` : "";
+    if (sec.type === "text") {
+      return `<div class="ans-section">${head}<p class="ans-text">${escapeHtml(sec.content).replace(/\n/g, "<br>")}</p></div>`;
+    }
+    if (sec.type === "steps") {
+      const items = (sec.items || []).map(it => `<li>${escapeHtml(it)}</li>`).join("");
+      return `<div class="ans-section">${head}<ol class="ans-steps">${items}</ol></div>`;
+    }
+    if (sec.type === "table") {
+      const ths = (sec.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join("");
+      const trs = (sec.rows || []).map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("");
+      return `<div class="ans-section">${head}<div class="ans-table-wrap"><table class="ans-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div></div>`;
+    }
+    if (sec.type === "code") {
+      return `<div class="ans-section">${head}<pre class="code-block"><code>${escapeHtml(sec.content)}</code></pre></div>`;
+    }
+    return "";
+  }).join("");
+}
+
+function renderTop10SubTab(container, data) {
+  const code = state.selectedSubject;
+  const pdfBanner = `
+    <div class="pdf-banner">
+      <div>
+        <h3>${escapeHtml(code)} — খাতায় লেখার মতো Answer Book PDF (5★ রেটিংসহ)</h3>
+        <p class="muted small">সব প্রমাণ, ছক, জাবেদা, সমাধান ও C/Verilog কোডসহ অফলাইন A4 PDF সরাসরি ডাউনলোড করুন।</p>
+      </div>
+      <div class="pdf-btn-row">
+        <a class="btn btn-primary btn-sm" href="pdfs/${escapeHtml(code)}-Answer-Book.pdf" download>⬇ ${escapeHtml(code)} Answer PDF</a>
+        <a class="btn btn-subtle btn-sm" href="pdfs/RU-CSE-2-1-Master-Answer-Book.pdf" download>⬇ সব ৬ কোর্স Master PDF</a>
+      </div>
+    </div>
+  `;
+
+  const withStars = data.top10.map(p => {
+    const ans = ANSWERS_DATA[p.id];
+    const stars = ans ? ans.stars : (p.tier === "S" ? 5 : p.tier === "A" ? 4 : 3);
+    return { p, ans, stars };
+  });
+
+  const c5 = withStars.filter(x => x.stars === 5).length;
+  const c4 = withStars.filter(x => x.stars === 4).length;
+  const c3 = withStars.filter(x => x.stars === 3).length;
+
+  const filtered = withStars.filter(x => state.starFilter === "all" || String(x.stars) === state.starFilter);
+
+  const filterBar = `
+    <div class="filter-bar">
+      <div class="filter-group">
+        <button type="button" class="pill ${state.starFilter === "all" ? "is-active" : ""}" data-star-filter="all">সব (${withStars.length})</button>
+        <button type="button" class="pill ${state.starFilter === "5" ? "is-active" : ""}" data-star-filter="5">★★★★★ (${c5})</button>
+        <button type="button" class="pill ${state.starFilter === "4" ? "is-active" : ""}" data-star-filter="4">★★★★☆ (${c4})</button>
+        <button type="button" class="pill ${state.starFilter === "3" ? "is-active" : ""}" data-star-filter="3">★★★☆☆ (${c3})</button>
+      </div>
+      <button type="button" class="btn btn-subtle btn-sm" id="toggleExpandAllBtn">
+        ${state.expandAllAnswers ? "সব উত্তর বন্ধ করুন" : "সব উত্তর একসাথে খুলুন"}
+      </button>
+    </div>
+  `;
+
+  if (filtered.length === 0) {
+    container.innerHTML = pdfBanner + filterBar + `<div class="empty-state">এই স্টার রেটিংয়ে কোনো প্রশ্ন নেই।</div>`;
+    return;
+  }
+
+  container.innerHTML = pdfBanner + filterBar + `
+    <div class="pred-grid">
+      ${filtered.map(({ p, ans, stars }) => {
+        const done = !!state.donePredictions[p.id];
+        const starCls = stars >= 5 ? "stars-5" : stars === 4 ? "stars-4" : "stars-3";
+        const bodyHtml = ans && Array.isArray(ans.sections)
+          ? renderAnswerSections(ans.sections)
+          : `<div class="ans-text">${escapeHtml(p.solutionKey)}</div>`;
+        const marksText = ans?.marksSplit || `${p.marks} নম্বর`;
+
+        return `
+          <article id="predCard_${escapeHtml(p.id)}" class="pred-card ${done ? "is-done" : ""}" data-stars="${stars}">
+            <div class="pred-head">
+              <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+                <span class="rank-num">#${String(p.rank).padStart(2, "0")}</span>
+                <span class="star-badge ${starCls}">${renderStars(stars)} ${stars}/5 · ${escapeHtml(starLabel(stars))}</span>
+              </div>
+              <div style="display:flex;gap:0.4rem;align-items:center">
+                <span class="muted small mono">${escapeHtml(marksText)}</span>
+                <span class="tier tier-${escapeHtml(p.tier)}">${escapeHtml(p.tier)}-Tier</span>
+              </div>
+            </div>
+            <p class="pred-q">${escapeHtml(p.question)}</p>
+            <div class="pred-reason">
+              <div><strong>কেন আসবে:</strong> ${escapeHtml(p.reason)}</div>
+              ${ans?.examTip ? `<div class="ans-tip"><strong>খাতায় লেখার টিপস:</strong> ${escapeHtml(ans.examTip)}</div>` : ""}
+            </div>
+            <details class="sol-box answer-box" ${state.expandAllAnswers ? "open" : ""}>
+              <summary>খাতায় লেখার মতো পূর্ণাঙ্গ উত্তর দেখুন</summary>
+              <div class="sol-content">${bodyHtml}</div>
+            </details>
+            ${(ans?.video || ans?.playlist) ? `
+              <div class="ans-video-row">
+                ${ans.video ? `<a class="inline-class-chip" href="${escapeHtml(ans.video.url)}" target="_blank" rel="noopener noreferrer">▶ ক্লাস (${escapeHtml(ans.video.lang)}): ${escapeHtml(ans.video.title)} ↗</a>` : ""}
+                ${ans.playlist ? `<a class="inline-class-chip is-playlist" href="${escapeHtml(ans.playlist.url)}" target="_blank" rel="noopener noreferrer">📚 ফুল প্লেলিস্ট (${escapeHtml(ans.playlist.lang)}): ${escapeHtml(ans.playlist.title)} ↗</a>` : ""}
+              </div>
+            ` : ""}
+            <label class="check-row ${done ? "is-checked" : ""}" id="predLabel_${escapeHtml(p.id)}">
+              <input type="checkbox" class="pred-check" data-pred-id="${escapeHtml(p.id)}" ${done ? "checked" : ""}>
+              <span>${done ? "খাতায় সমাধান সম্পন্ন" : "খাতায় সমাধান হলে টিক দিন"}</span>
+            </label>
+          </article>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
 function renderMatrixSubTab(container, data) {
   const filtered = data.matrix.filter(row => {
     if (state.onlyHot202425 && !row.recentHot) return false;
@@ -285,6 +517,7 @@ function renderMatrixSubTab(container, data) {
 
   const rowsHtml = filtered.map(row => {
     const done = !!state.masteredTopics[row.id];
+    const cls = MATRIX_CLASS_MAP[row.id];
     const yearCells = data.years.map(y => {
       const val = row.hits[y] || "—";
       const empty = val === "—";
@@ -293,17 +526,18 @@ function renderMatrixSubTab(container, data) {
     return `
       <tr id="matrixRow_${escapeHtml(row.id)}" class="${done ? "is-done" : ""}">
         <td class="col-topic">
-          <label class="topic-cell-inner" style="cursor:pointer">
-            <input type="checkbox" class="matrix-check" data-topic-id="${escapeHtml(row.id)}" ${done ? "checked" : ""}>
+          <div class="topic-cell-inner">
+            <input type="checkbox" class="matrix-check" data-topic-id="${escapeHtml(row.id)}" ${done ? "checked" : ""} aria-label="${escapeHtml(row.topic)} সম্পন্ন">
             <div>
               <div class="topic-title">${escapeHtml(row.topic)}</div>
               <div class="topic-meta">
                 <span class="tier tier-${escapeHtml(row.tier)}">${escapeHtml(row.tier)}-Tier</span>
                 ${row.recentHot ? `<span class="tier tier-S">HOT</span>` : ""}
+                ${cls ? `<a class="topic-class-chip" href="${escapeHtml(cls.url)}" target="_blank" rel="noopener noreferrer">▶ ${escapeHtml(cls.label)} ↗</a>` : ""}
               </div>
               <div class="topic-note">${escapeHtml(row.note)}</div>
             </div>
-          </label>
+          </div>
         </td>
         ${yearCells}
         <td class="total-cell">${escapeHtml(row.total)}</td>
@@ -323,37 +557,6 @@ function renderMatrixSubTab(container, data) {
         </thead>
         <tbody>${rowsHtml}</tbody>
       </table>
-    </div>
-  `;
-}
-
-function renderTop10SubTab(container, data) {
-  container.innerHTML = `
-    <div class="pred-grid">
-      ${data.top10.map(p => {
-        const done = !!state.donePredictions[p.id];
-        return `
-          <article id="predCard_${escapeHtml(p.id)}" class="pred-card ${done ? "is-done" : ""}">
-            <div class="pred-head">
-              <span class="rank-num">#${String(p.rank).padStart(2, "0")} সম্ভাব্য</span>
-              <div style="display:flex;gap:0.4rem;align-items:center">
-                <span class="muted small mono">${escapeHtml(p.marks)}m</span>
-                <span class="tier tier-${escapeHtml(p.tier)}">${escapeHtml(p.tier)}-Tier</span>
-              </div>
-            </div>
-            <p class="pred-q">${escapeHtml(p.question)}</p>
-            <div class="pred-reason"><strong>কেন আসবে:</strong> ${escapeHtml(p.reason)}</div>
-            <details class="sol-box">
-              <summary>সমাধান সূত্র ও উত্তর কাঠামো দেখুন</summary>
-              <div class="sol-content">${escapeHtml(p.solutionKey)}</div>
-            </details>
-            <label class="check-row ${done ? "is-checked" : ""}" id="predLabel_${escapeHtml(p.id)}">
-              <input type="checkbox" class="pred-check" data-pred-id="${escapeHtml(p.id)}" ${done ? "checked" : ""}>
-              <span>${done ? "অনুশীলন সম্পন্ন" : "খাতায় সমাধান হলে টিক দিন"}</span>
-            </label>
-          </article>
-        `;
-      }).join("")}
     </div>
   `;
 }
@@ -493,15 +696,48 @@ function renderLabs() {
 }
 
 // ============================================================================
-// TAB 4: VERIFIED RESOURCES
+// TAB 4: VERIFIED RESOURCES (BOOKMARKS + BANGLA/HINDI PLAYLISTS + TOPIC VIDEOS)
 // ============================================================================
+function buildBookTargetUrl(book, page) {
+  const num = Number(page);
+  if (book.isPdf && num >= 1) return `${book.url}#page=${num}`;
+  return book.url;
+}
+
+function handleSaveBookmark(bookId) {
+  const pageInput = document.querySelector(`.bm-page-input[data-book-id="${bookId}"]`);
+  const noteInput = document.querySelector(`.bm-note-input[data-book-id="${bookId}"]`);
+  const page = Number(pageInput?.value || 0);
+  const note = (noteInput?.value || "").trim();
+  if (!Number.isInteger(page) || page < 1) {
+    showToast("সঠিক পৃষ্ঠা নম্বর লিখুন (যেমন: 45)");
+    return;
+  }
+  const existing = state.bookBookmarks[bookId] || { lastPage: page, updatedAt: "", notes: [] };
+  if (!Array.isArray(existing.notes)) existing.notes = [];
+  existing.lastPage = page;
+  existing.updatedAt = new Date().toLocaleDateString("bn-BD");
+  existing.notes.unshift({ id: `bm_${Date.now()}`, page, note: note || `পৃষ্ঠা #${page}` });
+  if (existing.notes.length > 10) existing.notes = existing.notes.slice(0, 10);
+  state.bookBookmarks[bookId] = existing;
+  saveState();
+  renderResources();
+  showToast(`বুকমার্ক সেভ হয়েছে: পৃষ্ঠা #${page}`);
+}
+
 function renderResources() {
   const keys = Object.keys(CURRICULUM_DATA.verifiedResources);
   const pills = document.getElementById("resourceFilterPills");
   if (pills) {
-    pills.innerHTML = [`<button type="button" class="pill ${state.resourceFilter === "all" ? "is-active" : ""}" data-res-filter="all">সব বিষয়</button>`]
+    const subjHtml = [`<button type="button" class="pill ${state.resourceFilter === "all" ? "is-active" : ""}" data-res-filter="all">সব বিষয়</button>`]
       .concat(keys.map(k => `<button type="button" class="pill ${state.resourceFilter === k ? "is-active" : ""}" data-res-filter="${escapeHtml(k)}">${escapeHtml(k)}</button>`))
       .join("");
+    const langHtml = [
+      ["all", "সব ভাষা"],
+      ["বাংলা", "বাংলা অগ্রাধিকার"],
+      ["হিন্দি", "হিন্দি"]
+    ].map(([val, lbl]) => `<button type="button" class="toggle-chip ${state.resourceLangFilter === val ? "is-active" : ""}" data-lang-filter="${escapeHtml(val)}">${escapeHtml(lbl)}</button>`).join("");
+    pills.innerHTML = subjHtml + `<span style="width:0.5rem"></span>` + langHtml;
   }
 
   const box = document.getElementById("resourcesContent");
@@ -513,6 +749,8 @@ function renderResources() {
       ${activeKeys.map(code => {
         const c = CURRICULUM_DATA.courses.find(x => x.code === code);
         const r = CURRICULUM_DATA.verifiedResources[code];
+        const playlists = (r.playlists || []).filter(p => matchesLangFilter(p.lang));
+        const videos = (r.videos || []).filter(v => matchesLangFilter(v.lang));
         return `
           <article class="res-card">
             <div class="card-top-row">
@@ -521,43 +759,75 @@ function renderResources() {
             </div>
 
             <div>
-              <div class="res-section-label">বই ও ওপেন স্টাডি পোর্টাল</div>
+              <div class="res-section-label">বই ও PDF রিডিং বুকমার্ক ট্র্যাকার</div>
               <div class="res-link-list">
-                ${r.books.map(b => `
-                  <div>
-                    <a class="res-link" href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer">
-                      <span>${escapeHtml(b.title)}</span>
-                      <span class="mono small" style="color:var(--accent)">${escapeHtml(b.type)} ↗</span>
-                    </a>
-                    ${b.pages.length > 0 ? `
-                      <div class="res-chip-row">
-                        ${b.pages.map(pg => `<a class="res-chip" href="${escapeHtml(b.url)}#page=${pg.p}" target="_blank" rel="noopener noreferrer">${escapeHtml(pg.label)}</a>`).join("")}
-                      </div>
-                    ` : ""}
-                  </div>
-                `).join("")}
+                ${r.books.map(b => {
+                  const bm = b.id ? state.bookBookmarks[b.id] : null;
+                  const savedNotes = bm && Array.isArray(bm.notes) ? bm.notes : [];
+                  return `
+                    <div class="book-card-item">
+                      <a class="res-link" href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer">
+                        <span>${escapeHtml(b.title)}</span>
+                        <span class="mono small" style="color:var(--accent)">${escapeHtml(b.type)} ↗</span>
+                      </a>
+                      ${b.pages.length > 0 ? `
+                        <div class="res-chip-row">
+                          ${b.pages.map(pg => `<a class="res-chip" href="${escapeHtml(b.url)}#page=${pg.p}" target="_blank" rel="noopener noreferrer">${escapeHtml(pg.label)}</a>`).join("")}
+                        </div>
+                      ` : ""}
+                      ${b.id ? `
+                        <div class="bookmark-box">
+                          <div class="bm-header">
+                            <span class="bm-status">${bm?.lastPage ? `🔖 শেষ পড়া: পৃষ্ঠা #${escapeHtml(bm.lastPage)}` : "🔖 কোথায় থেমেছিলেন সেভ করুন"}</span>
+                            ${bm?.lastPage ? `<a class="bm-resume-btn" href="${escapeHtml(buildBookTargetUrl(b, bm.lastPage))}" target="_blank" rel="noopener noreferrer">▶ #${escapeHtml(bm.lastPage)} থেকে পড়ুন ↗</a>` : ""}
+                          </div>
+                          <div class="bm-form">
+                            <input type="number" min="1" class="bm-page-input mono" data-book-id="${escapeHtml(b.id)}" placeholder="পৃষ্ঠা #" value="${bm?.lastPage ? escapeHtml(bm.lastPage) : ""}" aria-label="${escapeHtml(b.title)} পৃষ্ঠা নম্বর">
+                            <input type="text" class="bm-note-input" data-book-id="${escapeHtml(b.id)}" placeholder="টপিক নোট (যেমন: Linked List)">
+                            <button type="button" class="btn btn-subtle btn-sm save-bm-btn" data-book-id="${escapeHtml(b.id)}">সেভ</button>
+                          </div>
+                          ${savedNotes.length > 0 ? `
+                            <div class="bm-saved-list">
+                              ${savedNotes.map(sn => `
+                                <span class="bm-chip">
+                                  <a href="${escapeHtml(buildBookTargetUrl(b, sn.page))}" target="_blank" rel="noopener noreferrer">#${escapeHtml(sn.page)} · ${escapeHtml(sn.note)}</a>
+                                  <button type="button" class="bm-del-btn" data-bm-book="${escapeHtml(b.id)}" data-bm-id="${escapeHtml(sn.id)}" aria-label="বুকমার্ক মুছুন">×</button>
+                                </span>
+                              `).join("")}
+                            </div>
+                          ` : ""}
+                        </div>
+                      ` : ""}
+                    </div>
+                  `;
+                }).join("")}
               </div>
             </div>
 
-            ${r.videos.length > 0 ? `
+            ${playlists.length > 0 ? `
               <div>
-                <div class="res-section-label">টপিক-ভেরিফায়েড YouTube ক্লাস</div>
+                <div class="res-section-label">📚 পূর্ণাঙ্গ YouTube কোর্স প্লেলিস্ট (বাংলা ও হিন্দি)</div>
                 <div class="res-link-list">
-                  ${r.videos.map(v => `
-                    <a class="res-link" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
-                      <span>${escapeHtml(v.title)}</span>
-                      <span class="small muted">${escapeHtml(v.lang)} ↗</span>
+                  ${playlists.map(p => `
+                    <a class="res-link playlist-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+                      <span>${escapeHtml(p.title)}</span>
+                      <span class="lang-badge ${langBadgeClass(p.lang)}">${escapeHtml(p.lang)} ↗</span>
                     </a>
                   `).join("")}
                 </div>
               </div>
             ` : ""}
 
-            ${r.searches.length > 0 ? `
+            ${videos.length > 0 ? `
               <div>
-                <div class="res-section-label">অতিরিক্ত দ্রুত YouTube সার্চ</div>
-                <div class="res-chip-row">
-                  ${r.searches.map(s => `<a class="res-chip search-chip" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.q)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.label)} ↗</a>`).join("")}
+                <div class="res-section-label">▶ টপিক-ভিত্তিক ভেরিফায়েড ক্লাস</div>
+                <div class="res-link-list">
+                  ${videos.map(v => `
+                    <a class="res-link" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
+                      <span>${v.topic ? `<strong style="color:var(--accent)">[${escapeHtml(v.topic)}]</strong> ` : ""}${escapeHtml(v.title)}</span>
+                      <span class="lang-badge ${langBadgeClass(v.lang)}">${escapeHtml(v.lang)} ↗</span>
+                    </a>
+                  `).join("")}
                 </div>
               </div>
             ` : ""}
@@ -632,7 +902,6 @@ function updateSgpaReadout() {
     const badge = document.getElementById(`grade_${c.code}`);
     if (badge) badge.textContent = `${g.lg} (${g.gp.toFixed(2)})`;
   });
-  // Ordinance 14.5: SGPA reported to 3 decimal places
   const sgpa = crSum > 0 ? (weighted / crSum).toFixed(3) : "0.000";
   const el = document.getElementById("sgpaValue");
   if (el) el.textContent = sgpa;
@@ -718,8 +987,13 @@ function handleAddCustomQuestion() {
 // ============================================================================
 document.addEventListener("DOMContentLoaded", () => {
   applyTheme();
+  renderPdfDialogList();
   updateProgressChips();
   switchTab(state.activeTab || "overview");
+
+  window.addEventListener("afterprint", () => {
+    document.body.classList.remove("print-5star-only");
+  });
 
   // Theme toggle
   document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
@@ -745,10 +1019,10 @@ document.addEventListener("DOMContentLoaded", () => {
     applyTheme();
     resetDialog?.close();
     switchTab("overview");
-    showToast("সব অগ্রগতি রিসেট করা হয়েছে");
+    showToast("সব অগ্রগতি ও বুকমার্ক রিসেট করা হয়েছে");
   });
 
-  // JSON Export & Import
+  // JSON Export & Import (includes bookBookmarks!)
   document.getElementById("exportJsonBtn")?.addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -757,7 +1031,7 @@ document.addEventListener("DOMContentLoaded", () => {
     a.download = "ru-cse-21-exam-radar-backup.json";
     a.click();
     URL.revokeObjectURL(url);
-    showToast("ব্যাকআপ JSON ডাউনলোড হয়েছে");
+    showToast("ব্যাকআপ JSON (বুকমার্কসহ) ডাউনলোড হয়েছে");
   });
 
   document.getElementById("importJsonInput")?.addEventListener("change", (e) => {
@@ -769,6 +1043,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const parsed = JSON.parse(String(reader.result || "{}"));
         if (typeof parsed !== "object" || parsed === null) throw new Error("invalid");
         state = Object.assign(structuredClone(DEFAULT_STATE), parsed);
+        if (typeof state.bookBookmarks !== "object" || state.bookBookmarks === null) state.bookBookmarks = {};
         applyTheme();
         saveState();
         switchTab(state.activeTab || "overview");
@@ -810,6 +1085,14 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const jumpRadarSub = e.target.closest("[data-jump-radar-sub]");
+    if (jumpRadarSub) {
+      state.radarSubTab = jumpRadarSub.getAttribute("data-jump-radar-sub");
+      switchTab("radar");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
     const jumpBtn = e.target.closest("[data-jump-tab]");
     if (jumpBtn) {
       switchTab(jumpBtn.getAttribute("data-jump-tab"));
@@ -820,9 +1103,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const printBtn = e.target.closest("[data-print-target]");
     if (printBtn) {
       const target = printBtn.getAttribute("data-print-target");
+      const only5 = printBtn.getAttribute("data-print-5star") === "1";
       printDialog?.close();
+      if (target === "radar") state.radarSubTab = "top10";
+      document.body.classList.toggle("print-5star-only", only5);
       switchTab(target);
-      setTimeout(() => window.print(), 200);
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => document.body.classList.remove("print-5star-only"), 1000);
+      }, 220);
       return;
     }
 
@@ -856,6 +1145,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const subTab = e.target.closest("[data-subtab]");
     if (subTab) {
       state.radarSubTab = subTab.getAttribute("data-subtab");
+      saveState();
+      renderRadar();
+      return;
+    }
+
+    const starBtn = e.target.closest("[data-star-filter]");
+    if (starBtn) {
+      state.starFilter = starBtn.getAttribute("data-star-filter");
+      saveState();
+      renderRadar();
+      return;
+    }
+
+    if (e.target.closest("#toggleExpandAllBtn")) {
+      state.expandAllAnswers = !state.expandAllAnswers;
       saveState();
       renderRadar();
       return;
@@ -915,9 +1219,39 @@ document.addEventListener("DOMContentLoaded", () => {
       renderResources();
       return;
     }
+
+    const langPill = e.target.closest("[data-lang-filter]");
+    if (langPill) {
+      state.resourceLangFilter = langPill.getAttribute("data-lang-filter");
+      saveState();
+      renderResources();
+      return;
+    }
+
+    const saveBmBtn = e.target.closest(".save-bm-btn");
+    if (saveBmBtn) {
+      handleSaveBookmark(saveBmBtn.getAttribute("data-book-id"));
+      return;
+    }
+
+    const delBmBtn = e.target.closest(".bm-del-btn");
+    if (delBmBtn) {
+      const bookId = delBmBtn.getAttribute("data-bm-book");
+      const bmId = delBmBtn.getAttribute("data-bm-id");
+      const bm = state.bookBookmarks[bookId];
+      if (bm && Array.isArray(bm.notes)) {
+        bm.notes = bm.notes.filter(x => x.id !== bmId);
+        bm.lastPage = bm.notes.length > 0 ? bm.notes[0].page : 0;
+        if (!bm.lastPage) delete state.bookBookmarks[bookId];
+        saveState();
+        renderResources();
+        showToast("বুকমার্ক মুছে ফেলা হয়েছে");
+      }
+      return;
+    }
   });
 
-  // Global delegated input & change handlers (in-place DOM updates!)
+  // Global delegated input & change handlers
   document.body.addEventListener("input", (e) => {
     if (e.target.id === "archiveSearchInput") {
       state.archiveSearch = e.target.value;
@@ -953,7 +1287,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (lbl) {
         lbl.classList.toggle("is-checked", e.target.checked);
         const span = lbl.querySelector("span");
-        if (span) span.textContent = e.target.checked ? "অনুশীলন সম্পন্ন" : "খাতায় সমাধান হলে টিক দিন";
+        if (span) span.textContent = e.target.checked ? "খাতায় সমাধান সম্পন্ন" : "খাতায় সমাধান হলে টিক দিন";
       }
       saveState();
     } else if (e.target.classList.contains("past-check")) {
@@ -981,6 +1315,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Enter" && (e.target.id === "customQText" || e.target.id === "customQTag")) {
       e.preventDefault();
       handleAddCustomQuestion();
+    } else if (e.key === "Enter" && (e.target.classList.contains("bm-page-input") || e.target.classList.contains("bm-note-input"))) {
+      e.preventDefault();
+      const bookId = e.target.getAttribute("data-book-id");
+      if (bookId) handleSaveBookmark(bookId);
     }
   });
 });

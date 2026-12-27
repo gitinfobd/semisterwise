@@ -1,0 +1,421 @@
+"use strict";
+
+// Generates 7 offline-downloadable A4 Exam-Script Answer Book PDFs
+// using local headless Google Chrome (zero npm dependencies).
+// Usage: node scripts/build-pdfs.js
+
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const vm = require("vm");
+const { execFileSync } = require("child_process");
+
+const ROOT = path.resolve(__dirname, "..");
+const PDF_DIR = path.join(ROOT, "pdfs");
+const CHROME_CANDIDATES = [
+  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"
+];
+
+function findBrowser() {
+  for (const bin of CHROME_CANDIDATES) {
+    if (fs.existsSync(bin)) return bin;
+  }
+  throw new Error("No Chromium/Chrome/Edge binary found for PDF rendering.");
+}
+
+function escapeHtml(val) {
+  return String(val ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function starString(n) {
+  const count = Math.max(1, Math.min(5, Number(n) || 3));
+  return "★".repeat(count) + "☆".repeat(5 - count);
+}
+
+function starLabel(n) {
+  if (n >= 5) return "Must-Do (5/5)";
+  if (n === 4) return "High Chance (4/5)";
+  return "Backup (3/5)";
+}
+
+function loadData() {
+  const ctx = { console };
+  vm.createContext(ctx);
+  const files = [
+    "data/curriculum.js",
+    "data/radar-part1.js",
+    "data/radar-part2.js",
+    "data/answers-cs1.js",
+    "data/answers-cs2.js",
+    "data/answers-stat-acco.js"
+  ];
+  for (const rel of files) {
+    const code = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    const wrapped = code.replace(/^(const|let)\s+(\w+)\s*=/gm, "globalThis.$2 =");
+    vm.runInContext(wrapped, ctx, { filename: rel });
+  }
+  return {
+    curriculum: ctx.CURRICULUM_DATA,
+    radar: Object.assign({}, ctx.RADAR_PART_1, ctx.RADAR_PART_2),
+    answers: Object.assign({}, ctx.ANSWERS_CS1, ctx.ANSWERS_CS2, ctx.ANSWERS_STAT_ACCO)
+  };
+}
+
+function renderSection(sec) {
+  const head = sec.heading ? `<h4 class="sec-h">${escapeHtml(sec.heading)}</h4>` : "";
+  if (sec.type === "text") {
+    return `<div class="sec-block">${head}<p class="sec-text">${escapeHtml(sec.content).replace(/\n/g, "<br>")}</p></div>`;
+  }
+  if (sec.type === "steps") {
+    const items = (sec.items || []).map(it => `<li>${escapeHtml(it)}</li>`).join("");
+    return `<div class="sec-block">${head}<ol class="sec-steps">${items}</ol></div>`;
+  }
+  if (sec.type === "table") {
+    const ths = (sec.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join("");
+    const trs = (sec.rows || []).map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("");
+    return `<div class="sec-block">${head}<table class="ans-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+  }
+  if (sec.type === "code") {
+    return `<div class="sec-block">${head}<pre class="sec-code"><code>${escapeHtml(sec.content)}</code></pre></div>`;
+  }
+  return "";
+}
+
+function renderQuestionCard(pred, ans) {
+  const stars = ans ? ans.stars : (pred.tier === "S" ? 5 : pred.tier === "A" ? 4 : 3);
+  const starClass = stars >= 5 ? "st-5" : stars === 4 ? "st-4" : "st-3";
+  const secsHtml = ans && Array.isArray(ans.sections) ? ans.sections.map(renderSection).join("") : `<p class="sec-text">${escapeHtml(pred.solutionKey)}</p>`;
+  const videoLine = ans?.video ? `<a href="${escapeHtml(ans.video.url)}">▶ ক্লাস (${escapeHtml(ans.video.lang)}): ${escapeHtml(ans.video.title)}</a>` : "";
+  const plLine = ans?.playlist ? `<a href="${escapeHtml(ans.playlist.url)}">📚 প্লেলিস্ট (${escapeHtml(ans.playlist.lang)}): ${escapeHtml(ans.playlist.title)}</a>` : "";
+
+  return `
+    <article class="q-card">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-rank">#${String(pred.rank).padStart(2, "0")}</span>
+          <span class="q-marks">${escapeHtml(ans?.marksSplit || `${pred.marks} নম্বর`)}</span>
+        </div>
+        <span class="star-pill ${starClass}">${starString(stars)} · ${escapeHtml(starLabel(stars))}</span>
+      </div>
+      <h3 class="q-prompt">${escapeHtml(pred.question)}</h3>
+      <div class="q-meta-box">
+        <div><strong>কেন আসবে:</strong> ${escapeHtml(pred.reason)}</div>
+        ${ans?.examTip ? `<div class="q-tip"><strong>খাতায় লেখার টিপস:</strong> ${escapeHtml(ans.examTip)}</div>` : ""}
+      </div>
+      <div class="q-answer">
+        <div class="ans-banner">খাতায় লেখার মতো পূর্ণাঙ্গ উত্তর</div>
+        ${secsHtml}
+      </div>
+      ${(videoLine || plLine) ? `<div class="q-links">${videoLine}${plLine}</div>` : ""}
+    </article>
+  `;
+}
+
+function buildCourseBlock(course, rData, answers, pageBreakBefore) {
+  const qs = rData.top10.map(p => renderQuestionCard(p, answers[p.id])).join("");
+  return `
+    <section class="course-section ${pageBreakBefore ? "page-break" : ""}">
+      <header class="course-banner">
+        <div class="cb-top">
+          <span class="cb-code">${escapeHtml(course.code)} · ${escapeHtml(course.banCode)}</span>
+          <span class="cb-meta">${course.credits.toFixed(1)} Credits · পূর্ণমান ${course.marks} (ফাইনাল ${course.finalMarks})</span>
+        </div>
+        <h2 class="cb-title">${escapeHtml(course.title)} — ${escapeHtml(course.bnTitle)}</h2>
+        <p class="cb-note">${escapeHtml(rData.summary.headline)} (${escapeHtml(course.examYearsAnalyzed)})</p>
+      </header>
+      ${qs}
+    </section>
+  `;
+}
+
+function wrapHtmlDoc(title, bodyHtml) {
+  return `<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>${escapeHtml(title)}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 13mm 12mm 14mm 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Hind Siliguri', 'Nirmala UI', 'Vrinda', 'Segoe UI', Arial, sans-serif;
+      color: #161b22;
+      background: #ffffff;
+      font-size: 9.8pt;
+      line-height: 1.5;
+    }
+    .cover {
+      border: 2px solid #0f766e;
+      border-radius: 10px;
+      padding: 20mm 14mm;
+      background: linear-gradient(155deg, #f0fdfa 0%, #ffffff 55%, #f8fafc 100%);
+      text-align: center;
+      margin-bottom: 10mm;
+      break-after: page;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: #0f766e;
+      color: #fff;
+      font-weight: 700;
+      font-size: 9pt;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .cover h1 { margin: 8px 0 6px; font-size: 24pt; color: #0f172a; line-height: 1.2; }
+    .cover-sub { font-size: 11.5pt; color: #334155; margin: 0 0 14px; }
+    .legend {
+      display: inline-flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 12px 0 18px;
+    }
+    .toc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 9.2pt;
+      text-align: left;
+    }
+    .toc-table th, .toc-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+    }
+    .toc-table th { background: #0f766e; color: #fff; }
+    .page-break { break-before: page; }
+    .course-banner {
+      background: #0f766e;
+      color: #fff;
+      padding: 9px 13px;
+      border-radius: 7px;
+      margin-bottom: 9px;
+      break-inside: avoid;
+    }
+    .cb-top { display: flex; justify-content: space-between; font-size: 8.5pt; opacity: 0.92; margin-bottom: 3px; }
+    .cb-code { font-family: 'JetBrains Mono', 'Consolas', monospace; font-weight: 700; }
+    .cb-title { margin: 0 0 3px; font-size: 14pt; line-height: 1.2; }
+    .cb-note { margin: 0; font-size: 8.4pt; opacity: 0.92; }
+
+    .q-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      background: #fff;
+      break-inside: auto;
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+      break-inside: avoid;
+      break-after: avoid;
+    }
+    .q-head-left { display: flex; align-items: center; gap: 7px; }
+    .q-rank {
+      background: #0f172a;
+      color: #fff;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 8.2pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+    .q-marks { font-size: 8.2pt; color: #475569; font-weight: 600; }
+    .star-pill {
+      font-size: 8.2pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .st-5 { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .st-4 { background: #e0f2fe; color: #075985; border: 1px solid #38bdf8; }
+    .st-3 { background: #f1f5f9; color: #334155; border: 1px solid #94a3b8; }
+
+    .q-prompt { margin: 0 0 5px; font-size: 10.2pt; color: #0f172a; line-height: 1.38; break-after: avoid; }
+    .q-meta-box {
+      background: #f8fafc;
+      border-left: 3px solid #0f766e;
+      padding: 4px 8px;
+      font-size: 8.3pt;
+      color: #334155;
+      margin-bottom: 5px;
+      border-radius: 0 4px 4px 0;
+      break-inside: avoid;
+    }
+    .q-tip { margin-top: 2px; color: #92400e; }
+    .ans-banner {
+      display: inline-block;
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: #0f766e;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+    .sec-block { margin-bottom: 6px; break-inside: avoid; }
+    .sec-block:last-child { margin-bottom: 0; }
+    .sec-h { margin: 4px 0 2px; font-size: 9pt; color: #0f172a; font-weight: 700; break-after: avoid; }
+    .sec-text { margin: 0; font-size: 8.8pt; color: #1e293b; }
+    .sec-steps { margin: 2px 0 0; padding-left: 16px; font-size: 8.8pt; color: #1e293b; }
+    .sec-steps li { margin-bottom: 2px; }
+    .ans-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+      margin-top: 3px;
+    }
+    .ans-table th, .ans-table td {
+      border: 1px solid #cbd5e1;
+      padding: 3.5px 5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ans-table tr { break-inside: avoid; }
+    .ans-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .sec-code {
+      margin: 3px 0 0;
+      padding: 6px 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 7.6pt;
+      line-height: 1.42;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #0f172a;
+    }
+    .q-links {
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 7.6pt;
+      break-inside: avoid;
+    }
+    .q-links a { color: #0f766e; text-decoration: none; font-weight: 600; }
+    .doc-footer {
+      margin-top: 12px;
+      padding-top: 6px;
+      border-top: 1px solid #cbd5e1;
+      text-align: center;
+      font-size: 7.8pt;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  ${bodyHtml}
+  <div class="doc-footer">
+    RU CSE 2·1 Exam Radar (v5.0) · রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) · CSE Curriculum 2024–2025 · ডুপ্লিকেটমুক্ত ২০১৭–২০২৫ প্রশ্ন বিশ্লেষণ
+  </div>
+</body>
+</html>`;
+}
+
+function printHtmlToPdf(browserBin, htmlContent, outPdfPath) {
+  const tmpFile = path.join(os.tmpdir(), `ru-cse-pdf-${Date.now()}-${Math.random().toString(36).slice(2)}.html`);
+  fs.writeFileSync(tmpFile, htmlContent, "utf8");
+  try {
+    const fileUrl = "file:///" + tmpFile.replace(/\\/g, "/");
+    execFileSync(browserBin, [
+      "--headless=new",
+      "--disable-gpu",
+      "--no-sandbox",
+      "--no-pdf-header-footer",
+      "--virtual-time-budget=5000",
+      `--print-to-pdf=${outPdfPath}`,
+      fileUrl
+    ], { stdio: "pipe", timeout: 60000 });
+  } finally {
+    if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+  }
+}
+
+function main() {
+  const browser = findBrowser();
+  const { curriculum, radar, answers } = loadData();
+  fs.mkdirSync(PDF_DIR, { recursive: true });
+
+  const theoryCourses = curriculum.courses.filter(c => c.type === "theory");
+  const masterBlocks = [];
+
+  console.log(`Using browser: ${browser}`);
+
+  for (const course of theoryCourses) {
+    const rData = radar[course.code];
+    if (!rData) throw new Error(`Missing radar data for ${course.code}`);
+    const block = buildCourseBlock(course, rData, answers, false);
+    const outPdf = path.join(PDF_DIR, `${course.code}-Answer-Book.pdf`);
+    const html = wrapHtmlDoc(`${course.code} Answer Book — RU CSE 2·1 Exam Radar`, block);
+    printHtmlToPdf(browser, html, outPdf);
+    const kb = Math.round(fs.statSync(outPdf).size / 1024);
+    console.log(`Generated: pdfs/${course.code}-Answer-Book.pdf (${kb} KB)`);
+    masterBlocks.push(buildCourseBlock(course, rData, answers, true));
+  }
+
+  // Master Answer Book with Cover + Table of Contents
+  const tocRows = theoryCourses.map(c => `
+    <tr>
+      <td><strong>${escapeHtml(c.code)}</strong></td>
+      <td>${escapeHtml(c.title)} (${escapeHtml(c.bnTitle)})</td>
+      <td>${c.credits.toFixed(1)} Cr / ${c.marks}m</td>
+      <td>${escapeHtml(c.examYearsAnalyzed)}</td>
+      <td>10 Q&amp;A (5★/4★/3★)</td>
+    </tr>
+  `).join("");
+
+  const masterCover = `
+    <div class="cover">
+      <span class="cover-badge">RU CSE 2·1 EXAM RADAR · v5.0</span>
+      <h1>মাস্টার Answer Book (সকল ৬ থিওরি কোর্স)</h1>
+      <p class="cover-sub">রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) · ২য় বর্ষ ১ম সেমিস্টার · সেশন ২০২৪–২০২৫<br>৬০টি খাতায় লেখার মতো পূর্ণাঙ্গ প্রশ্নোত্তর, প্রমাণ, টেবিল, কোড ও ভেরিফায়েড বাংলা/হিন্দি ক্লাস লিংক</p>
+      <div class="legend">
+        <span class="star-pill st-5">★★★★★ Must-Do (S-Tier)</span>
+        <span class="star-pill st-4">★★★★☆ High Chance (A-Tier)</span>
+        <span class="star-pill st-3">★★★☆☆ Backup (B-Tier)</span>
+      </div>
+      <table class="toc-table">
+        <thead>
+          <tr><th>কোর্স কোড</th><th>বিষয়ের নাম</th><th>ক্রেডিট / মান</th><th>বিশ্লেষিত সাল</th><th>উত্তর সংখ্যা</th></tr>
+        </thead>
+        <tbody>${tocRows}</tbody>
+      </table>
+      <p style="margin-top:16px;font-size:8.6pt;color:#475569;">
+        বিশেষ দ্রষ্টব্য: মার্জড প্রশ্নপত্র PDF-এ <strong>CSE2131</strong>-এর ২০২৫ সালের প্রশ্নপত্র ছিল না, তাই CSE2131-এ ২০১৭–২০২৪ (৭টি ইউনিক বছর) বিশ্লেষণ করা হয়েছে।
+        সব গাণিতিক সমাধান ও হিসাববিজ্ঞানের ছক যাচাইকৃত।
+      </p>
+    </div>
+  `;
+
+  const masterPdf = path.join(PDF_DIR, "RU-CSE-2-1-Master-Answer-Book.pdf");
+  const masterHtml = wrapHtmlDoc("RU CSE 2·1 Master Answer Book (60 Exam-Ready Q&A)", masterCover + masterBlocks.join(""));
+  printHtmlToPdf(browser, masterHtml, masterPdf);
+  const masterKb = Math.round(fs.statSync(masterPdf).size / 1024);
+  console.log(`Generated: pdfs/RU-CSE-2-1-Master-Answer-Book.pdf (${masterKb} KB)`);
+}
+
+main();

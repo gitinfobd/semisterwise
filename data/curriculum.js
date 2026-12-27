@@ -3,6 +3,7 @@
 // Official University of Rajshahi (Affiliated Colleges)
 // B.Sc. (Engg.) in CSE — 2nd Year, 1st Semester (3rd Semester / Part-II Odd)
 // Curriculum Session: 2024–2025 (2nd Year Exam: 2026)
+// v5.0: Verified Bangla/Hindi full YouTube playlists, topic classes, Book IDs & 7 Answer PDFs.
 
 const CURRICULUM_DATA = {
   meta: {
@@ -16,6 +17,21 @@ const CURRICULUM_DATA = {
     totalMarks: 475,
     sourceNote: "২১৭ পৃষ্ঠার আসল রাবি প্রশ্নপত্র PDF (ডুপ্লিকেট বাদ দিয়ে) এবং অফিসিয়াল CSE Curriculum 2024–2025 থেকে সরাসরি বিশ্লেষিত। সাম্প্রতিক বছর (২০২৩–২০২৫)-এর প্যাটার্নকে সর্বোচ্চ গুরুত্ব দেওয়া হয়েছে।"
   },
+
+  pdfDownloads: [
+    {
+      code: "MASTER",
+      title: "সম্পূর্ণ মাস্টার Answer Book (সকল ৬ কোর্স · ৬০টি প্রশ্নোত্তর)",
+      subtitle: "5★ / 4★ / 3★ রেটিং, সূচিপত্র, টেবিল, সূত্র ও C/Verilog কোডসহ A4 PDF",
+      url: "pdfs/RU-CSE-2-1-Master-Answer-Book.pdf"
+    },
+    { code: "CSE2121", title: "CSE2121 — Data Structure Answer Book", subtitle: "১০টি প্রশ্নোত্তর (5★ রেটিংসহ)", url: "pdfs/CSE2121-Answer-Book.pdf" },
+    { code: "CSE2111", title: "CSE2111 — Digital System Design Answer Book", subtitle: "১০টি প্রশ্নোত্তর (5★ রেটিংসহ)", url: "pdfs/CSE2111-Answer-Book.pdf" },
+    { code: "CSE2131", title: "CSE2131 — Discrete Mathematics Answer Book", subtitle: "১০টি প্রশ্নোত্তর (5★ রেটিংসহ)", url: "pdfs/CSE2131-Answer-Book.pdf" },
+    { code: "MATH2131", title: "MATH2131 — Diff. Equations & Opt Answer Book", subtitle: "১০টি পূর্ণ সমাধানসহ (5★ রেটিং)", url: "pdfs/MATH2131-Answer-Book.pdf" },
+    { code: "STAT2111", title: "STAT2111 — Theory of Statistics Answer Book", subtitle: "১০টি প্রমাণ ও অংকসহ (5★ রেটিং)", url: "pdfs/STAT2111-Answer-Book.pdf" },
+    { code: "ACCO2111", title: "ACCO2111 — Industrial Mgmt & Accountancy Answer Book", subtitle: "১০টি ছক, জাবেদা ও থিওরি (5★ রেটিং)", url: "pdfs/ACCO2111-Answer-Book.pdf" }
+  ],
 
   examRules: [
     {
@@ -155,46 +171,46 @@ const CURRICULUM_DATA = {
   removedClutterNotice: [
     "আগের ভুয়া কোর্স কোড CSE2114 সরিয়ে অফিসিয়াল CSE2142 বসানো হয়েছে।",
     "সিলেবাস ও প্রশ্নে না থাকা টপিক বাদ: Discrete Counting/Recurrence, Statistics CRLB/Neyman-Pearson/ANOVA, Math PDE/KKT, ACCO EOQ/Ratio।",
-    "পুরনো ৯০ দিনের জেনেরিক ডেইলি ক্যালেন্ডার বাদ দিয়ে রিপিটেড প্রশ্ন-নির্ভর S/A/B প্রায়োরিটি রোডম্যাপ বসানো হয়েছে।",
-    "ডুপ্লিকেট ও অপ্রয়োজনীয় ফাইল (code_artifact (6).html, EXAM-PATTERN-ANALYSIS.md) এবং ভাঙা ২টি PDF লিংক (Ross, Mood) সরিয়ে ভেরিফায়েড রিসোর্স যোগ করা হয়েছে।"
+    "v5.0 আপগ্রেড: ৬০টি প্রশ্নের খাতায় লেখার মতো পূর্ণাঙ্গ উত্তর (5★ রেটিংসহ) + ৭টি ডাউনলোডযোগ্য A4 Answer Book PDF যুক্ত করা হয়েছে।",
+    "প্রতিটি কোর্সের জন্য ভেরিফায়েড বাংলা ও হিন্দি YouTube পূর্ণাঙ্গ প্লেলিস্ট এবং PDF বইয়ের পৃষ্ঠা বুকমার্ক ট্র্যাকার যুক্ত হয়েছে।"
   ],
 
   semesterRoadmap: [
     {
-      phase: "ধাপ ১ · প্রথম অগ্রাধিকার (S-Tier)",
+      phase: "ধাপ ১ · প্রথম অগ্রাধিকার (★★★★★ / S-Tier)",
       target: "প্রায় ৬০–৬৫% গ্যারান্টেড নম্বর",
-      desc: "৬টি থিওরি বিষয়ের প্রতিটির সর্বোচ্চ পুনরাবৃত্ত S-Tier টপিকগুলো আগে শেষ করুন। সময় কম থাকলে শুধু এই ধাপটাই আপনাকে নিরাপদে ভালো রেজাল্ট এনে দেবে।",
+      desc: "৬টি থিওরি বিষয়ের প্রতিটির সর্বোচ্চ পুনরাবৃত্ত ৫-স্টার প্রশ্নোত্তর ও S-Tier টপিক আগে শেষ করুন। চাইলে প্রতিটি কোর্সের Answer PDF ডাউনলোড করে অফলাইনেও পড়তে পারবেন।",
       items: [
-        "MATH2131: Farm Profit, Steepest Descent, Exact IVP, Homogeneous, Bernoulli, Power Series, Partial Derivatives (2025 নতুন)",
-        "STAT2111: 2×2/r×c Contingency χ², Non-Parametric Sign/Mann-Whitney Test, χ²/t/F, Unbiasedness ও MLE",
-        "ACCO2111: Journalizing, Unbalanced Trial Balance Fix, Double-Column Cash Book, Planning/Maslow, Business/Company",
+        "MATH2131: Farm Profit, Steepest Descent, Exact IVP, Homogeneous, Bernoulli, Power Series, Order/Degree",
+        "STAT2111: 2×2/r×c Contingency χ², Non-Parametric Sign Test, χ²/t/F, Unbiasedness, MLE ও Variance χ² Test",
+        "ACCO2111: Journalizing, Trial Balance Fix, Double-Column Cash Book, Planning/Maslow, Business/Company",
         "CSE2121: Linked List C Programs + Reverse, Graph Adj List vs Matrix, Heap Sort/Heapify, Recursion, BFS vs DFS",
         "CSE2111: K-Map/Boolean/XOR-4-NAND, CLA & BCD Adder, MUX/Priority Encoder, Shift Register, JK Sync Counter & Verilog",
-        "CSE2131: Poset/Hasse + Warshall's Transitive Closure, Quantifiers/Inference, Handshaking/Bipartite, Euler/Hamilton, DFS Spanning Tree"
+        "CSE2131: Poset/Hasse + Warshall's Transitive Closure, Quantifiers, Handshaking/Bipartite, Euler/Hamilton, DFS Spanning Tree"
       ]
     },
     {
-      phase: "ধাপ ২ · হাই-ইল্ড বুস্টার (A-Tier)",
+      phase: "ধাপ ২ · হাই-ইল্ড বুস্টার (★★★★☆ / A-Tier)",
       target: "A / A+ (৮০%+ নম্বর)",
-      desc: "সব S-Tier দখলে এলে A-Tier ও এক বছর পরপর আসা প্রশ্নগুলো কভার করুন — যাতে পরীক্ষায় কোনো প্রশ্ন ঘুরিয়ে দিলেও অপশন থাকে।",
+      desc: "সব ৫-স্টার প্রশ্ন দখলে এলে ৪-স্টার প্রশ্নগুলো কভার করুন — যাতে পরীক্ষায় কোনো প্রশ্ন ঘুরিয়ে দিলেও অপশন থাকে।",
       items: [
-        "MATH2131: Variation of Parameters (y''+y=tan x), Undetermined Coefficients, Regular Singular Point, Graphical LPP",
-        "STAT2111: Test of Variance (χ²), Normal/t-test, Properties/MGF of χ² & F-dist, Run Test",
-        "ACCO2111: 10-Column Worksheet (Luna/Polina), Factory Location & Plant Layout, CVP/Break-Even Point (2025-এ আসেনি, কামব্যাক চান্স!)",
-        "CSE2121: Infix↔Postfix & Eval, Hash Table (Chaining & Probing), BST Insert/Traverse, Binary Search, 2D/3D Array Address",
+        "MATH2131: Variation of Parameters (y''+y=tan x), Undetermined Coefficients, Partial Derivatives (2025 Q6), Graphical LPP",
+        "STAT2111: Mann-Whitney U Test, Normal z-test & 2-sample t-test",
+        "ACCO2111: 10-Column Worksheet, Factory Location & Plant Layout, CVP/Break-Even Point (2026 কামব্যাক চান্স!)",
+        "CSE2121: Infix↔Postfix & Eval, Hash Table (Chaining & Probing), BST Insert/Delete",
         "CSE2111: Master-Slave SR/JK Timing, Flip-Flop Excitation Table, SRAM vs DRAM, PLA/PAL, Hamming Code",
-        "CSE2131: Relation Matrix/Properties, Proof (odd n²), DNF/CNF, Dijkstra Shortest Path, Expression Tree & Prefix/Postfix"
+        "CSE2131: Rules of Inference & Odd n² Proof, Dijkstra Shortest Path, Expression Tree, Composite Functions"
       ]
     },
     {
-      phase: "ধাপ ৩ · ল্যাব ও ফাইনাল প্র্যাকটিস",
+      phase: "ধাপ ৩ · ল্যাব ও ফাইনাল প্র্যাকটিস (★★★☆☆)",
       target: "ল্যাবে A+ ও পরীক্ষায় নির্ভুলতা",
       desc: "ল্যাবগুলোর ২০২২ ও ২০২৪ প্রশ্ন হুবহু প্যাটার্নে আসে। পরীক্ষার আগে প্রতিটি থিওরি বিষয়ের গত ৩ বছরের প্রশ্ন টাইমার ধরে সমাধান করুন।",
       items: [
         "CSE2122: অ্যারে রি-অ্যারেঞ্জ/ম্যাক্স-প্রোডাক্ট, লিংকড লিস্ট ডুপ্লিকেট রিমুভ, Infix→Postfix/Eval, Warshall C কোড",
         "CSE2112: 4-bit Adder-Subtractor, BCD↔Excess-3, Mod-10/13 Async, 3-bit Sync Up/Down, JK Custom Sequence Counter + Verilog",
         "CSE2142: StudentList.java রিফ্যাক্টরিং (Task #0–#10), Constants.java ও Git Branch-per-Task + Merge ওয়ার্কফ্লো",
-        "প্রতিটি বিষয়ের 'আসল প্রশ্ন' ট্যাব থেকে ২০২৪ ও ২০২৫ সেট টাইম ধরে খাতায় লিখুন।"
+        "৩-স্টার ব্যাকআপ প্রশ্নোত্তর (Warshall/Huffman, Comparator, DNF/CNF, IF IVP, Cost Notes, Accounting Eq) দেখে রিভিশন শেষ করুন।"
       ]
     }
   ],
@@ -203,6 +219,8 @@ const CURRICULUM_DATA = {
     CSE2121: {
       books: [
         {
+          id: "bk_lipschutz",
+          isPdf: true,
           title: "Seymour Lipschutz — Data Structures (Schaum's Outline PDF)",
           type: "PDF বই",
           url: "https://media.githubusercontent.com/media/rising-flare/books/main/CSE%203/Schaum%27s%20Outline%20of%20Theory%20and%20Problems%20of%20Data%20Structures%20-%20Seymour%20Lipschutz.pdf",
@@ -216,6 +234,8 @@ const CURRICULUM_DATA = {
           ]
         },
         {
+          id: "bk_subeen",
+          isPdf: true,
           title: "তামিম শাহরিয়ার সুবিন — কম্পিউটার প্রোগ্রামিং (C বাংলা PDF)",
           type: "বাংলা PDF",
           url: "https://www.banglabookshelf.com/computer/Bangla/All/1/Complete/Computer%20Programming%20(C)%20-%20by%20Tamim%20Shahriar%20Subeen.pdf",
@@ -225,28 +245,44 @@ const CURRICULUM_DATA = {
           ]
         }
       ],
-      videos: [
-        { title: "Array Data Structure in Bangla — Anisul Islam", lang: "বাংলা", url: "https://www.youtube.com/watch?v=LvSycgEeafE" },
-        { title: "C Array Insert Item — Anisul Islam", lang: "বাংলা", url: "https://www.youtube.com/watch?v=-MPP3-3DwEQ" },
-        { title: "2D Arrays & Row-Major Address — Gate Smashers", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=BNA6Sb1wM8E" },
-        { title: "Introduction to Linked List — Neso Academy", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=R9PTBwOzceo" },
-        { title: "Infix to Postfix Conversion — Farhan Hossan", lang: "বাংলা", url: "https://www.youtube.com/watch?v=92TmPsNRjwk" },
-        { title: "Infix, Prefix & Postfix — Farhan Hossan", lang: "বাংলা", url: "https://www.youtube.com/watch?v=UxohwEqua_s" },
-        { title: "Binary Search Tree (BST) — Coding With Dada", lang: "বাংলা", url: "https://www.youtube.com/watch?v=hEa-TnV-tg0" },
-        { title: "Huffman Coding Algorithm — Gate Smashers", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=uDS8AkTAcIU" },
-        { title: "BFS & DFS Graph Traversal — Coding With Dada", lang: "বাংলা", url: "https://www.youtube.com/watch?v=shd5A35nAlQ" },
-        { title: "Hash Tables & Collision — HackerRank", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=shs0KM3wKv8" }
+      playlists: [
+        { title: "Data Structures Complete Playlist — Farhan Hossan", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLgrAmbRAezugf1uH-OmJF43TEHdi5dg8w" },
+        { title: "Data Structure & Algorithm (DSA) — Anisul Islam", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLgH5QX0i9K3ob1SBz8HhxgfwPnJG3DX6y" },
+        { title: "Data Structure Bangla Tutorial in C — Bangla Coding Tutor", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLdl6zXgLsy3zpZgSWQBnftDnv0aWO7ryD" },
+        { title: "Data Structure Complete Course — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiEwaANNt3OqJPVIxwp2ebiT" },
+        { title: "Data Structures & Algorithms — Jenny's Lectures CS IT", lang: "হিন্দি/ইং", url: "https://www.youtube.com/playlist?list=PLdo5W4Nhv31bbKJzrsKfMpo_grxuLl8LU" }
       ],
-      searches: [
-        { label: "Heap Sort & Heapify (Step-by-Step)", q: "heap sort heapify algorithm example step by step" },
-        { label: "Warshall Shortest Path Algorithm", q: "warshall shortest path algorithm weighted matrix example" },
-        { label: "Reverse Singly Linked List in C", q: "reverse singly linked list in C bangla tutorial" }
-      ]
+      videos: [
+        { topic: "Linked List", title: "Linked List Full Lecture — Bedar Sir", lang: "বাংলা", url: "https://www.youtube.com/watch?v=4bp9xAqddao" },
+        { topic: "Linked List", title: "Intro to Linked List & Types — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=Y3Ckd3OW0_g" },
+        { topic: "Linked List", title: "Singly/Doubly/Circular LL Types — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=JBUcxV7viWI" },
+        { topic: "Reverse LL", title: "Reverse Linked List Iterative — Code Campaign", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=cBhY5QwjHKI" },
+        { topic: "Graph Rep", title: "Adjacency List Graph Rep — Farhan Hossan", lang: "বাংলা", url: "https://www.youtube.com/watch?v=0L6WPq3bT9w" },
+        { topic: "Graph Rep", title: "Adjacency Matrix & List — Jenny's Lectures", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=5hPfm_uqXmw" },
+        { topic: "Heap Sort", title: "Heap Sort & Heapify Method — Farhan Hossan", lang: "বাংলা", url: "https://www.youtube.com/watch?v=9Qsgv--78L0" },
+        { topic: "Heap Sort", title: "Heap Sort & Max-Heap — Jenny's Lectures", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=Q_eia3jC9Ts" },
+        { topic: "BFS/DFS", title: "BFS & DFS Graph Traversal — Coding With Dada", lang: "বাংলা", url: "https://www.youtube.com/watch?v=shd5A35nAlQ" },
+        { topic: "Tree Traversal", title: "Preorder, Inorder & Postorder Trick — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=XRcC7bAtL3c" },
+        { topic: "Recursion", title: "Recursion & Factorial in C — codeitup", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=WVhyvblORNE" },
+        { topic: "Stack/Postfix", title: "Infix to Postfix Conversion — Farhan Hossan", lang: "বাংলা", url: "https://www.youtube.com/watch?v=92TmPsNRjwk" },
+        { topic: "Stack/Postfix", title: "Infix, Prefix & Postfix — Farhan Hossan", lang: "বাংলা", url: "https://www.youtube.com/watch?v=UxohwEqua_s" },
+        { topic: "Hashing", title: "Hashing & Collision Resolve — Farhan Hossan", lang: "বাংলা", url: "https://www.youtube.com/watch?v=kWAkC198Mus" },
+        { topic: "Hashing", title: "Linear Probing in Hashing — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=ZEyPqqRTO00" },
+        { topic: "BST", title: "Binary Search Tree (BST) — Coding With Dada", lang: "বাংলা", url: "https://www.youtube.com/watch?v=hEa-TnV-tg0" },
+        { topic: "Warshall", title: "Floyd-Warshall Shortest Path — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=pgNE06YbDZ8" },
+        { topic: "Huffman", title: "Huffman Coding Algorithm — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=uDS8AkTAcIU" },
+        { topic: "Array", title: "Array Data Structure — Anisul Islam", lang: "বাংলা", url: "https://www.youtube.com/watch?v=LvSycgEeafE" },
+        { topic: "Binary Search", title: "Binary Search Algorithm — Farhan Hossan", lang: "বাংলা", url: "https://www.youtube.com/watch?v=RX1VFaDgz6A" },
+        { topic: "2D Array", title: "2D Arrays & Row-Major Address — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=BNA6Sb1wM8E" }
+      ],
+      searches: []
     },
 
     CSE2111: {
       books: [
         {
+          id: "bk_mano",
+          isPdf: true,
           title: "M. Morris Mano — Digital Logic & Computer Design (PDF)",
           type: "PDF বই",
           url: "https://dpvipracollege.in/wp-content/uploads/2023/01/Digital-Logic-Computer-Design.pdf",
@@ -259,34 +295,46 @@ const CURRICULUM_DATA = {
           ]
         },
         {
+          id: "bk_circuitverse",
+          isPdf: false,
           title: "CircuitVerse — ফ্রি অনলাইন ডিজিটাল সার্কিট সিমুলেটর",
           type: "অনলাইন টুল",
           url: "https://circuitverse.org/simulator",
           pages: []
         }
       ],
-      videos: [
-        { title: "Half Adder — Neso Academy", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=aLUY-s7LSns" },
-        { title: "Full Adder — Neso Academy", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=RK3P9L2ZXk4" },
-        { title: "Carry Look-Ahead Adder (CLA) — Sayef Reyadh", lang: "বাংলা", url: "https://www.youtube.com/watch?v=fauYE4riy0s" },
-        { title: "BCD Adder Explained — Neso Academy", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=ss9FpyRgIjw" },
-        { title: "Gray Code & Binary Conversion — Neso Academy", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=-qMm9hhvp9Y" },
-        { title: "Multiplexers (MUX) Basics — Neso Academy", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=FKvnmxte98A" },
-        { title: "Master-Slave JK Flip-Flop — Neso Academy", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=t2LZtaNck_g" },
-        { title: "Universal Shift Register — Neso Academy", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=AEGzpMlOsvc" },
-        { title: "Sync Up/Down Counter with JK-FF — Bits&Facts", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=Q-YijeajALc" },
-        { title: "Programmable Logic Array (PLA) — Neso Academy", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=jrQ1YYgiOTo" }
+      playlists: [
+        { title: "Digital Logic Design (DLD) Complete — Farhan Hossan", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLgrAmbRAezujzfQ6DZQkq9jOhCF3RPUgH" },
+        { title: "Digital Logic Design Bangla Tutorial — Sayef Reyadh", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLKiZXxQe7OiCpRWjor5buLxwVAUfu6oEY" },
+        { title: "Verilog Complete Tutorial in Hindi — VLSI POINT", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PL_3xKnVkfI2hB9gBEsv5QGB4LRscGAQl9" }
       ],
-      searches: [
-        { label: "Verilog HDL Structural, Dataflow & Behavioral", q: "verilog hdl structural dataflow behavioral modeling tutorial" },
-        { label: "Priority Encoder & 74138 Decoder", q: "priority encoder and 74138 3 to 8 decoder neso academy" },
-        { label: "4-bit Bidirectional Shift Register", q: "4 bit bidirectional shift register circuit timing diagram" }
-      ]
+      videos: [
+        { topic: "K-Map", title: "Introduction to K-Map (SOP) — Farhan Hossan", lang: "বাংলা", url: "https://www.youtube.com/watch?v=lL64e062PN4" },
+        { topic: "K-Map", title: "4-Variable K-Map w/ Examples — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=0vEvpcY8O3o" },
+        { topic: "Full Adder", title: "Full Adder Combinational Circuit — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=wysI90Xtxvc" },
+        { topic: "CLA Adder", title: "Carry Look-Ahead Adder (CLA) — Sayef Reyadh", lang: "বাংলা", url: "https://www.youtube.com/watch?v=fauYE4riy0s" },
+        { topic: "BCD Adder", title: "BCD Adder Circuit & Truth Table — MKG Online Study", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=10wmwGY3Ado" },
+        { topic: "MUX", title: "Introduction to Multiplexers — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=p6yPvw88BJk" },
+        { topic: "Priority Enc", title: "Encoder & Priority Encoder — Sayef Reyadh", lang: "বাংলা", url: "https://www.youtube.com/watch?v=pN3EAYGKc1w" },
+        { topic: "Priority Enc", title: "Priority Encoder Explained — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=qkCQbaw_Aoo" },
+        { topic: "Flip-Flop", title: "Master-Slave JK Flip-Flop — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=IrbF3ew0Qxs" },
+        { topic: "Excitation", title: "D Flip-Flop & Excitation Table — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=SCZaFD9Zv1s" },
+        { topic: "Shift Reg", title: "Shift Registers (SISO/SIPO/PISO/PIPO) — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=NjMX4hohyRI" },
+        { topic: "Counter", title: "Synchronous Counters (Part 1) — ALL ABOUT ELECTRONICS", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=dIianWwz-Fw" },
+        { topic: "Counter", title: "BCD Ripple Counter & Freq Divider — ALL ABOUT ELECTRONICS", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=OvOXRQiRzas" },
+        { topic: "Hamming Code", title: "Hamming Code Error Correction — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=V5Iu52tbZEQ" },
+        { topic: "SRAM/DRAM", title: "SRAM vs DRAM Working Principles — ASTHA", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=-0gGLbXN9AY" },
+        { topic: "Verilog HDL", title: "Verilog Full Course (3 Hours) — VLSI POINT", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=SlAL_iGgG08" },
+        { topic: "Verilog HDL", title: "Dataflow Modeling in Verilog — VLSI POINT", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=nppeLcU8iZM" }
+      ],
+      searches: []
     },
 
     CSE2131: {
       books: [
         {
+          id: "bk_rosen",
+          isPdf: true,
           title: "Kenneth H. Rosen — Discrete Math 7th Ed (PDF)",
           type: "PDF বই",
           url: "https://faculty.ksu.edu.sa/sites/default/files/mcgraw.hill_.discrete.mathematics.and_.its_.applications.7th.edition.jun_.2011_1.pdf",
@@ -299,6 +347,8 @@ const CURRICULUM_DATA = {
           ]
         },
         {
+          id: "bk_tremblay",
+          isPdf: true,
           title: "Tremblay & Manohar — Discrete Structures (PDF)",
           type: "PDF বই",
           url: "https://teachmint.storage.googleapis.com/public/224619601/StudyMaterial/35957954-ed0c-4c03-9772-f1b2a3dfc756.pdf",
@@ -308,83 +358,121 @@ const CURRICULUM_DATA = {
           ]
         }
       ],
-      videos: [
-        { title: "Propositional Logic — GATE Wallah", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=7zjhic8uTR4" },
-        { title: "PDNF & Normal Forms Solved — Sudhakar Atchala", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=zItFroaSmR0" },
-        { title: "POSET & Hasse Diagram — Asha Khilrani", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=pfKotM__OFg" },
-        { title: "Euler Path & Circuit — Gate Smashers", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=FoiLXsV-bnI" },
-        { title: "Planar Graph Important Questions — Gate Smashers", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=rRidTv8MSAI" },
-        { title: "Prim's & Kruskal's MST — Abdul Bari", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=4ZlRH0eK-qQ" }
+      playlists: [
+        { title: "Discrete Mathematics Bangla Tutorials — Anisul Islam", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLgH5QX0i9K3rYy9DVhk28m8enSo8xxiZ3" },
+        { title: "Discrete Mathematics Complete Course — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiH2wwES9vPWsEL6ipTaUSl3" },
+        { title: "Discrete Mathematics Full Course — Dr. Gajendra Purohit", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLU6SqdYcYsfJ27O0dvuMwafS3X8CecqUg" }
       ],
-      searches: [
-        { label: "Warshall's Algorithm Transitive Closure", q: "warshall algorithm transitive closure discrete mathematics example" },
-        { label: "Dijkstra's Shortest Path Step-by-Step", q: "dijkstra algorithm discrete mathematics example step by step" },
-        { label: "Rules of Inference Discrete Math", q: "rules of inference propositional logic examples discrete math" }
-      ]
+      videos: [
+        { topic: "Logic", title: "Propositional Logic One Shot — GATE Wallah", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=7zjhic8uTR4" },
+        { topic: "DNF/CNF", title: "CNF & DNF Propositional Logic — Dr. GP", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=Qq_JphVGCmY" },
+        { topic: "POSET/Hasse", title: "What is Hasse Diagram & POSET — Dr. GP", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=Fg8U7mb_SOo" },
+        { topic: "Warshall", title: "Transitive Closure (Warshall Algo) — KnowledgeGATE", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=Hu4pEt-TGJo" },
+        { topic: "Handshaking", title: "Handshaking Theorem in Graph Theory — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=Led6YwVxko0" },
+        { topic: "Bipartite", title: "Bipartite, Regular & Complete Graphs — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=NzBjBE27NcE" },
+        { topic: "Euler Path", title: "Euler Path & Circuit — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=FoiLXsV-bnI" },
+        { topic: "Planar Graph", title: "Planar Graph Important Questions — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=rRidTv8MSAI" },
+        { topic: "Spanning Tree", title: "Spanning Tree w/ Examples — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=h6cUkkaKNHw" },
+        { topic: "Dijkstra", title: "Dijkstra's Shortest Path — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=Gd92jSu_cZk" }
+      ],
+      searches: []
     },
 
     MATH2131: {
       books: [
         {
+          id: "bk_ross",
+          isPdf: false,
           title: "Shepley L. Ross — Differential Equations 3rd Ed (Internet Archive)",
           type: "আর্কাইভ বই",
           url: "https://archive.org/details/DifferentialEquations3rdEditionShepleyL.Ross",
           pages: []
         },
         {
+          id: "bk_pauls_de",
+          isPdf: false,
           title: "Paul's Online Math Notes — Complete Differential Equations",
           type: "ফ্রি ওয়েব নোট",
           url: "https://tutorial.math.lamar.edu/Classes/DE/DE.aspx",
           pages: []
         },
         {
+          id: "bk_pauls_c3",
+          isPdf: false,
           title: "Paul's Online Math Notes — Multivariable Calculus (Partials & Extrema)",
           type: "ফ্রি ওয়েব নোট",
           url: "https://tutorial.math.lamar.edu/Classes/CalcIII/CalcIII.aspx",
           pages: []
         }
       ],
-      videos: [
-        { title: "Differential Equations Complete One Shot — Dr. GP", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=4uMoNei2rL0" },
-        { title: "Exact Differential Equation — Dr. GP", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=rizo1Jx95ww" },
-        { title: "Variation of Parameters & Wronskian — Dr. GP", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=bTeWAkfPbYY" },
-        { title: "Power Series & Frobenius Solution — Dr. GP", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=qCottDAh07Q" },
-        { title: "Partial Derivatives Numericals — Gautam Varde", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=5jbVdXutZME" },
-        { title: "Partial Derivatives & Gradients — Brain Station", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=TYLyAfFn_ME" },
-        { title: "Steepest Descent Numerical Method — PrepStudio", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=NlLnJjNhKao" }
+      playlists: [
+        { title: "Ordinary Differential Equation 2.0 — Dr. Gajendra Purohit", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLU6SqdYcYsfIuZVt20v-eNZBfFLENrM1F" },
+        { title: "Differential Equation (First Order & Degree) — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLU6SqdYcYsfJ73RjAojkPl9FHIRPK6JrV" },
+        { title: "Differential Calculus 2.0 (Partials & Extrema) — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLU6SqdYcYsfLlRGC9VM7bYVhXhxULZydQ" },
+        { title: "Linear Programming Problem (LPP) — Dr. Gajendra Purohit", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLU6SqdYcYsfLewoQPYjgg7SMBLjSV704v" }
       ],
-      searches: [
-        { label: "Graphical Method LPP Optimization", q: "linear programming graphical method optimization solved example" },
-        { label: "Lagrange Multiplier Optimization", q: "lagrange multiplier method optimization solved example" },
-        { label: "Method of Undetermined Coefficients ODE", q: "method of undetermined coefficients second order ode example" }
-      ]
+      videos: [
+        { topic: "Order/Degree", title: "Order & Degree of ODE — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=bjJZKTrCBNw" },
+        { topic: "One Shot ODE", title: "Differential Equations Complete One Shot — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=4uMoNei2rL0" },
+        { topic: "One Shot ODE", title: "7 Topics in 1 Video (ODE) — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=N76vGYrtszQ" },
+        { topic: "Homogeneous", title: "Homogeneous Differential Equation — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=f0fc6BK2GJo" },
+        { topic: "Exact ODE", title: "Exact Differential Equation Concept — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=Ecc7SHqymPo" },
+        { topic: "Bernoulli", title: "Reducible Linear / Bernoulli DE — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=TqT3Qwj0_Kg" },
+        { topic: "IF Linear", title: "Integrating Factor Quick Solutions — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=nm6Lxwt1VRE" },
+        { topic: "VoP", title: "Variation of Parameters & Wronskian — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=bTeWAkfPbYY" },
+        { topic: "Power Series", title: "Power Series & Frobenius Solution — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=qCottDAh07Q" },
+        { topic: "Maxima/Minima", title: "Maxima & Minima of Two Variables — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=gLIyYFPoXpc" },
+        { topic: "Directional", title: "Gradient & Directional Derivative — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=GrlqXl3xnPk" },
+        { topic: "Steepest Descent", title: "Steepest Descent Numerical Method — PrepStudio", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=NlLnJjNhKao" },
+        { topic: "LPP Graphical", title: "Graphical Method in LPP — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=2EvC1v1FI2k" },
+        { topic: "Lagrange", title: "Lagrange Multipliers Method — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=XbfgdTX51yk" }
+      ],
+      searches: []
     },
 
     STAT2111: {
       books: [
         {
+          id: "bk_openstax_stat",
+          isPdf: false,
           title: "OpenStax — Introductory Statistics 2e (ফ্রি অনলাইন ও PDF)",
           type: "ফ্রি বই",
           url: "https://openstax.org/details/books/introductory-statistics-2e",
           pages: []
         }
       ],
-      videos: [
-        { title: "Chi-Square Distribution Intro — jbstatistics", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=hcDb12fsbBU" },
-        { title: "Maximum Likelihood Estimation (MLE) — Ben Lambert", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=I_dhPETvll8" }
+      playlists: [
+        { title: "Theory of Statistics Full Course — AlgoBangla29", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PL-fqJwobrXB-4pQW4-jBiEs0LwpW9zji3" },
+        { title: "Statistical Inference I: Estimation — Maulik Analytics", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLHRHy1-UoGh2pdh2hqTAUKtb0bCjttby8" },
+        { title: "Statistical Inference II: Hypothesis Testing — Maulik Analytics", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLHRHy1-UoGh0aG_btaonKsgQhDv9Vwbhq" },
+        { title: "Parametric Tests: t, F & Chi-Square — Maulik Analytics", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLHRHy1-UoGh2ZuynSMWQt4r7CwxjttFH1" },
+        { title: "Probability & Statistics Complete — Gate Smashers", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFjZP4z1_3Kr3m3J5wu5Q8V" }
       ],
-      searches: [
-        { label: "Chi-Square Test of Independence (2×2 & r×c Table)", q: "chi square test of independence contingency table example" },
-        { label: "Non-Parametric Sign Test Step-by-Step", q: "sign test non parametric statistics solved example" },
-        { label: "Mann-Whitney U Test by Hand", q: "mann whitney u test by hand example" },
-        { label: "Student's t & F Distribution Relationship", q: "relationship between chi square t and F distribution proof" },
-        { label: "Chi-Square Test for Population Variance", q: "chi square test for population variance example" }
-      ]
+      videos: [
+        { topic: "Chi-Square", title: "Mean & Variance of χ² Proof — AlgoBangla29", lang: "বাংলা", url: "https://www.youtube.com/watch?v=Xb6ldBKUBMM" },
+        { topic: "Chi-Square", title: "Chi-Square Independence of Attribute — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=-yyw-FT2iPM" },
+        { topic: "Chi-Square", title: "Chi-Square Distribution Concept — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=OCLvVvnFeTY" },
+        { topic: "Chi-Square", title: "Chi-Square Test Explained — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=s_cPvnU72g4" },
+        { topic: "t-Distribution", title: "PDF of Student's t-Distribution Proof — AlgoBangla29", lang: "বাংলা", url: "https://www.youtube.com/watch?v=yiYgmqeV-lA" },
+        { topic: "t-Distribution", title: "t-Distribution PDF & Theory — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=ZZiW9rxH7S4" },
+        { topic: "F-Distribution", title: "F-Distribution PDF Derivation — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=RlCYTIU23qA" },
+        { topic: "Unbiasedness", title: "Theory of Estimation: Unbiasedness — Samadhan", lang: "বাংলা", url: "https://www.youtube.com/watch?v=1y8ef8vViUI" },
+        { topic: "Unbiasedness", title: "Unbiased Estimator Proofs — Maulik Analytics", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=KVNclVUkHEI" },
+        { topic: "MLE", title: "Maximum Likelihood Estimation (MLE) — Maulik Analytics", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=6KCF8krj168" },
+        { topic: "Hypothesis Test", title: "Type I & Type II Errors — Dr. GP", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=Dn0sx0aRQ_E" },
+        { topic: "Variance Test", title: "Chi-Square Test for Single Variance — Maulik Analytics", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=v6x5dTl1yaA" },
+        { topic: "Sign Test", title: "Non-Parametric Sign, Wilcoxon & MW — Dr. Hakeem", lang: "হিন্দি/উর্দু", url: "https://www.youtube.com/watch?v=eJHnA5aYk9E" },
+        { topic: "Mann-Whitney", title: "Mann-Whitney U Test Example — RENU KAUSHIK", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=t3z-djVWgVw" },
+        { topic: "Mann-Whitney", title: "Mann-Whitney U Test Concept — Asset of Knowledge", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=PG7Zf2CddZ8" }
+      ],
+      searches: []
     },
 
     ACCO2111: {
       books: [
         {
+          id: "bk_openstax_fin",
+          isPdf: true,
           title: "OpenStax — Financial Accounting Vol. 1 (Journal, TB, Worksheet PDF)",
           type: "PDF বই",
           url: "https://ia601504.us.archive.org/11/items/principles-of-accounting-volume-1-financial-accounting/Principles%20of%20Accounting%2C%20Volume%201%20-%20Financial%20Accounting.pdf",
@@ -394,6 +482,8 @@ const CURRICULUM_DATA = {
           ]
         },
         {
+          id: "bk_openstax_mgr",
+          isPdf: true,
           title: "OpenStax — Managerial Accounting Vol. 2 (Cost & CVP/BEP PDF)",
           type: "PDF বই",
           url: "https://ia601800.us.archive.org/5/items/principles-of-accounting-volume-2-managerial-accounting/Principles%20of%20Accounting%2C%20Volume%202%20-%20Managerial%20Accounting.pdf",
@@ -402,24 +492,40 @@ const CURRICULUM_DATA = {
           ]
         }
       ],
-      videos: [
-        { title: "Henri Fayol's 14 Principles — Management Adda", lang: "হিন্দি/ইং", url: "https://www.youtube.com/watch?v=oNDcy0_HZzI" },
-        { title: "Maslow's Hierarchy of Needs — Sprouts", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=O-4ithG_07Q" },
-        { title: "Debits, Credits & Journal Entries — Farhat", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=JcUMrp4DCHw" },
-        { title: "Journal to General Ledger (14 Ex) — Farhat", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=WUsBkDvWGkY" },
-        { title: "Adjusting Journal Entries — Farhat", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=HIbjCmIK390" },
-        { title: "CVP Analysis & Break-Even — Farhat", lang: "ইংরেজি", url: "https://www.youtube.com/watch?v=LSTqF7eASK4" }
+      playlists: [
+        { title: "Principles of Accounting (BBA/Hons) — BBA 360", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLhr_wrF4nH5O13dTM_FJ0TSFJX2Cd4SVe" },
+        { title: "Financial Accounting Full Series — Mostafizur Rahman", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLEwuLQAH1k24jdtDtcJyCB4mfrhPZbsAg" },
+        { title: "10-Column Work Sheet (কার্যপত্র) — Mostafizur Rahman", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLEwuLQAH1k26cIW1WL-lMmEC6a83JUMHT" },
+        { title: "রেওয়ামিল (Trial Balance) পূর্ণাঙ্গ প্লেলিস্ট — Teachers BD", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLlH0F5G8D8-kG4lncVtnwL9Vblq6-SQyk" },
+        { title: "Accounting Equation (হিসাব সমীকরণ) — BBA 360", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLhr_wrF4nH5MTH3_esanKNTLbdLRYhxsR" },
+        { title: "Principles of Business Management — Accounting Seekho", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLnyJK8kcdCduDmIupzsKHiZ9lXH5uWald" },
+        { title: "Business Organisation Complete — Accounting Seekho", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLnyJK8kcdCdvKDr0zbjZMBkkY2dah8P_l" },
+        { title: "Financial Accounting Complete — Accounting Seekho", lang: "হিন্দি", url: "https://www.youtube.com/playlist?list=PLnyJK8kcdCds1A98RB9Qh9jtbXN-q7cwB" }
       ],
-      searches: [
-        { label: "Double Column Cash Book (Contra Entry)", q: "double column cash book accounting solved problem" },
-        { label: "Correcting an Incorrect Trial Balance", q: "how to correct trial balance errors accounting example" },
-        { label: "Plant Layout Types & Factory Location", q: "types of plant layout process product layout industrial management" }
-      ]
+      videos: [
+        { topic: "Journal", title: "জাবেদা শিখুন সহজ কৌশলে — FAMS4.0", lang: "বাংলা", url: "https://www.youtube.com/watch?v=sryclr8C9sc" },
+        { topic: "Journal", title: "General Journal Entries (BBA) — BBA 360", lang: "বাংলা", url: "https://www.youtube.com/watch?v=DAvboX7jL9Q" },
+        { topic: "Trial Balance", title: "রেওয়ামিল তৈরির সহজ নিয়ম — Teachers BD", lang: "বাংলা", url: "https://www.youtube.com/watch?v=MQ6xYhA4aMo" },
+        { topic: "Cash Book", title: "Cash Book Tutorial (BBA) — Kamruzzaman Sir", lang: "বাংলা", url: "https://www.youtube.com/watch?v=LsgjJtzsWwg" },
+        { topic: "Worksheet", title: "10 Column Worksheet (BBA) — Mostafizur Rahman", lang: "বাংলা", url: "https://www.youtube.com/watch?v=BlsZ0WdCzTY" },
+        { topic: "Worksheet", title: "10 Column Worksheet — a4accounting", lang: "হিন্দি/উর্দু", url: "https://www.youtube.com/watch?v=YrHZGl-qvi0" },
+        { topic: "CVP / BEP", title: "Break-Even Point (সমচ্ছেদ বিন্দু) — Edutubebd", lang: "বাংলা", url: "https://www.youtube.com/watch?v=C1CABIAya5g" },
+        { topic: "CVP / BEP", title: "ব্রেক ইভেন বা সমচ্ছেদ বিশ্লেষণ — 10MS", lang: "বাংলা", url: "https://www.youtube.com/watch?v=y8JPEfk34HU" },
+        { topic: "Accounting Eq", title: "হিসাব সমীকরণ (BBA 1st Year) — FAMS4.0", lang: "বাংলা", url: "https://www.youtube.com/watch?v=1Jf_lkXo1Uk" },
+        { topic: "Accounting Eq", title: "হিসাব সমীকরণ সহজে শিখুন — Kamruzzaman Sir", lang: "বাংলা", url: "https://www.youtube.com/watch?v=hDy7suvPucY" },
+        { topic: "Maslow", title: "ম্যাসলোর চাহিদা সোপান তত্ত্ব — Educational Zone", lang: "বাংলা", url: "https://www.youtube.com/watch?v=XFvl868AclY" },
+        { topic: "Management", title: "Functions of Management & Planning — Accounting Seekho", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=WcNgCYgp0TM" },
+        { topic: "Fayol", title: "Henri Fayol's 14 Principles — Management Adda", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=oNDcy0_HZzI" },
+        { topic: "Plant Layout", title: "Types of Plant Layout — AK All Education", lang: "হিন্দি", url: "https://www.youtube.com/watch?v=IOEOyrPYrB0" }
+      ],
+      searches: []
     },
 
     CSE2142: {
       books: [
         {
+          id: "bk_cleancode",
+          isPdf: true,
           title: "Robert C. Martin — Clean Code (অফিসিয়াল রাবি টেক্সটবই PDF)",
           type: "PDF বই",
           url: "https://book.northwind.ir/bookfiles/clean-code-a-handbook-of-agile-software-craftsmanship/Clean.Code.A.Handbook.of.Agile.Software.Craftsmanship.pdf",
@@ -429,19 +535,24 @@ const CURRICULUM_DATA = {
           ]
         },
         {
+          id: "bk_cse2142_repo",
+          isPdf: false,
           title: "রাবি ২০২৪ CSE2142 আসল পরীক্ষার স্টার্টার রিপো (GitHub)",
           type: "Exam Repo",
           url: "https://github.com/m-r-kushal/CSE2142-2024-G1",
           pages: []
         }
       ],
-      videos: [
-        { title: "সহজ বাংলায় Git & GitHub Crash Course — Learn with Sumit", lang: "বাংলা", url: "https://www.youtube.com/watch?v=oe21Nlq8GS4" }
+      playlists: [
+        { title: "Git & GitHub Bangla Complete Course — Anisul Islam", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLgH5QX0i9K3qAW8DT6I0XOxC23qnA4FL-" },
+        { title: "JAVA Programming Tutorials Bangla — Sayef Reyadh", lang: "বাংলা", url: "https://www.youtube.com/playlist?list=PLKiZXxQe7OiDrcUL2p6V8kUlXQrWziln_" }
       ],
-      searches: [
-        { label: "Java Clean Code Refactoring Best Practices", q: "java clean code refactoring meaningful names constants tutorial" },
-        { label: "Git Branch Merge Workflow Tutorial", q: "git branch checkout commit merge workflow bangla" }
-      ]
+      videos: [
+        { topic: "Git & GitHub", title: "সহজ বাংলায় Git & GitHub Crash Course — Learn with Sumit", lang: "বাংলা", url: "https://www.youtube.com/watch?v=oe21Nlq8GS4" },
+        { topic: "Git & GitHub", title: "Git & GitHub Bangla Tutorial 1 — Anisul Islam", lang: "বাংলা", url: "https://www.youtube.com/watch?v=cPgIpUraWQo" },
+        { topic: "Java", title: "Java Bangla Tutorial 1 (Intro) — Anisul Islam", lang: "বাংলা", url: "https://www.youtube.com/watch?v=hf4k4OWlBfI" }
+      ],
+      searches: []
     }
   }
 };
