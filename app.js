@@ -1,9 +1,9 @@
 "use strict";
 
 // ============================================================================
-// RU CSE 2·1 Exam Radar — Application Logic (v5.0)
-// 60 exam-script answers w/ 5★ ratings, 7 downloadable PDFs,
-// verified Bangla/Hindi playlists & PDF book reading bookmark tracker.
+// RU CSE 2·1 Exam Radar — Application Logic (v6.0)
+// 148 solved 3-4yr past-paper Q&A + 60 Top-10 Q&A w/ Bangla guides (কী·কেন·কীভাবে & ট্রিক),
+// 60-day full-syllabus routine (all 9 courses), 14 A4 PDFs, verified playlists & PDF bookmarks.
 // Pure ES6, zero var, strict equality, full HTML escaping, IME-safe listeners.
 // ============================================================================
 
@@ -14,6 +14,16 @@ const ANSWERS_DATA = Object.assign(
   typeof ANSWERS_CS2 !== "undefined" ? ANSWERS_CS2 : {},
   typeof ANSWERS_STAT_ACCO !== "undefined" ? ANSWERS_STAT_ACCO : {}
 );
+const GUIDES_DATA = typeof TOP10_GUIDES !== "undefined" ? TOP10_GUIDES : {};
+const PAPERS_DATA = {
+  CSE2121: typeof PAPERS_CSE2121 !== "undefined" ? PAPERS_CSE2121 : [],
+  CSE2111: typeof PAPERS_CSE2111 !== "undefined" ? PAPERS_CSE2111 : [],
+  CSE2131: typeof PAPERS_CSE2131 !== "undefined" ? PAPERS_CSE2131 : [],
+  MATH2131: typeof PAPERS_MATH2131 !== "undefined" ? PAPERS_MATH2131 : [],
+  STAT2111: typeof PAPERS_STAT2111 !== "undefined" ? PAPERS_STAT2111 : [],
+  ACCO2111: typeof PAPERS_ACCO2111 !== "undefined" ? PAPERS_ACCO2111 : []
+};
+const ROUTINE_DATA = typeof ROUTINE_60 !== "undefined" ? ROUTINE_60 : { phases: [], days: [] };
 const THEORY_CODES = CURRICULUM_DATA.courses.filter(c => c.type === "theory").map(c => c.code);
 const LAB_CODES = LABS_DATA.map(l => l.code);
 const STORAGE_KEY = "ru_cse_21_radar_v4"; // kept for seamless backward compatibility
@@ -91,7 +101,12 @@ const DEFAULT_STATE = {
   onlyHot202425: false,
   tierFilter: "all",
   archiveYear: "all",
+  archiveStarFilter: "all",
+  expandAllArchive: false,
   archiveSearch: "",
+  routinePhaseFilter: "all",
+  routineCourseFilter: "all",
+  routineOnlyPending: false,
   selectedLab: "CSE2122",
   resourceFilter: "all",
   resourceLangFilter: "all",
@@ -99,6 +114,7 @@ const DEFAULT_STATE = {
   masteredTopics: {},
   donePredictions: {},
   donePastQs: {},
+  doneDays60: {},
   doneLabs: {},
   customQuestions: [],
   courseNotes: {},
@@ -120,6 +136,9 @@ function loadState() {
     if (!Array.isArray(merged.customQuestions)) merged.customQuestions = [];
     if (typeof merged.bookBookmarks !== "object" || merged.bookBookmarks === null) {
       merged.bookBookmarks = {};
+    }
+    if (typeof merged.doneDays60 !== "object" || merged.doneDays60 === null) {
+      merged.doneDays60 = {};
     }
     if (typeof merged.sgpaMarks !== "object" || merged.sgpaMarks === null) {
       merged.sgpaMarks = Object.assign({}, DEFAULT_STATE.sgpaMarks);
@@ -148,6 +167,13 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
+function formatRichText(value) {
+  return escapeHtml(value)
+    .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`\n]+)`/g, "<code class=\"inline-code\">$1</code>")
+    .replace(/\n/g, "<br>");
+}
+
 function renderStars(count) {
   const n = Math.max(1, Math.min(5, Number(count) || 3));
   return "★".repeat(n) + "☆".repeat(5 - n);
@@ -156,7 +182,26 @@ function renderStars(count) {
 function starLabel(count) {
   if (count >= 5) return "Must-Do";
   if (count === 4) return "High";
-  return "Backup";
+  if (count === 3) return "Medium";
+  return "Optional";
+}
+
+function starBadgeClass(count) {
+  if (count >= 5) return "stars-5";
+  if (count === 4) return "stars-4";
+  if (count === 3) return "stars-3";
+  return "stars-2";
+}
+
+function renderGuideBoxHtml(k3, trick, tip) {
+  if (!k3 && !trick && !tip) return "";
+  return `
+    <div class="guide-box">
+      ${k3 ? `<div class="guide-row guide-k3"><strong>কী · কেন · কীভাবে:</strong> ${formatRichText(k3)}</div>` : ""}
+      ${trick ? `<div class="guide-row guide-trick"><strong>মনে রাখার ট্রিক:</strong> ${formatRichText(trick)}</div>` : ""}
+      ${tip ? `<div class="guide-row guide-marks"><strong>ফুল মার্কস চেকলিস্ট:</strong> ${formatRichText(tip)}</div>` : ""}
+    </div>
+  `;
 }
 
 function langBadgeClass(lang) {
@@ -228,20 +273,40 @@ function updateProgressChips() {
     const cs = getCourseStats(state.selectedSubject);
     subStats.textContent = `${cs.done}/${cs.total} (${cs.pct}%) সম্পন্ন`;
   }
+
+  const rBadge = document.getElementById("routineStatsBadge");
+  if (rBadge && Array.isArray(ROUTINE_DATA.days)) {
+    const rTotal = ROUTINE_DATA.days.length || 60;
+    const rDone = ROUTINE_DATA.days.filter(d => state.doneDays60[d.day]).length;
+    const rPct = rTotal > 0 ? Math.round((rDone / rTotal) * 100) : 0;
+    rBadge.textContent = `${rDone}/${rTotal} দিন (${rPct}%)`;
+  }
 }
 
 function renderPdfDialogList() {
   const box = document.getElementById("pdfDownloadList");
   if (!box || !Array.isArray(CURRICULUM_DATA.pdfDownloads)) return;
-  box.innerHTML = CURRICULUM_DATA.pdfDownloads.map(item => `
-    <a class="pdf-dl-item ${item.code === "MASTER" ? "is-master" : ""}" href="${escapeHtml(item.url)}" download>
-      <div>
-        <strong>${escapeHtml(item.title)}</strong>
-        <div class="muted small">${escapeHtml(item.subtitle)}</div>
-      </div>
-      <span class="btn btn-primary btn-sm">⬇ PDF</span>
-    </a>
-  `).join("");
+  const groups = [
+    { key: "master", label: "মাস্টার ও ৬০ দিনের রুটিন PDF" },
+    { key: "past", label: "বিগত ৩–৪ বছরের পূর্ণ সমাধান PDF (১৪৮টি প্রশ্ন)" },
+    { key: "top10", label: "টপ ১০ সাজেশন Answer Book PDF (৬০টি প্রশ্ন)" }
+  ];
+  box.innerHTML = groups.map(g => {
+    const items = CURRICULUM_DATA.pdfDownloads.filter(it => (it.group || "top10") === g.key);
+    if (items.length === 0) return "";
+    return `
+      <div class="pdf-group-label">${escapeHtml(g.label)}</div>
+      ${items.map(item => `
+        <a class="pdf-dl-item ${item.code === "MASTER" ? "is-master" : ""}" href="${escapeHtml(item.url)}" download>
+          <div>
+            <strong>${escapeHtml(item.title)}</strong>
+            <div class="muted small">${escapeHtml(item.subtitle)}</div>
+          </div>
+          <span class="btn btn-primary btn-sm">⬇ PDF</span>
+        </a>
+      `).join("")}
+    `;
+  }).join("");
 }
 
 function switchTab(tabId) {
@@ -254,6 +319,7 @@ function switchTab(tabId) {
   });
   if (tabId === "overview") renderOverview();
   else if (tabId === "radar") renderRadar();
+  else if (tabId === "routine") renderRoutine();
   else if (tabId === "labs") renderLabs();
   else if (tabId === "resources") renderResources();
   else if (tabId === "tools") renderTools();
@@ -370,15 +436,15 @@ function renderAnswerSections(sections) {
   return sections.map(sec => {
     const head = sec.heading ? `<div class="ans-heading">${escapeHtml(sec.heading)}</div>` : "";
     if (sec.type === "text") {
-      return `<div class="ans-section">${head}<p class="ans-text">${escapeHtml(sec.content).replace(/\n/g, "<br>")}</p></div>`;
+      return `<div class="ans-section">${head}<p class="ans-text">${formatRichText(sec.content)}</p></div>`;
     }
     if (sec.type === "steps") {
-      const items = (sec.items || []).map(it => `<li>${escapeHtml(it)}</li>`).join("");
+      const items = (sec.items || []).map(it => `<li>${formatRichText(it)}</li>`).join("");
       return `<div class="ans-section">${head}<ol class="ans-steps">${items}</ol></div>`;
     }
     if (sec.type === "table") {
       const ths = (sec.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join("");
-      const trs = (sec.rows || []).map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("");
+      const trs = (sec.rows || []).map(r => `<tr>${r.map(c => `<td>${formatRichText(c)}</td>`).join("")}</tr>`).join("");
       return `<div class="ans-section">${head}<div class="ans-table-wrap"><table class="ans-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div></div>`;
     }
     if (sec.type === "code") {
@@ -438,10 +504,12 @@ function renderTop10SubTab(container, data) {
     <div class="pred-grid">
       ${filtered.map(({ p, ans, stars }) => {
         const done = !!state.donePredictions[p.id];
-        const starCls = stars >= 5 ? "stars-5" : stars === 4 ? "stars-4" : "stars-3";
+        const starCls = starBadgeClass(stars);
+        const guide = GUIDES_DATA[p.id] || null;
         const bodyHtml = ans && Array.isArray(ans.sections)
           ? renderAnswerSections(ans.sections)
           : `<div class="ans-text">${escapeHtml(p.solutionKey)}</div>`;
+        const guideHtml = renderGuideBoxHtml(guide?.kiKenoKivabe, guide?.memorizeTrick, ans?.examTip);
         const marksText = ans?.marksSplit || `${p.marks} নম্বর`;
 
         return `
@@ -459,11 +527,10 @@ function renderTop10SubTab(container, data) {
             <p class="pred-q">${escapeHtml(p.question)}</p>
             <div class="pred-reason">
               <div><strong>কেন আসবে:</strong> ${escapeHtml(p.reason)}</div>
-              ${ans?.examTip ? `<div class="ans-tip"><strong>খাতায় লেখার টিপস:</strong> ${escapeHtml(ans.examTip)}</div>` : ""}
             </div>
             <details class="sol-box answer-box" ${state.expandAllAnswers ? "open" : ""}>
-              <summary>খাতায় লেখার মতো পূর্ণাঙ্গ উত্তর দেখুন</summary>
-              <div class="sol-content">${bodyHtml}</div>
+              <summary>খাতায় লেখার মতো পূর্ণাঙ্গ উত্তর ও বাংলা ট্রিক দেখুন</summary>
+              <div class="sol-content">${bodyHtml}${guideHtml}</div>
             </details>
             ${(ans?.video || ans?.playlist) ? `
               <div class="ans-video-row">
@@ -561,30 +628,84 @@ function renderMatrixSubTab(container, data) {
   `;
 }
 
+function renderPaperPartsHtml(parts) {
+  return (parts || []).map(part => {
+    let tableHtml = "";
+    if (part.table && Array.isArray(part.table.headers)) {
+      const ths = part.table.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
+      const trs = (part.table.rows || []).map(r => `<tr>${r.map(c => `<td>${formatRichText(c)}</td>`).join("")}</tr>`).join("");
+      tableHtml = `<div class="ans-table-wrap"><table class="ans-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    }
+    const codeHtml = part.code ? `<pre class="code-block"><code>${escapeHtml(part.code)}</code></pre>` : "";
+    return `
+      <div class="part-block">
+        <div class="ans-heading"><span class="part-label">${escapeHtml(part.label)}</span>${escapeHtml(part.title)}</div>
+        ${part.body ? `<p class="ans-text">${formatRichText(part.body)}</p>` : ""}
+        ${tableHtml}
+        ${codeHtml}
+      </div>
+    `;
+  }).join("");
+}
+
 function renderArchiveSubTab(container, data) {
-  const customForCourse = state.customQuestions.filter(q => q.course === state.selectedSubject);
-  const allPapers = customForCourse.length > 0
-    ? [{ year: "আমার যোগ করা প্রশ্ন", meta: `${customForCourse.length}টি কাস্টম/CT প্রশ্ন`, isCustom: true, questions: customForCourse }, ...data.pastPapers]
-    : data.pastPapers;
+  if (!container || !data) return;
+  const code = state.selectedSubject;
+  const solvedSets = Array.isArray(PAPERS_DATA[code]) ? PAPERS_DATA[code] : [];
+  const totalSolvedQs = solvedSets.reduce((sum, s) => sum + (s.questions?.length || 0), 0);
+  const customForCourse = state.customQuestions.filter(q => q.course === code);
 
-  const yearOpts = ["all", ...allPapers.map(p => p.year)];
+  const missing2025Note = code === "CSE2131"
+    ? " · নোট: ২০২৫ প্রশ্নপত্র মূল PDF-এ ছিল না, তাই ২০২২–২০২৪ সেটভিত্তিক পূর্ণ সমাধান দেওয়া হয়েছে।"
+    : "";
+
+  const pdfBanner = `
+    <div class="pdf-banner">
+      <div>
+        <h3>${escapeHtml(code)} — বিগত ৩–৪ বছরের পূর্ণ সমাধান (${totalSolvedQs}টি প্রশ্ন · বাংলা ট্রিকসহ)</h3>
+        <p class="muted small">সেটভিত্তিক প্রতিটি প্রশ্নের খাতায় লেখার মতো উত্তর, রিপিটেশন স্টার রেটিং, কী·কেন·কীভাবে ও মনে রাখার ট্রিক${escapeHtml(missing2025Note)}</p>
+      </div>
+      <div class="pdf-btn-row">
+        <a class="btn btn-primary btn-sm" href="pdfs/${escapeHtml(code)}-Past-Papers-Solved.pdf" download>⬇ ${escapeHtml(code)} Past-Paper PDF</a>
+        <a class="btn btn-subtle btn-sm" href="pdfs/RU-CSE-2-1-Master-Answer-Book.pdf" download>⬇ Master Top-10 PDF</a>
+      </div>
+    </div>
+  `;
+
+  const allSolvedQs = solvedSets.flatMap(s => s.questions || []);
+  const starCounts = {
+    5: allSolvedQs.filter(q => q.stars === 5).length,
+    4: allSolvedQs.filter(q => q.stars === 4).length,
+    3: allSolvedQs.filter(q => q.stars === 3).length,
+    2: allSolvedQs.filter(q => q.stars <= 2).length
+  };
+
+  const yearOpts = ["all", ...solvedSets.map(s => s.year)];
+  if (customForCourse.length > 0) yearOpts.push("custom");
   const qLower = state.archiveSearch.trim().toLowerCase();
-
-  const filteredPapers = allPapers.filter(p => state.archiveYear === "all" || p.year === state.archiveYear).map(p => {
-    const qs = p.questions.map((item, idx) => {
-      if (p.isCustom) return { id: item.id, text: item.text, meta: item.tag, isCustom: true };
-      return { id: `${state.selectedSubject}_${p.year}_${idx}`, text: item, meta: "", isCustom: false };
-    }).filter(x => qLower === "" || x.text.toLowerCase().includes(qLower) || x.meta.toLowerCase().includes(qLower));
-    return { year: p.year, meta: p.meta, qs };
-  }).filter(p => p.qs.length > 0);
 
   const controlsHtml = `
     <div class="filter-bar">
       <div class="filter-group">
-        <select id="archiveYearSelect" style="width:auto">
-          ${yearOpts.map(y => `<option value="${escapeHtml(y)}" ${state.archiveYear === y ? "selected" : ""}>${y === "all" ? "সকল বছর" : escapeHtml(y)}</option>`).join("")}
+        <select id="archiveYearSelect" style="width:auto" aria-label="সাল নির্বাচন করুন">
+          ${yearOpts.map(y => {
+            const lbl = y === "all" ? `সকল বছর (${totalSolvedQs})` : y === "custom" ? `আমার কাস্টম (${customForCourse.length})` : escapeHtml(y);
+            return `<option value="${escapeHtml(y)}" ${state.archiveYear === y ? "selected" : ""}>${lbl}</option>`;
+          }).join("")}
         </select>
-        <input id="archiveSearchInput" type="text" placeholder="প্রশ্ন খুঁজুন..." value="${escapeHtml(state.archiveSearch)}" style="width:14rem">
+        <input id="archiveSearchInput" type="text" placeholder="প্রশ্ন, উত্তর বা ট্রিক খুঁজুন..." value="${escapeHtml(state.archiveSearch)}" style="width:14.5rem">
+      </div>
+      <button type="button" class="btn btn-subtle btn-sm" id="toggleExpandArchiveBtn">
+        ${state.expandAllArchive ? "সব সমাধান বন্ধ করুন" : "সব সমাধান খুলুন"}
+      </button>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-group">
+        <button type="button" class="pill ${state.archiveStarFilter === "all" ? "is-active" : ""}" data-archive-star="all">সব (${totalSolvedQs})</button>
+        <button type="button" class="pill ${state.archiveStarFilter === "5" ? "is-active" : ""}" data-archive-star="5">★★★★★ (${starCounts[5]})</button>
+        <button type="button" class="pill ${state.archiveStarFilter === "4" ? "is-active" : ""}" data-archive-star="4">★★★★☆ (${starCounts[4]})</button>
+        <button type="button" class="pill ${state.archiveStarFilter === "3" ? "is-active" : ""}" data-archive-star="3">★★★☆☆ (${starCounts[3]})</button>
+        ${starCounts[2] > 0 ? `<button type="button" class="pill ${state.archiveStarFilter === "2" ? "is-active" : ""}" data-archive-star="2">★★☆☆☆ (${starCounts[2]})</button>` : ""}
       </div>
     </div>
 
@@ -595,31 +716,230 @@ function renderArchiveSubTab(container, data) {
     </div>
   `;
 
-  if (filteredPapers.length === 0) {
-    container.innerHTML = controlsHtml + `<div class="empty-state">মিলে যাওয়ার মতো কোনো প্রশ্ন পাওয়া যায়নি।</div>`;
-    return;
-  }
+  const customCardHtml = (customForCourse.length > 0 && (state.archiveYear === "all" || state.archiveYear === "custom"))
+    ? (() => {
+        const filteredCustom = customForCourse.filter(it => qLower === "" || it.text.toLowerCase().includes(qLower) || (it.tag || "").toLowerCase().includes(qLower));
+        if (filteredCustom.length === 0) return "";
+        return `
+          <article class="archive-year-card">
+            <div class="archive-year-head">
+              <h3>আমার যোগ করা প্রশ্ন</h3>
+              <span class="muted small">${filteredCustom.length}টি কাস্টম/CT প্রশ্ন</span>
+            </div>
+            <div class="archive-q-list">
+              ${filteredCustom.map(q => {
+                const done = !!state.donePastQs[q.id];
+                return `
+                  <div class="archive-q-item ${done ? "is-done" : ""}" id="pastItem_${escapeHtml(q.id)}">
+                    <input type="checkbox" class="past-check" data-past-id="${escapeHtml(q.id)}" ${done ? "checked" : ""}>
+                    <span style="flex:1"><strong style="color:var(--accent)">[${escapeHtml(q.tag)}]</strong> ${escapeHtml(q.text)}</span>
+                    <button type="button" class="btn btn-danger-outline btn-sm del-custom-btn" data-del-id="${escapeHtml(q.id)}">মুছুন</button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </article>
+        `;
+      })()
+    : "";
 
-  container.innerHTML = controlsHtml + filteredPapers.map(p => `
+  const filteredSets = solvedSets.filter(s => state.archiveYear === "all" || s.year === state.archiveYear).map(s => {
+    const qs = (s.questions || []).filter(q => {
+      if (state.archiveStarFilter !== "all") {
+        const want = Number(state.archiveStarFilter);
+        if (want === 2 ? q.stars > 2 : q.stars !== want) return false;
+      }
+      if (qLower === "") return true;
+      const blob = [
+        q.qNo, q.question, q.repeatBadge,
+        ...(q.parts || []).map(p => `${p.title} ${p.body || ""}`),
+        q.guide?.kiKenoKivabe || "", q.guide?.memorizeTrick || "", q.guide?.fullMarksTip || ""
+      ].join(" ").toLowerCase();
+      return blob.includes(qLower);
+    });
+    return { year: s.year, meta: s.meta, qs };
+  }).filter(s => s.qs.length > 0);
+
+  const solvedHtml = filteredSets.map(set => `
     <article class="archive-year-card">
       <div class="archive-year-head">
-        <h3>${escapeHtml(p.year)}</h3>
-        <span class="muted small">${escapeHtml(p.meta)}</span>
+        <h3>${escapeHtml(code)} · ${escapeHtml(set.year)} প্রশ্নপত্র ও পূর্ণ সমাধান</h3>
+        <span class="muted small">${escapeHtml(set.meta)} · ${set.qs.length}টি প্রশ্ন</span>
       </div>
       <div class="archive-q-list">
-        ${p.qs.map(q => {
+        ${set.qs.map(q => {
           const done = !!state.donePastQs[q.id];
+          const stars = Math.max(1, Math.min(5, Number(q.stars) || 3));
+          const starCls = starBadgeClass(stars);
+          const partsHtml = renderPaperPartsHtml(q.parts);
+          const guideHtml = renderGuideBoxHtml(q.guide?.kiKenoKivabe, q.guide?.memorizeTrick, q.guide?.fullMarksTip);
           return `
-            <div class="archive-q-item ${done ? "is-done" : ""}" id="pastItem_${escapeHtml(q.id)}">
-              <input type="checkbox" class="past-check" data-past-id="${escapeHtml(q.id)}" ${done ? "checked" : ""}>
-              <span style="flex:1">${q.meta ? `<strong style="color:var(--accent)">[${escapeHtml(q.meta)}]</strong> ` : ""}${escapeHtml(q.text)}</span>
-              ${q.isCustom ? `<button type="button" class="btn btn-danger-outline btn-sm del-custom-btn" data-del-id="${escapeHtml(q.id)}">মুছুন</button>` : ""}
+            <div class="paper-q-card ${done ? "is-done" : ""}" id="pastItem_${escapeHtml(q.id)}">
+              <div class="pred-head">
+                <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap">
+                  <span class="rank-num">${escapeHtml(set.year)} · ${escapeHtml(q.qNo)}</span>
+                  <span class="repeat-badge">${escapeHtml(q.repeatBadge)}</span>
+                </div>
+                <span class="star-badge ${starCls}">${renderStars(stars)} ${stars}/5</span>
+              </div>
+              <p class="pred-q">${escapeHtml(q.question)}</p>
+              <details class="sol-box answer-box" ${state.expandAllArchive ? "open" : ""}>
+                <summary>পূর্ণ সমাধান + বাংলায় কী·কেন·কীভাবে ও ট্রিক দেখুন</summary>
+                <div class="sol-content">${partsHtml}${guideHtml}</div>
+              </details>
+              <label class="check-row ${done ? "is-checked" : ""}" id="pastLabel_${escapeHtml(q.id)}">
+                <input type="checkbox" class="past-check" data-past-id="${escapeHtml(q.id)}" ${done ? "checked" : ""}>
+                <span>${done ? "খাতায় অনুশীলন সম্পন্ন" : "সমাধান অনুশীলন হলে টিক দিন"}</span>
+              </label>
             </div>
           `;
         }).join("")}
       </div>
     </article>
   `).join("");
+
+  if (!customCardHtml && !solvedHtml) {
+    container.innerHTML = pdfBanner + controlsHtml + `<div class="empty-state">এই ফিল্টারে কোনো প্রশ্ন পাওয়া যায়নি। সাল, স্টার বা সার্চ পরিবর্তন করুন।</div>`;
+    return;
+  }
+
+  container.innerHTML = pdfBanner + controlsHtml + customCardHtml + solvedHtml;
+}
+
+// ============================================================================
+// TAB: 60-DAY FULL-SYLLABUS ROUTINE (ALL 9 COURSES)
+// ============================================================================
+function updateRoutineBanner(todayDayObj) {
+  const banner = document.getElementById("routineBannerBox");
+  if (!banner) return;
+  if (!todayDayObj) {
+    banner.innerHTML = `
+      <div>
+        <strong>অভিনন্দন! ৬০ দিনের পুরো সিলেবাস সম্পন্ন!</strong>
+        <div class="muted small">সব ৯টি কোর্সের ৬০ দিন শেষ হয়েছে — এবার পরীক্ষার আগের রাতে সূত্র ও বাংলা ট্রিকগুলো একবার চোখ বুলিয়ে নিন।</div>
+      </div>
+      <a class="btn btn-primary btn-sm" href="pdfs/RU-CSE-2-1-60-Day-Routine.pdf" download>⬇ ৬০ দিনের রুটিন PDF</a>
+    `;
+    return;
+  }
+  banner.innerHTML = `
+    <div>
+      <strong>আজকের টার্গেট: Day ${String(todayDayObj.day).padStart(2, "0")} — ${escapeHtml(todayDayObj.title)}</strong>
+      <div class="muted small">${escapeHtml(todayDayObj.subjects.join(", "))} · ${escapeHtml(todayDayObj.priority)} · আনুমানিক ${escapeHtml(todayDayObj.estHours)}</div>
+    </div>
+    <div class="pdf-btn-row">
+      <button type="button" class="btn btn-subtle btn-sm" id="jumpTodayBtn" data-jump-day="${todayDayObj.day}">↓ আজকের দিনে যান</button>
+      <a class="btn btn-primary btn-sm" href="pdfs/RU-CSE-2-1-60-Day-Routine.pdf" download>⬇ ৬০ দিনের রুটিন PDF</a>
+    </div>
+  `;
+}
+
+function renderRoutine() {
+  const days = Array.isArray(ROUTINE_DATA.days) ? ROUTINE_DATA.days : [];
+  const phases = Array.isArray(ROUTINE_DATA.phases) ? ROUTINE_DATA.phases : [];
+  const firstPending = days.find(d => !state.doneDays60[d.day]) || null;
+  const todayNum = firstPending ? firstPending.day : -1;
+
+  updateRoutineBanner(firstPending);
+
+  const filterBox = document.getElementById("routineFiltersBox");
+  if (filterBox) {
+    const phaseBtns = [
+      `<button type="button" class="pill ${state.routinePhaseFilter === "all" ? "is-active" : ""}" data-routine-phase="all">সব ফেজ (৬০)</button>`,
+      ...phases.map(ph => {
+        const cnt = days.filter(d => d.phase === ph.id).length;
+        return `<button type="button" class="pill ${state.routinePhaseFilter === String(ph.id) ? "is-active" : ""}" data-routine-phase="${ph.id}">Phase ${ph.id} (${cnt})</button>`;
+      })
+    ].join("");
+
+    const courseOpts = [
+      `<option value="all" ${state.routineCourseFilter === "all" ? "selected" : ""}>সকল ৯ কোর্স</option>`,
+      ...CURRICULUM_DATA.courses.map(c => `<option value="${escapeHtml(c.code)}" ${state.routineCourseFilter === c.code ? "selected" : ""}>${escapeHtml(c.code)} · ${escapeHtml(c.bnTitle)}</option>`)
+    ].join("");
+
+    filterBox.innerHTML = `
+      <div class="filter-group">${phaseBtns}</div>
+      <div class="filter-group">
+        <select id="routineCourseSelect" style="width:auto" aria-label="কোর্স অনুযায়ী ফিল্টার">${courseOpts}</select>
+        <button type="button" class="toggle-chip ${state.routineOnlyPending ? "is-active" : ""}" id="toggleRoutinePendingBtn">শুধু বাকি দিন</button>
+      </div>
+    `;
+  }
+
+  const grid = document.getElementById("routineGrid");
+  if (!grid) return;
+
+  const filtered = days.filter(d => {
+    if (state.routinePhaseFilter !== "all" && String(d.phase) !== state.routinePhaseFilter) return false;
+    if (state.routineCourseFilter !== "all" && !d.subjects.includes(state.routineCourseFilter)) return false;
+    if (state.routineOnlyPending && state.doneDays60[d.day]) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state">এই ফিল্টারে কোনো দিন নেই। ফিল্টার পরিবর্তন করে দেখুন।</div>`;
+    updateProgressChips();
+    return;
+  }
+
+  let html = "";
+  let lastPhase = -1;
+  filtered.forEach(d => {
+    if (d.phase !== lastPhase) {
+      lastPhase = d.phase;
+      const ph = phases.find(p => p.id === d.phase);
+      if (ph) {
+        html += `
+          <div class="phase-divider">
+            <h3>${escapeHtml(ph.title)} — ${escapeHtml(ph.subtitle)}</h3>
+            <p>${escapeHtml(ph.desc)}</p>
+          </div>
+        `;
+      }
+    }
+    const done = !!state.doneDays60[d.day];
+    const isToday = d.day === todayNum;
+    const pStars = String(d.priority || "").includes("5") ? "stars-5" : String(d.priority || "").includes("4") ? "stars-4" : "stars-3";
+    html += `
+      <article class="day-card ${isToday ? "is-today" : ""} ${done ? "is-done" : ""}" id="dayCard_${d.day}">
+        <div class="day-head">
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+            <span class="day-num-badge">Day ${String(d.day).padStart(2, "0")}</span>
+            ${isToday ? `<span class="tier tier-S">আজকের টার্গেট</span>` : ""}
+            <span class="day-title">${escapeHtml(d.title)}</span>
+          </div>
+          <div style="display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap">
+            ${d.subjects.map(sc => `<span class="code-badge ${LAB_CODES.includes(sc) ? "is-lab" : ""}" style="font-size:0.7rem;padding:0.12rem 0.42rem">${escapeHtml(sc)}</span>`).join("")}
+            <span class="star-badge ${pStars}">${escapeHtml(d.priority)} · ${escapeHtml(d.estHours)}</span>
+          </div>
+        </div>
+        <div class="day-parts">
+          <div class="day-part-item">
+            <div class="part-pill">Part A · সকাল</div>
+            <div>${escapeHtml(d.partA)}</div>
+          </div>
+          <div class="day-part-item">
+            <div class="part-pill">Part B · বিকেল</div>
+            <div>${escapeHtml(d.partB)}</div>
+          </div>
+          <div class="day-part-item">
+            <div class="part-pill">Part C · রাত (খাতায়)</div>
+            <div>${escapeHtml(d.partC)}</div>
+          </div>
+        </div>
+        <div class="day-foot">
+          ${d.resource?.url ? `<a class="inline-class-chip" href="${escapeHtml(d.resource.url)}" target="_blank" rel="noopener noreferrer">▶ ${escapeHtml(d.resource.label)} ↗</a>` : `<span></span>`}
+          <label class="check-row ${done ? "is-checked" : ""}" id="dayLabel_${d.day}" style="margin:0">
+            <input type="checkbox" class="day-check" data-day="${d.day}" ${done ? "checked" : ""}>
+            <span>${done ? "সম্পন্ন" : "দিনটি শেষ হলে টিক দিন"}</span>
+          </label>
+        </div>
+      </article>
+    `;
+  });
+
+  grid.innerHTML = html;
+  updateProgressChips();
 }
 
 function renderRoadmapSubTab(container, data) {
@@ -1044,6 +1364,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (typeof parsed !== "object" || parsed === null) throw new Error("invalid");
         state = Object.assign(structuredClone(DEFAULT_STATE), parsed);
         if (typeof state.bookBookmarks !== "object" || state.bookBookmarks === null) state.bookBookmarks = {};
+        if (typeof state.doneDays60 !== "object" || state.doneDays60 === null) state.doneDays60 = {};
         applyTheme();
         saveState();
         switchTab(state.activeTab || "overview");
@@ -1165,6 +1486,52 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const archiveStarBtn = e.target.closest("[data-archive-star]");
+    if (archiveStarBtn) {
+      state.archiveStarFilter = archiveStarBtn.getAttribute("data-archive-star");
+      saveState();
+      renderArchiveSubTab(document.getElementById("radarSubContent"), RADAR_DATA[state.selectedSubject]);
+      return;
+    }
+
+    if (e.target.closest("#toggleExpandArchiveBtn")) {
+      state.expandAllArchive = !state.expandAllArchive;
+      saveState();
+      renderArchiveSubTab(document.getElementById("radarSubContent"), RADAR_DATA[state.selectedSubject]);
+      return;
+    }
+
+    const routinePhaseBtn = e.target.closest("[data-routine-phase]");
+    if (routinePhaseBtn) {
+      state.routinePhaseFilter = routinePhaseBtn.getAttribute("data-routine-phase");
+      saveState();
+      renderRoutine();
+      return;
+    }
+
+    if (e.target.closest("#toggleRoutinePendingBtn")) {
+      state.routineOnlyPending = !state.routineOnlyPending;
+      saveState();
+      renderRoutine();
+      return;
+    }
+
+    const jumpTodayBtn = e.target.closest("#jumpTodayBtn");
+    if (jumpTodayBtn) {
+      const targetDay = jumpTodayBtn.getAttribute("data-jump-day");
+      let card = document.getElementById(`dayCard_${targetDay}`);
+      if (!card) {
+        state.routinePhaseFilter = "all";
+        state.routineCourseFilter = "all";
+        state.routineOnlyPending = false;
+        saveState();
+        renderRoutine();
+        card = document.getElementById(`dayCard_${targetDay}`);
+      }
+      card?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
     if (e.target.closest("#toggleHotBtn")) {
       state.onlyHot202425 = !state.onlyHot202425;
       saveState();
@@ -1274,6 +1641,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.id === "archiveYearSelect") {
       state.archiveYear = e.target.value;
       renderArchiveSubTab(document.getElementById("radarSubContent"), RADAR_DATA[state.selectedSubject]);
+    } else if (e.target.id === "routineCourseSelect") {
+      state.routineCourseFilter = e.target.value;
+      saveState();
+      renderRoutine();
+    } else if (e.target.classList.contains("day-check")) {
+      const dayNum = Number(e.target.getAttribute("data-day"));
+      if (e.target.checked) state.doneDays60[dayNum] = true;
+      else delete state.doneDays60[dayNum];
+      document.getElementById(`dayCard_${dayNum}`)?.classList.toggle("is-done", e.target.checked);
+      const lbl = document.getElementById(`dayLabel_${dayNum}`);
+      if (lbl) {
+        lbl.classList.toggle("is-checked", e.target.checked);
+        const span = lbl.querySelector("span");
+        if (span) span.textContent = e.target.checked ? "সম্পন্ন" : "দিনটি শেষ হলে টিক দিন";
+      }
+      saveState();
+      const firstPending = (ROUTINE_DATA.days || []).find(d => !state.doneDays60[d.day]) || null;
+      document.querySelectorAll(".day-card.is-today").forEach(el => el.classList.remove("is-today"));
+      if (firstPending) {
+        document.getElementById(`dayCard_${firstPending.day}`)?.classList.add("is-today");
+      }
+      updateRoutineBanner(firstPending);
     } else if (e.target.classList.contains("matrix-check")) {
       const id = e.target.getAttribute("data-topic-id");
       state.masteredTopics[id] = e.target.checked;
@@ -1294,6 +1683,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const id = e.target.getAttribute("data-past-id");
       state.donePastQs[id] = e.target.checked;
       document.getElementById(`pastItem_${id}`)?.classList.toggle("is-done", e.target.checked);
+      const lbl = document.getElementById(`pastLabel_${id}`);
+      if (lbl) {
+        lbl.classList.toggle("is-checked", e.target.checked);
+        const span = lbl.querySelector("span");
+        if (span) span.textContent = e.target.checked ? "খাতায় অনুশীলন সম্পন্ন" : "সমাধান অনুশীলন হলে টিক দিন";
+      }
       saveState();
     } else if (e.target.classList.contains("lab-check")) {
       const id = e.target.getAttribute("data-lab-id");

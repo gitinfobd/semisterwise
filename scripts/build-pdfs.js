@@ -1,7 +1,9 @@
 "use strict";
 
-// Generates 7 offline-downloadable A4 Exam-Script Answer Book PDFs
-// using local headless Google Chrome (zero npm dependencies).
+// Generates 14 offline-downloadable A4 PDFs via local headless Chrome (zero npm deps):
+//   - 7 Top-10 Answer Books (6 subject PDFs + 1 Master PDF) w/ Bangla guides & tricks
+//   - 6 Subject-Wise 3-4 Year Past-Paper Full-Solved PDFs (148 Qs total!)
+//   - 1 Printable 60-Day Full-Syllabus Study Routine PDF
 // Usage: node scripts/build-pdfs.js
 
 const fs = require("fs");
@@ -35,6 +37,13 @@ function escapeHtml(val) {
     .replace(/'/g, "&#39;");
 }
 
+function formatRichText(val) {
+  return escapeHtml(val)
+    .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`\n]+)`/g, "<code class=\"inline-code\">$1</code>")
+    .replace(/\n/g, "<br>");
+}
+
 function starString(n) {
   const count = Math.max(1, Math.min(5, Number(n) || 3));
   return "★".repeat(count) + "☆".repeat(5 - count);
@@ -43,7 +52,8 @@ function starString(n) {
 function starLabel(n) {
   if (n >= 5) return "Must-Do (5/5)";
   if (n === 4) return "High Chance (4/5)";
-  return "Backup (3/5)";
+  if (n === 3) return "Important (3/5)";
+  return "Backup (2/5)";
 }
 
 function loadData() {
@@ -55,7 +65,15 @@ function loadData() {
     "data/radar-part2.js",
     "data/answers-cs1.js",
     "data/answers-cs2.js",
-    "data/answers-stat-acco.js"
+    "data/answers-stat-acco.js",
+    "data/top10-guides.js",
+    "data/papers-cse2121.js",
+    "data/papers-cse2111.js",
+    "data/papers-cse2131.js",
+    "data/papers-math2131.js",
+    "data/papers-stat2111.js",
+    "data/papers-acco2111.js",
+    "data/routine60.js"
   ];
   for (const rel of files) {
     const code = fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -65,22 +83,43 @@ function loadData() {
   return {
     curriculum: ctx.CURRICULUM_DATA,
     radar: Object.assign({}, ctx.RADAR_PART_1, ctx.RADAR_PART_2),
-    answers: Object.assign({}, ctx.ANSWERS_CS1, ctx.ANSWERS_CS2, ctx.ANSWERS_STAT_ACCO)
+    answers: Object.assign({}, ctx.ANSWERS_CS1, ctx.ANSWERS_CS2, ctx.ANSWERS_STAT_ACCO),
+    guides: ctx.TOP10_GUIDES || {},
+    papers: {
+      CSE2121: ctx.PAPERS_CSE2121,
+      CSE2111: ctx.PAPERS_CSE2111,
+      CSE2131: ctx.PAPERS_CSE2131,
+      MATH2131: ctx.PAPERS_MATH2131,
+      STAT2111: ctx.PAPERS_STAT2111,
+      ACCO2111: ctx.PAPERS_ACCO2111
+    },
+    routine: ctx.ROUTINE_60
   };
+}
+
+function renderGuideBox(k3, trick, tip) {
+  if (!k3 && !trick && !tip) return "";
+  return `
+    <div class="guide-box">
+      ${k3 ? `<div class="guide-row"><strong>কী · কেন · কীভাবে:</strong> ${formatRichText(k3)}</div>` : ""}
+      ${trick ? `<div class="guide-row guide-trick"><strong>মনে রাখার ট্রিক:</strong> ${formatRichText(trick)}</div>` : ""}
+      ${tip ? `<div class="guide-row guide-marks"><strong>ফুল মার্কস চেকলিস্ট:</strong> ${formatRichText(tip)}</div>` : ""}
+    </div>
+  `;
 }
 
 function renderSection(sec) {
   const head = sec.heading ? `<h4 class="sec-h">${escapeHtml(sec.heading)}</h4>` : "";
   if (sec.type === "text") {
-    return `<div class="sec-block">${head}<p class="sec-text">${escapeHtml(sec.content).replace(/\n/g, "<br>")}</p></div>`;
+    return `<div class="sec-block">${head}<p class="sec-text">${formatRichText(sec.content)}</p></div>`;
   }
   if (sec.type === "steps") {
-    const items = (sec.items || []).map(it => `<li>${escapeHtml(it)}</li>`).join("");
+    const items = (sec.items || []).map(it => `<li>${formatRichText(it)}</li>`).join("");
     return `<div class="sec-block">${head}<ol class="sec-steps">${items}</ol></div>`;
   }
   if (sec.type === "table") {
     const ths = (sec.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join("");
-    const trs = (sec.rows || []).map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("");
+    const trs = (sec.rows || []).map(r => `<tr>${r.map(c => `<td>${formatRichText(c)}</td>`).join("")}</tr>`).join("");
     return `<div class="sec-block">${head}<table class="ans-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
   }
   if (sec.type === "code") {
@@ -89,9 +128,9 @@ function renderSection(sec) {
   return "";
 }
 
-function renderQuestionCard(pred, ans) {
+function renderQuestionCard(pred, ans, guide) {
   const stars = ans ? ans.stars : (pred.tier === "S" ? 5 : pred.tier === "A" ? 4 : 3);
-  const starClass = stars >= 5 ? "st-5" : stars === 4 ? "st-4" : "st-3";
+  const starClass = stars >= 5 ? "st-5" : stars === 4 ? "st-4" : stars === 3 ? "st-3" : "st-2";
   const secsHtml = ans && Array.isArray(ans.sections) ? ans.sections.map(renderSection).join("") : `<p class="sec-text">${escapeHtml(pred.solutionKey)}</p>`;
   const videoLine = ans?.video ? `<a href="${escapeHtml(ans.video.url)}">▶ ক্লাস (${escapeHtml(ans.video.lang)}): ${escapeHtml(ans.video.title)}</a>` : "";
   const plLine = ans?.playlist ? `<a href="${escapeHtml(ans.playlist.url)}">📚 প্লেলিস্ট (${escapeHtml(ans.playlist.lang)}): ${escapeHtml(ans.playlist.title)}</a>` : "";
@@ -106,21 +145,137 @@ function renderQuestionCard(pred, ans) {
         <span class="star-pill ${starClass}">${starString(stars)} · ${escapeHtml(starLabel(stars))}</span>
       </div>
       <h3 class="q-prompt">${escapeHtml(pred.question)}</h3>
-      <div class="q-meta-box">
-        <div><strong>কেন আসবে:</strong> ${escapeHtml(pred.reason)}</div>
-        ${ans?.examTip ? `<div class="q-tip"><strong>খাতায় লেখার টিপস:</strong> ${escapeHtml(ans.examTip)}</div>` : ""}
-      </div>
+      <div class="q-meta-box"><strong>কেন আসবে:</strong> ${escapeHtml(pred.reason)}</div>
       <div class="q-answer">
         <div class="ans-banner">খাতায় লেখার মতো পূর্ণাঙ্গ উত্তর</div>
         ${secsHtml}
       </div>
+      ${renderGuideBox(guide?.kiKenoKivabe, guide?.memorizeTrick, ans?.examTip)}
       ${(videoLine || plLine) ? `<div class="q-links">${videoLine}${plLine}</div>` : ""}
     </article>
   `;
 }
 
-function buildCourseBlock(course, rData, answers, pageBreakBefore) {
-  const qs = rData.top10.map(p => renderQuestionCard(p, answers[p.id])).join("");
+function renderPaperPart(part) {
+  let tableHtml = "";
+  if (part.table && Array.isArray(part.table.headers)) {
+    const ths = part.table.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
+    const trs = (part.table.rows || []).map(r => `<tr>${r.map(c => `<td>${formatRichText(c)}</td>`).join("")}</tr>`).join("");
+    tableHtml = `<table class="ans-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+  }
+  const codeHtml = part.code ? `<pre class="sec-code"><code>${escapeHtml(part.code)}</code></pre>` : "";
+  return `
+    <div class="sec-block">
+      <h4 class="sec-h"><span class="part-tag">${escapeHtml(part.label)}</span> ${escapeHtml(part.title)}</h4>
+      ${part.body ? `<p class="sec-text">${formatRichText(part.body)}</p>` : ""}
+      ${tableHtml}
+      ${codeHtml}
+    </div>
+  `;
+}
+
+function buildPastPaperHtml(course, yearSets) {
+  const totalQs = yearSets.reduce((s, y) => s + y.questions.length, 0);
+  const yearBlocks = yearSets.map((set, idx) => {
+    const qsHtml = set.questions.map(q => {
+      const starClass = q.stars >= 5 ? "st-5" : q.stars === 4 ? "st-4" : q.stars === 3 ? "st-3" : "st-2";
+      const partsHtml = (q.parts || []).map(renderPaperPart).join("");
+      return `
+        <article class="q-card">
+          <div class="q-head">
+            <div class="q-head-left">
+              <span class="q-rank">${escapeHtml(set.year)} · ${escapeHtml(q.qNo)}</span>
+              <span class="rep-pill">${escapeHtml(q.repeatBadge)}</span>
+            </div>
+            <span class="star-pill ${starClass}">${starString(q.stars)} · ${q.stars}/5</span>
+          </div>
+          <h3 class="q-prompt">${escapeHtml(q.question)}</h3>
+          <div class="q-answer">
+            <div class="ans-banner">খাতায় লেখার ও ফুল মার্ক পাওয়ার মতো উত্তর</div>
+            ${partsHtml}
+          </div>
+          ${renderGuideBox(q.guide?.kiKenoKivabe, q.guide?.memorizeTrick, q.guide?.fullMarksTip)}
+        </article>
+      `;
+    }).join("");
+
+    return `
+      <section class="year-section ${idx > 0 ? "page-break" : ""}">
+        <div class="year-banner">
+          <strong>${escapeHtml(course.code)} · ${escapeHtml(set.year)} প্রশ্নপত্র ও পূর্ণ সমাধান</strong>
+          <span>${escapeHtml(set.meta)} (${set.questions.length}টি প্রশ্ন)</span>
+        </div>
+        ${qsHtml}
+      </section>
+    `;
+  }).join("");
+
+  const header = `
+    <header class="course-banner">
+      <div class="cb-top">
+        <span class="cb-code">${escapeHtml(course.code)} · ${escapeHtml(course.banCode)}</span>
+        <span class="cb-meta">বিগত ৩–৪ বছরের পূর্ণ সমাধান · মোট ${totalQs}টি প্রশ্ন</span>
+      </div>
+      <h2 class="cb-title">${escapeHtml(course.title)} — সেটভিত্তিক সম্পূর্ণ প্রশ্নোত্তর</h2>
+      <p class="cb-note">রিপিটেশন অনুযায়ী 5★ রেটিং + প্রতিটি উত্তরের নিচে বাংলায় কী·কেন·কীভাবে, মনে রাখার ট্রিক ও ফুল মার্কস চেকলিস্ট।</p>
+    </header>
+  `;
+  return wrapHtmlDoc(`${course.code} Past Papers Solved — RU CSE 2·1 Exam Radar`, header + yearBlocks);
+}
+
+function buildRoutineHtml(routine) {
+  const header = `
+    <header class="course-banner">
+      <div class="cb-top">
+        <span class="cb-code">RU CSE 2·1 · v6.0</span>
+        <span class="cb-meta">৯টি কোর্স (৬ থিওরি + ৩ ল্যাব) · ১৯ ক্রেডিট · ৪৭৫ নম্বর</span>
+      </div>
+      <h2 class="cb-title">৬০ দিনের পূর্ণাঙ্গ সিলেবাস ডে-বাই-ডে স্টাডি রুটিন</h2>
+      <p class="cb-note">Phase 1 (৫★ Core) → Phase 2 (৪★ ও ২০২৫ শিফট) → Phase 3 (বাকি সিলেবাস ও ল্যাব ফাইনাল) → Phase 4 (টাইমড মক ও রিভিশন)</p>
+    </header>
+  `;
+
+  const blocks = routine.phases.map((ph, idx) => {
+    const days = routine.days.filter(d => d.phase === ph.id);
+    const rows = days.map(d => `
+      <tr>
+        <td style="white-space:nowrap"><strong>Day ${String(d.day).padStart(2, "0")}</strong><br><span class="muted">${escapeHtml(d.priority)} · ${escapeHtml(d.estHours)}</span></td>
+        <td><strong>${escapeHtml(d.title)}</strong><br><span class="muted">${escapeHtml(d.subjects.join(", "))}</span></td>
+        <td>${escapeHtml(d.partA)}</td>
+        <td>${escapeHtml(d.partB)}</td>
+        <td>${escapeHtml(d.partC)}</td>
+        <td style="text-align:center">☐</td>
+      </tr>
+    `).join("");
+
+    return `
+      <section class="routine-phase ${idx > 0 ? "page-break" : ""}">
+        <div class="year-banner">
+          <strong>${escapeHtml(ph.title)} — ${escapeHtml(ph.subtitle)}</strong>
+          <span>${escapeHtml(ph.desc)}</span>
+        </div>
+        <table class="ans-table routine-table">
+          <thead>
+            <tr>
+              <th>দিন / গুরুত্ব</th>
+              <th>টপিক ও কোর্স</th>
+              <th>Part A (সকাল)</th>
+              <th>Part B (বিকেল)</th>
+              <th>Part C (রাত · খাতা)</th>
+              <th>✔</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </section>
+    `;
+  }).join("");
+
+  return wrapHtmlDoc("RU CSE 2·1 — 60-Day Full-Syllabus Study Routine", header + blocks);
+}
+
+function buildCourseBlock(course, rData, answers, guides, pageBreakBefore) {
+  const qs = rData.top10.map(p => renderQuestionCard(p, answers[p.id], guides[p.id])).join("");
   return `
     <section class="course-section ${pageBreakBefore ? "page-break" : ""}">
       <header class="course-banner">
@@ -146,23 +301,23 @@ function wrapHtmlDoc(title, bodyHtml) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    @page { size: A4; margin: 13mm 12mm 14mm 12mm; }
+    @page { size: A4; margin: 12mm 11mm 13mm 11mm; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Hind Siliguri', 'Nirmala UI', 'Vrinda', 'Segoe UI', Arial, sans-serif;
       color: #161b22;
       background: #ffffff;
-      font-size: 9.8pt;
-      line-height: 1.5;
+      font-size: 9.2pt;
+      line-height: 1.46;
     }
     .cover {
       border: 2px solid #0f766e;
       border-radius: 10px;
-      padding: 20mm 14mm;
+      padding: 18mm 13mm;
       background: linear-gradient(155deg, #f0fdfa 0%, #ffffff 55%, #f8fafc 100%);
       text-align: center;
-      margin-bottom: 10mm;
+      margin-bottom: 8mm;
       break-after: page;
     }
     .cover-badge {
@@ -170,52 +325,55 @@ function wrapHtmlDoc(title, bodyHtml) {
       background: #0f766e;
       color: #fff;
       font-weight: 700;
-      font-size: 9pt;
+      font-size: 8.6pt;
       padding: 4px 12px;
       border-radius: 999px;
       letter-spacing: 0.04em;
       margin-bottom: 10px;
     }
-    .cover h1 { margin: 8px 0 6px; font-size: 24pt; color: #0f172a; line-height: 1.2; }
-    .cover-sub { font-size: 11.5pt; color: #334155; margin: 0 0 14px; }
-    .legend {
-      display: inline-flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin: 12px 0 18px;
-    }
-    .toc-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 9.2pt;
-      text-align: left;
-    }
-    .toc-table th, .toc-table td {
-      border: 1px solid #cbd5e1;
-      padding: 6px 8px;
-    }
+    .cover h1 { margin: 8px 0 6px; font-size: 22pt; color: #0f172a; line-height: 1.2; }
+    .cover-sub { font-size: 11pt; color: #334155; margin: 0 0 12px; }
+    .legend { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0 16px; }
+    .toc-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 8.8pt; text-align: left; }
+    .toc-table th, .toc-table td { border: 1px solid #cbd5e1; padding: 5px 7px; }
     .toc-table th { background: #0f766e; color: #fff; }
     .page-break { break-before: page; }
+    .inline-code { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 0.9em; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 3px; padding: 0 3px; color: #0f172a; }
+
     .course-banner {
       background: #0f766e;
       color: #fff;
-      padding: 9px 13px;
+      padding: 9px 12px;
       border-radius: 7px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       break-inside: avoid;
     }
-    .cb-top { display: flex; justify-content: space-between; font-size: 8.5pt; opacity: 0.92; margin-bottom: 3px; }
+    .cb-top { display: flex; justify-content: space-between; font-size: 8.2pt; opacity: 0.92; margin-bottom: 2px; }
     .cb-code { font-family: 'JetBrains Mono', 'Consolas', monospace; font-weight: 700; }
-    .cb-title { margin: 0 0 3px; font-size: 14pt; line-height: 1.2; }
-    .cb-note { margin: 0; font-size: 8.4pt; opacity: 0.92; }
+    .cb-title { margin: 0 0 2px; font-size: 13.5pt; line-height: 1.2; }
+    .cb-note { margin: 0; font-size: 8.2pt; opacity: 0.92; }
+
+    .year-banner {
+      background: #f1f5f9;
+      border-left: 4px solid #0f766e;
+      padding: 6px 10px;
+      margin: 8px 0 7px;
+      border-radius: 0 5px 5px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 8.8pt;
+      color: #0f172a;
+      break-inside: avoid;
+    }
+    .year-banner span { font-size: 7.9pt; color: #475569; }
 
     .q-card {
       border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
+      border-radius: 6px;
+      padding: 7px 9px;
+      margin-bottom: 7px;
       background: #fff;
       break-inside: auto;
     }
@@ -223,106 +381,121 @@ function wrapHtmlDoc(title, bodyHtml) {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 5px;
-      padding-bottom: 4px;
+      gap: 6px;
+      margin-bottom: 4px;
+      padding-bottom: 3px;
       border-bottom: 1px solid #e2e8f0;
       break-inside: avoid;
       break-after: avoid;
     }
-    .q-head-left { display: flex; align-items: center; gap: 7px; }
+    .q-head-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .q-rank {
       background: #0f172a;
       color: #fff;
       font-family: 'JetBrains Mono', 'Consolas', monospace;
-      font-size: 8.2pt;
+      font-size: 7.7pt;
       font-weight: 700;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 4px;
     }
-    .q-marks { font-size: 8.2pt; color: #475569; font-weight: 600; }
-    .star-pill {
-      font-size: 8.2pt;
+    .rep-pill {
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #a5f3fc;
+      font-size: 7.3pt;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
+      padding: 1px 6px;
+      border-radius: 4px;
     }
+    .q-marks { font-size: 7.8pt; color: #475569; font-weight: 600; }
+    .star-pill { font-size: 7.8pt; font-weight: 700; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
     .st-5 { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
     .st-4 { background: #e0f2fe; color: #075985; border: 1px solid #38bdf8; }
     .st-3 { background: #f1f5f9; color: #334155; border: 1px solid #94a3b8; }
+    .st-2 { background: #f8fafc; color: #64748b; border: 1px solid #cbd5e1; }
 
-    .q-prompt { margin: 0 0 5px; font-size: 10.2pt; color: #0f172a; line-height: 1.38; break-after: avoid; }
+    .q-prompt { margin: 0 0 4px; font-size: 9.5pt; color: #0f172a; line-height: 1.36; break-after: avoid; }
     .q-meta-box {
       background: #f8fafc;
       border-left: 3px solid #0f766e;
-      padding: 4px 8px;
-      font-size: 8.3pt;
+      padding: 3px 7px;
+      font-size: 7.9pt;
       color: #334155;
-      margin-bottom: 5px;
-      border-radius: 0 4px 4px 0;
+      margin-bottom: 4px;
       break-inside: avoid;
     }
-    .q-tip { margin-top: 2px; color: #92400e; }
     .ans-banner {
       display: inline-block;
-      font-size: 7.8pt;
+      font-size: 7.4pt;
       font-weight: 700;
       color: #0f766e;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 3px;
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
     }
-    .sec-block { margin-bottom: 6px; break-inside: avoid; }
-    .sec-block:last-child { margin-bottom: 0; }
-    .sec-h { margin: 4px 0 2px; font-size: 9pt; color: #0f172a; font-weight: 700; break-after: avoid; }
-    .sec-text { margin: 0; font-size: 8.8pt; color: #1e293b; }
-    .sec-steps { margin: 2px 0 0; padding-left: 16px; font-size: 8.8pt; color: #1e293b; }
-    .sec-steps li { margin-bottom: 2px; }
-    .ans-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 8pt;
-      margin-top: 3px;
+    .part-tag {
+      background: #0f766e;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.4pt;
+      padding: 0 5px;
+      border-radius: 3px;
+      margin-right: 3px;
     }
-    .ans-table th, .ans-table td {
-      border: 1px solid #cbd5e1;
-      padding: 3.5px 5px;
-      text-align: left;
-      vertical-align: top;
-    }
+    .sec-block { margin-bottom: 5px; break-inside: avoid; }
+    .sec-h { margin: 3px 0 2px; font-size: 8.5pt; color: #0f172a; font-weight: 700; break-after: avoid; }
+    .sec-text { margin: 0; font-size: 8.3pt; color: #1e293b; }
+    .sec-steps { margin: 1px 0 0; padding-left: 15px; font-size: 8.3pt; color: #1e293b; }
+    .sec-steps li { margin-bottom: 1.5px; }
+    .ans-table { width: 100%; border-collapse: collapse; font-size: 7.6pt; margin-top: 2px; }
+    .ans-table th, .ans-table td { border: 1px solid #cbd5e1; padding: 3px 4.5px; text-align: left; vertical-align: top; }
     .ans-table tr { break-inside: avoid; }
     .ans-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .routine-table { font-size: 7.2pt; }
+    .muted { color: #64748b; font-size: 6.9pt; }
     .sec-code {
-      margin: 3px 0 0;
-      padding: 6px 8px;
+      margin: 2px 0 0;
+      padding: 5px 7px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
       font-family: 'JetBrains Mono', 'Consolas', monospace;
-      font-size: 7.6pt;
-      line-height: 1.42;
+      font-size: 7.2pt;
+      line-height: 1.38;
       white-space: pre-wrap;
       word-break: break-word;
       color: #0f172a;
     }
+    .guide-box {
+      margin-top: 5px;
+      padding: 5px 8px;
+      border-radius: 5px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      font-size: 7.9pt;
+      color: #134e4a;
+      break-inside: avoid;
+    }
+    .guide-row { margin-bottom: 2px; line-height: 1.42; }
+    .guide-row:last-child { margin-bottom: 0; }
+    .guide-trick { color: #92400e; }
+    .guide-marks { color: #065f46; }
     .q-links {
-      margin-top: 6px;
-      padding-top: 4px;
+      margin-top: 4px;
+      padding-top: 3px;
       border-top: 1px dashed #cbd5e1;
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 12px;
-      font-size: 7.6pt;
+      gap: 3px 10px;
+      font-size: 7.3pt;
       break-inside: avoid;
     }
     .q-links a { color: #0f766e; text-decoration: none; font-weight: 600; }
     .doc-footer {
-      margin-top: 12px;
-      padding-top: 6px;
+      margin-top: 10px;
+      padding-top: 5px;
       border-top: 1px solid #cbd5e1;
       text-align: center;
-      font-size: 7.8pt;
+      font-size: 7.4pt;
       color: #64748b;
     }
   </style>
@@ -330,7 +503,7 @@ function wrapHtmlDoc(title, bodyHtml) {
 <body>
   ${bodyHtml}
   <div class="doc-footer">
-    RU CSE 2·1 Exam Radar (v5.0) · রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) · CSE Curriculum 2024–2025 · ডুপ্লিকেটমুক্ত ২০১৭–২০২৫ প্রশ্ন বিশ্লেষণ
+    RU CSE 2·1 Exam Radar (v6.0) · রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) · CSE Curriculum 2024–2025 · ৬০-দিনের রুটিন ও ১৪৮টি বিগত প্রশ্নের সমাধানসহ
   </div>
 </body>
 </html>`;
@@ -349,7 +522,7 @@ function printHtmlToPdf(browserBin, htmlContent, outPdfPath) {
       "--virtual-time-budget=5000",
       `--print-to-pdf=${outPdfPath}`,
       fileUrl
-    ], { stdio: "pipe", timeout: 60000 });
+    ], { stdio: "pipe", timeout: 90000 });
   } finally {
     if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
   }
@@ -357,65 +530,65 @@ function printHtmlToPdf(browserBin, htmlContent, outPdfPath) {
 
 function main() {
   const browser = findBrowser();
-  const { curriculum, radar, answers } = loadData();
+  const { curriculum, radar, answers, guides, papers, routine } = loadData();
   fs.mkdirSync(PDF_DIR, { recursive: true });
-
   const theoryCourses = curriculum.courses.filter(c => c.type === "theory");
   const masterBlocks = [];
-
   console.log(`Using browser: ${browser}`);
 
+  // 1. 6 Top-10 Answer Books + Master
   for (const course of theoryCourses) {
     const rData = radar[course.code];
-    if (!rData) throw new Error(`Missing radar data for ${course.code}`);
-    const block = buildCourseBlock(course, rData, answers, false);
+    const block = buildCourseBlock(course, rData, answers, guides, false);
     const outPdf = path.join(PDF_DIR, `${course.code}-Answer-Book.pdf`);
-    const html = wrapHtmlDoc(`${course.code} Answer Book — RU CSE 2·1 Exam Radar`, block);
-    printHtmlToPdf(browser, html, outPdf);
-    const kb = Math.round(fs.statSync(outPdf).size / 1024);
-    console.log(`Generated: pdfs/${course.code}-Answer-Book.pdf (${kb} KB)`);
-    masterBlocks.push(buildCourseBlock(course, rData, answers, true));
+    printHtmlToPdf(browser, wrapHtmlDoc(`${course.code} Top-10 Answer Book`, block), outPdf);
+    console.log(`Generated: pdfs/${course.code}-Answer-Book.pdf (${Math.round(fs.statSync(outPdf).size / 1024)} KB)`);
+    masterBlocks.push(buildCourseBlock(course, rData, answers, guides, true));
   }
 
-  // Master Answer Book with Cover + Table of Contents
   const tocRows = theoryCourses.map(c => `
     <tr>
       <td><strong>${escapeHtml(c.code)}</strong></td>
       <td>${escapeHtml(c.title)} (${escapeHtml(c.bnTitle)})</td>
       <td>${c.credits.toFixed(1)} Cr / ${c.marks}m</td>
       <td>${escapeHtml(c.examYearsAnalyzed)}</td>
-      <td>10 Q&amp;A (5★/4★/3★)</td>
+      <td>10 Q&amp;A (5★ + বাংলা ট্রিক)</td>
     </tr>
   `).join("");
-
   const masterCover = `
     <div class="cover">
-      <span class="cover-badge">RU CSE 2·1 EXAM RADAR · v5.0</span>
-      <h1>মাস্টার Answer Book (সকল ৬ থিওরি কোর্স)</h1>
-      <p class="cover-sub">রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) · ২য় বর্ষ ১ম সেমিস্টার · সেশন ২০২৪–২০২৫<br>৬০টি খাতায় লেখার মতো পূর্ণাঙ্গ প্রশ্নোত্তর, প্রমাণ, টেবিল, কোড ও ভেরিফায়েড বাংলা/হিন্দি ক্লাস লিংক</p>
+      <span class="cover-badge">RU CSE 2·1 EXAM RADAR · v6.0</span>
+      <h1>মাস্টার Top-10 Answer Book</h1>
+      <p class="cover-sub">রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) · ২য় বর্ষ ১ম সেমিস্টার · সেশন ২০২৪–২০২৫<br>৬০টি খাতায় লেখার মতো উত্তর + বাংলায় কী·কেন·কীভাবে ও মনে রাখার ট্রিক</p>
       <div class="legend">
-        <span class="star-pill st-5">★★★★★ Must-Do (S-Tier)</span>
-        <span class="star-pill st-4">★★★★☆ High Chance (A-Tier)</span>
-        <span class="star-pill st-3">★★★☆☆ Backup (B-Tier)</span>
+        <span class="star-pill st-5">★★★★★ Must-Do</span>
+        <span class="star-pill st-4">★★★★☆ High Chance</span>
+        <span class="star-pill st-3">★★★☆☆ Backup</span>
       </div>
       <table class="toc-table">
-        <thead>
-          <tr><th>কোর্স কোড</th><th>বিষয়ের নাম</th><th>ক্রেডিট / মান</th><th>বিশ্লেষিত সাল</th><th>উত্তর সংখ্যা</th></tr>
-        </thead>
+        <thead><tr><th>কোর্স কোড</th><th>বিষয়ের নাম</th><th>ক্রেডিট / মান</th><th>বিশ্লেষিত সাল</th><th>উত্তর সংখ্যা</th></tr></thead>
         <tbody>${tocRows}</tbody>
       </table>
-      <p style="margin-top:16px;font-size:8.6pt;color:#475569;">
-        বিশেষ দ্রষ্টব্য: মার্জড প্রশ্নপত্র PDF-এ <strong>CSE2131</strong>-এর ২০২৫ সালের প্রশ্নপত্র ছিল না, তাই CSE2131-এ ২০১৭–২০২৪ (৭টি ইউনিক বছর) বিশ্লেষণ করা হয়েছে।
-        সব গাণিতিক সমাধান ও হিসাববিজ্ঞানের ছক যাচাইকৃত।
-      </p>
+      <p style="margin-top:14px;font-size:8.3pt;color:#475569;">দ্রষ্টব্য: মার্জড PDF-এ <strong>CSE2131</strong>-এর ২০২৫ প্রশ্নপত্র ছিল না (২০১৭–২০২৪ বিশ্লেষিত)।</p>
     </div>
   `;
-
   const masterPdf = path.join(PDF_DIR, "RU-CSE-2-1-Master-Answer-Book.pdf");
-  const masterHtml = wrapHtmlDoc("RU CSE 2·1 Master Answer Book (60 Exam-Ready Q&A)", masterCover + masterBlocks.join(""));
-  printHtmlToPdf(browser, masterHtml, masterPdf);
-  const masterKb = Math.round(fs.statSync(masterPdf).size / 1024);
-  console.log(`Generated: pdfs/RU-CSE-2-1-Master-Answer-Book.pdf (${masterKb} KB)`);
+  printHtmlToPdf(browser, wrapHtmlDoc("RU CSE 2·1 Master Answer Book (v6.0)", masterCover + masterBlocks.join("")), masterPdf);
+  console.log(`Generated: pdfs/RU-CSE-2-1-Master-Answer-Book.pdf (${Math.round(fs.statSync(masterPdf).size / 1024)} KB)`);
+
+  // 2. 6 Subject-Wise 3-4 Year Past-Paper Full-Solved PDFs (148 Qs)
+  for (const course of theoryCourses) {
+    const sets = papers[course.code];
+    if (!sets) throw new Error(`Missing papers for ${course.code}`);
+    const outPdf = path.join(PDF_DIR, `${course.code}-Past-Papers-Solved.pdf`);
+    printHtmlToPdf(browser, buildPastPaperHtml(course, sets), outPdf);
+    console.log(`Generated: pdfs/${course.code}-Past-Papers-Solved.pdf (${Math.round(fs.statSync(outPdf).size / 1024)} KB)`);
+  }
+
+  // 3. Printable 60-Day Full-Syllabus Study Routine PDF
+  const routinePdf = path.join(PDF_DIR, "RU-CSE-2-1-60-Day-Routine.pdf");
+  printHtmlToPdf(browser, buildRoutineHtml(routine), routinePdf);
+  console.log(`Generated: pdfs/RU-CSE-2-1-60-Day-Routine.pdf (${Math.round(fs.statSync(routinePdf).size / 1024)} KB)`);
 }
 
 main();

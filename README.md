@@ -1,73 +1,60 @@
-# RU CSE 2·1 Exam Radar (v5.0)
+# RU CSE 2·1 Exam Radar (v6.0)
 
 **University of Rajshahi (Affiliated Colleges) — Department of Computer Science & Engineering**  
 **2nd Year, 1st Semester (3rd Semester / Part-II Odd) · Curriculum Session 2024–2025 (Exam 2026)**
 
-A focused, distraction-free exam preparation dashboard rebuilt directly from **actual deduplicated RU past question papers (2017–2025)** and the **official 2024–2025 RU CSE Curriculum**.
+A focused, distraction-free exam preparation dashboard built directly from **actual deduplicated RU past question papers (2017–2025)** and the **official 2024–2025 RU CSE Curriculum**.
 
 ---
 
-## What's New in v5.0
+## What's New in v6.0
 
-1. **60 Exam-Script-Ready ("খাতায় লেখার মতো") Full Answers + 5-Star Ratings**
-   - Every Top-10 predicted question across all 6 theory courses (`CSE2121`, `CSE2111`, `CSE2131`, `MATH2131`, `STAT2111`, `ACCO2111`) now includes a complete structured answer (tables, numbered proofs/derivations, balanced accounting journals/cash books/trial balances, C/Verilog code, and exam writing tips).
-   - Rated up to **5 stars** (`★★★★★ Must-Do`, `★★★★☆ High Chance`, `★★★☆☆ Backup`) with instant star filters and expand/collapse-all toggle.
-2. **7 Offline-Downloadable A4 Answer Book PDFs (`pdfs/`)**
-   - Generated cleanly via headless Chromium (`scripts/build-pdfs.js`) with Bengali + monospace fonts, star ratings, tables, code, and clickable YouTube links:
-     - `pdfs/RU-CSE-2-1-Master-Answer-Book.pdf` (All 6 courses · 60 Q&A + Table of Contents)
-     - `pdfs/CSE2121-Answer-Book.pdf` … `pdfs/ACCO2111-Answer-Book.pdf`
-   - Plus a custom print option to print **only `★★★★★` answers**.
-3. **100% Live-Verified Bangla & Hindi Full YouTube Course Playlists + Topic Classes**
-   - Upgraded from single links to full **Bangla & Hindi YouTube playlists** + topic-exact class links verified live via YouTube `oEmbed`.
-   - Inline `▶ ক্লাস` chips directly inside Matrix rows and Top-10 Answer cards, plus a language filter (`বাংলা অগ্রাধিকার` / `হিন্দি`) in the Resources tab.
-4. **PDF Book Reading Bookmark & Last-Page Tracker**
-   - Save your last read page and optional topic note on every book card (`localStorage` + included in JSON Backup/Import).
-   - One-click **▶ #N থেকে পড়ুন ↗** button resumes direct PDFs right at `#page=N`.
+1. **148 Solved Questions from Recent 3–4 Years (Subject-Wise & Set-Wise)**
+   - Complete exam-script-ready multi-part answers (`(a)`, `(b)`, `(c)`, `(d)`) for every single question of:
+     - `CSE2121` (2025, 2024, 2023, 2022 — **32 Qs**)
+     - `CSE2111` (2025, 2024, 2023, 2022 — **32 Qs**)
+     - `CSE2131` (2024, 2023, 2022 — **24 Qs**, *2025 absent from merged PDF*)
+     - `MATH2131` (2025, 2024, 2023 — **24 Qs**)
+     - `STAT2111` (2025, 2024, 2023 — **18 Qs**)
+     - `ACCO2111` (2025, 2024 [40m & 35m], 2023 — **18 Qs**)
+   - Each question carries a repetition- & recency-weighted **Star Rating (`★★★★★` down to `★★☆☆☆`)** and explicit `repeatBadge`.
+2. **Bangla Deep Intuition & Memory Tricks Under EVERY Answer (208 Total Guides)**
+   - Both all **148 past-paper solutions** and all **60 Top-10 predictions** include a dedicated Bangla study guide box:
+     - **কী · কেন · কীভাবে** (plain-Bangla concept & solving logic)
+     - **মনে রাখার ট্রিক** (catchy mnemonics, shortcuts & exam traps)
+     - **ফুল মার্কস চেকলিস্ট** (exact scoring items examiners check)
+3. **Complete 60-Day Full-Syllabus Day-by-Day Routine (`৬০ দিনের রুটিন` Tab)**
+   - Maps **100% of the official 2024–2025 curriculum** (all **9 courses**: 6 Theory + 3 Labs `CSE2122`, `CSE2112`, `CSE2142`) into 4 Phases & 60 structured days (`Part A: সকাল`, `Part B: বিকেল`, `Part C: রাত — খাতা প্র্যাকটিস`), with auto "আজকের টার্গেট" tracking, filters & verified class links.
+4. **14 Offline-Downloadable A4 PDFs (`pdfs/`)**
+   - `RU-CSE-2-1-Master-Answer-Book.pdf` (60 Top-10 Q&A + Bangla Guides + TOC)
+   - `RU-CSE-2-1-60-Day-Routine.pdf` (Printable 60-Day Full-Syllabus Checklist)
+   - 6 Subject-Wise **3–4 Year Past-Paper Full-Solved PDFs** (`<CODE>-Past-Papers-Solved.pdf`)
+   - 6 Subject-Wise **Top-10 Suggestion PDFs** (`<CODE>-Answer-Book.pdf`)
+5. **100% Live-Verified Bangla & Hindi YouTube Playlists + PDF Reading Bookmarks**
+   - Every single playlist and video URL checked live via YouTube `oEmbed`, plus persistent last-page `#page=N` bookmarking on every book card.
 
 ---
 
 ## Official 9 Courses (19 Credits · 475 Marks)
 
-| Code | Course Title | Credits | Marks | Type | Data Analyzed |
+| Code | Course Title | Credits | Marks | Type | Solved Recent Sets |
 |---|---|---:|---:|---|---|
-| `CSE2121` | Data Structure | 3.0 | 75 | Theory | 2018–2025 (8 unique years) |
-| `CSE2111` | Digital System Design | 3.0 | 75 | Theory | 2017–2025 (9 unique years) |
-| `CSE2131` | Discrete Mathematics | 3.0 | 75 | Theory | 2017–2024 (7 unique years)* |
-| `MATH2131` | Differential Equations & Optimization | 3.0 | 75 | Theory | 2021–2025 (5 unique years) |
-| `STAT2111` | Theory of Statistics | 2.0 | 50 | Theory | 2018–2025 (8 unique years) |
-| `ACCO2111` | Industrial Management & Accountancy | 2.0 | 50 | Theory | 2017–2025 (10 sets) |
+| `CSE2121` | Data Structure | 3.0 | 75 | Theory | 2022–2025 (32 Qs) |
+| `CSE2111` | Digital System Design | 3.0 | 75 | Theory | 2022–2025 (32 Qs) |
+| `CSE2131` | Discrete Mathematics | 3.0 | 75 | Theory | 2022–2024 (24 Qs)* |
+| `MATH2131` | Differential Equations & Optimization | 3.0 | 75 | Theory | 2023–2025 (24 Qs) |
+| `STAT2111` | Theory of Statistics | 2.0 | 50 | Theory | 2023–2025 (18 Qs) |
+| `ACCO2111` | Industrial Management & Accountancy | 2.0 | 50 | Theory | 2023–2025 (18 Qs) |
 | `CSE2122` | Data Structure Lab | 1.0 | 25 | Lab | 2022 & 2024 Finals |
 | `CSE2112` | Digital System Design Lab | 1.0 | 25 | Lab | 2022 & 2024 Finals |
 | `CSE2142` | Writing Professional Code Lab | 1.0 | 25 | Lab | 2022 & 2024 Finals |
 
 *\*2025 `CSE2131` question paper was not present in the merged source PDF.*
 
----
-
-## Structure
-
-```text
-├── index.html                  # Semantic UI shell (native dialogs, PDF download menu)
-├── style.css                   # Dark/light design system + exam-table & print styles
-├── app.js                      # Radar, 5★ answers, bookmarks, calculators & backup
-├── data/
-│   ├── curriculum.js           # 9 courses, PDF list, book IDs, Bangla/Hindi playlists
-│   ├── radar-part1.js          # CSE2121, CSE2111, CSE2131 matrix, top 10 & papers
-│   ├── radar-part2.js          # MATH2131, STAT2111, ACCO2111 matrix, top 10 & papers
-│   ├── answers-cs1.js          # Full exam-script answers: CSE2121 & CSE2111
-│   ├── answers-cs2.js          # Full exam-script answers: CSE2131 & MATH2131
-│   ├── answers-stat-acco.js    # Full exam-script answers: STAT2111 & ACCO2111
-│   └── labs.js                 # CSE2122, CSE2112, CSE2142 real lab exam code & Git
-├── pdfs/                       # 7 pre-built downloadable A4 Answer Book PDFs
-├── scripts/
-│   └── build-pdfs.js           # Regenerate all 7 PDFs via headless Chrome
-└── vercel.json                 # Static Vercel deployment config
-```
-
-## Regenerate PDFs
+## Regenerate All 14 PDFs
 
 ```bash
 node scripts/build-pdfs.js
 ```
 
-> **Disclaimer:** Frequency analysis helps prioritize high-yield topics when time is short; it is not a guarantee. Always understand core syllabus concepts alongside past-paper patterns.
+> **Disclaimer:** Past-paper analysis helps prioritize high-yield topics; always understand core syllabus concepts alongside past-paper patterns.

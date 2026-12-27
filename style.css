@@ -765,6 +765,180 @@ input[type="checkbox"] {
   color: var(--text-muted);
   border: 1px solid var(--border-strong);
 }
+.stars-2 {
+  background: var(--bg-elev);
+  color: var(--text-muted);
+  border: 1px dashed var(--border-strong);
+}
+
+/* Bangla Study Guide Box (কী·কেন·কীভাবে, ট্রিক, চেকলিস্ট) */
+.guide-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--accent-soft) 50%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
+  font-size: 0.83rem;
+  line-height: 1.56;
+  color: var(--text-sec);
+}
+.guide-row strong { color: var(--text); }
+.guide-k3 strong { color: var(--accent); }
+.guide-trick strong { color: var(--warn); }
+.guide-marks strong { color: var(--ok); }
+.inline-code {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 0.88em;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  padding: 0 0.28rem;
+  color: var(--text);
+}
+
+/* Past Paper Set-Wise Full Solutions */
+.paper-q-card {
+  padding: 0.95rem 1.05rem;
+  border-radius: 0.78rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.paper-q-card.is-done { border-color: color-mix(in srgb, var(--ok) 55%, transparent); }
+.paper-q-card.is-done .pred-q { text-decoration: line-through; color: var(--text-muted); }
+.repeat-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 0.35rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.part-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--border);
+}
+.part-block:last-child { border-bottom: none; padding-bottom: 0; }
+.part-label {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.08rem 0.42rem;
+  border-radius: 0.3rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  margin-right: 0.35rem;
+}
+
+/* 60-Day Full-Syllabus Routine */
+.routine-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(125deg, var(--accent-soft), var(--bg-elev));
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+}
+.routine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.phase-divider {
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.65rem;
+  background: var(--bg-elev);
+  border-left: 4px solid var(--accent);
+  margin-top: 0.5rem;
+}
+.phase-divider h3 { font-size: 1rem; color: var(--accent); }
+.phase-divider p { font-size: 0.82rem; color: var(--text-muted); }
+.day-card {
+  padding: 0.95rem 1.05rem;
+  border-radius: 0.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: border-color 0.2s ease;
+}
+.day-card.is-today {
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+.day-card.is-done {
+  border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+  opacity: 0.86;
+}
+.day-card.is-done .day-title { text-decoration: line-through; color: var(--text-muted); }
+.day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.day-num-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.day-title { font-size: 0.98rem; font-weight: 700; color: var(--text); }
+.day-parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.day-part-item {
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  line-height: 1.48;
+}
+.part-pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.15rem;
+}
+.day-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed var(--border);
+}
+.pdf-group-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 0.4rem;
+}
 
 .pred-grid {
   display: flex;
@@ -1355,7 +1529,7 @@ pre.code-block {
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr; }
   .course-grid, .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pred-grid, .res-grid, .tools-grid, .split-panels { grid-template-columns: 1fr; }
+  .pred-grid, .res-grid, .tools-grid, .split-panels, .day-parts { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {

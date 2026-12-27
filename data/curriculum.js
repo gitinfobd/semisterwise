@@ -19,18 +19,35 @@ const CURRICULUM_DATA = {
   },
 
   pdfDownloads: [
+    // Group: master
     {
+      group: "master",
       code: "MASTER",
-      title: "সম্পূর্ণ মাস্টার Answer Book (সকল ৬ কোর্স · ৬০টি প্রশ্নোত্তর)",
-      subtitle: "5★ / 4★ / 3★ রেটিং, সূচিপত্র, টেবিল, সূত্র ও C/Verilog কোডসহ A4 PDF",
+      title: "মাস্টার Top-10 Answer Book (৬০ প্রশ্নোত্তর + বাংলা ট্রিক)",
+      subtitle: "সকল ৬ কোর্সের 5★/4★/3★ উত্তর, কী·কেন·কীভাবে ও মনে রাখার ট্রিকসহ A4 PDF",
       url: "pdfs/RU-CSE-2-1-Master-Answer-Book.pdf"
     },
-    { code: "CSE2121", title: "CSE2121 — Data Structure Answer Book", subtitle: "১০টি প্রশ্নোত্তর (5★ রেটিংসহ)", url: "pdfs/CSE2121-Answer-Book.pdf" },
-    { code: "CSE2111", title: "CSE2111 — Digital System Design Answer Book", subtitle: "১০টি প্রশ্নোত্তর (5★ রেটিংসহ)", url: "pdfs/CSE2111-Answer-Book.pdf" },
-    { code: "CSE2131", title: "CSE2131 — Discrete Mathematics Answer Book", subtitle: "১০টি প্রশ্নোত্তর (5★ রেটিংসহ)", url: "pdfs/CSE2131-Answer-Book.pdf" },
-    { code: "MATH2131", title: "MATH2131 — Diff. Equations & Opt Answer Book", subtitle: "১০টি পূর্ণ সমাধানসহ (5★ রেটিং)", url: "pdfs/MATH2131-Answer-Book.pdf" },
-    { code: "STAT2111", title: "STAT2111 — Theory of Statistics Answer Book", subtitle: "১০টি প্রমাণ ও অংকসহ (5★ রেটিং)", url: "pdfs/STAT2111-Answer-Book.pdf" },
-    { code: "ACCO2111", title: "ACCO2111 — Industrial Mgmt & Accountancy Answer Book", subtitle: "১০টি ছক, জাবেদা ও থিওরি (5★ রেটিং)", url: "pdfs/ACCO2111-Answer-Book.pdf" }
+    {
+      group: "master",
+      code: "ROUTINE60",
+      title: "৬০ দিনের পূর্ণাঙ্গ সিলেবাস রুটিন (All 9 Courses)",
+      subtitle: "দিনভিত্তিক Part A/B/C স্টাডি প্ল্যান ও চেকবক্সসহ প্রিন্টেবল A4 PDF",
+      url: "pdfs/RU-CSE-2-1-60-Day-Routine.pdf"
+    },
+    // Group: past (3-4 Year Subject-Wise & Set-Wise Solved Papers — 148 Qs!)
+    { group: "past", code: "CSE2121", title: "CSE2121 — বিগত ৪ বছরের সমাধান (২০২২–২০২৫, ৩২ প্রশ্ন)", subtitle: "সেটভিত্তিক পূর্ণ উত্তর, স্টার রেটিং ও বাংলা ট্রিক", url: "pdfs/CSE2121-Past-Papers-Solved.pdf" },
+    { group: "past", code: "CSE2111", title: "CSE2111 — বিগত ৪ বছরের সমাধান (২০২২–২০২৫, ৩২ প্রশ্ন)", subtitle: "সেটভিত্তিক পূর্ণ উত্তর, স্টার রেটিং ও বাংলা ট্রিক", url: "pdfs/CSE2111-Past-Papers-Solved.pdf" },
+    { group: "past", code: "CSE2131", title: "CSE2131 — বিগত ৩ বছরের সমাধান (২০২২–২০২৪, ২৪ প্রশ্ন)", subtitle: "সেটভিত্তিক পূর্ণ উত্তর (২০২৫ PDF-এ ছিল না)", url: "pdfs/CSE2131-Past-Papers-Solved.pdf" },
+    { group: "past", code: "MATH2131", title: "MATH2131 — বিগত ৩ বছরের সমাধান (২০২৩–২০২৫, ২৪ প্রশ্ন)", subtitle: "ধাপে ধাপে সমাধান, স্টার রেটিং ও বাংলা ট্রিক", url: "pdfs/MATH2131-Past-Papers-Solved.pdf" },
+    { group: "past", code: "STAT2111", title: "STAT2111 — বিগত ৩ বছরের সমাধান (২০২৩–২০২৫, ১৮ প্রশ্ন)", subtitle: "প্রমাণ, অংক, স্টার রেটিং ও বাংলা ট্রিক", url: "pdfs/STAT2111-Past-Papers-Solved.pdf" },
+    { group: "past", code: "ACCO2111", title: "ACCO2111 — বিগত ৩ বছরের সমাধান (২০২৩–২০২৫, ১৮ প্রশ্ন)", subtitle: "জাবেদা, রেওয়ামিল, ক্যাশবুক, থিওরি ও বাংলা ট্রিক", url: "pdfs/ACCO2111-Past-Papers-Solved.pdf" },
+    // Group: top10
+    { group: "top10", code: "CSE2121", title: "CSE2121 — Top-10 সাজেশন Answer Book", subtitle: "১০টি প্রশ্নোত্তর (5★ রেটিং + বাংলা ট্রিক)", url: "pdfs/CSE2121-Answer-Book.pdf" },
+    { group: "top10", code: "CSE2111", title: "CSE2111 — Top-10 সাজেশন Answer Book", subtitle: "১০টি প্রশ্নোত্তর (5★ রেটিং + বাংলা ট্রিক)", url: "pdfs/CSE2111-Answer-Book.pdf" },
+    { group: "top10", code: "CSE2131", title: "CSE2131 — Top-10 সাজেশন Answer Book", subtitle: "১০টি প্রশ্নোত্তর (5★ রেটিং + বাংলা ট্রিক)", url: "pdfs/CSE2131-Answer-Book.pdf" },
+    { group: "top10", code: "MATH2131", title: "MATH2131 — Top-10 সাজেশন Answer Book", subtitle: "১০টি পূর্ণ সমাধানসহ (5★ + বাংলা ট্রিক)", url: "pdfs/MATH2131-Answer-Book.pdf" },
+    { group: "top10", code: "STAT2111", title: "STAT2111 — Top-10 সাজেশন Answer Book", subtitle: "১০টি প্রমাণ ও অংকসহ (5★ + বাংলা ট্রিক)", url: "pdfs/STAT2111-Answer-Book.pdf" },
+    { group: "top10", code: "ACCO2111", title: "ACCO2111 — Top-10 সাজেশন Answer Book", subtitle: "১০টি ছক ও থিওরি (5★ + বাংলা ট্রিক)", url: "pdfs/ACCO2111-Answer-Book.pdf" }
   ],
 
   examRules: [
