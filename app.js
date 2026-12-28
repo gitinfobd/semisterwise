@@ -1,10 +1,10 @@
 "use strict";
 
 // ============================================================================
-// RU CSE 2·1 Exam Radar — Application Logic (v6.0)
-// 148 solved 3-4yr past-paper Q&A + 60 Top-10 Q&A w/ Bangla guides (কী·কেন·কীভাবে & ট্রিক),
-// 60-day full-syllabus routine (all 9 courses), 14 A4 PDFs, verified playlists & PDF bookmarks.
-// Pure ES6, zero var, strict equality, full HTML escaping, IME-safe listeners.
+// RU CSE 2·1 Exam Radar — Application Logic (v7.0)
+// 208 Easy-English exam-script answers w/ Bangla guides (কী·কেন·কীভাবে & ট্রিক),
+// Dynamic 60-day full-syllabus routine (direct Book PDFs + real playlist class numbers + deep practice jumps),
+// 14 A4 PDFs, verified playlists & PDF bookmarks. Pure ES6, zero var, strict equality, full HTML escaping.
 // ============================================================================
 
 const RADAR_DATA = Object.assign({}, RADAR_PART_1, RADAR_PART_2);
@@ -107,6 +107,8 @@ const DEFAULT_STATE = {
   routinePhaseFilter: "all",
   routineCourseFilter: "all",
   routineOnlyPending: false,
+  routineStartDate: "",
+  routinePace: 1,
   selectedLab: "CSE2122",
   resourceFilter: "all",
   resourceLangFilter: "all",
@@ -115,6 +117,7 @@ const DEFAULT_STATE = {
   donePredictions: {},
   donePastQs: {},
   doneDays60: {},
+  doneRoutineParts: {},
   doneLabs: {},
   customQuestions: [],
   courseNotes: {},
@@ -139,6 +142,12 @@ function loadState() {
     }
     if (typeof merged.doneDays60 !== "object" || merged.doneDays60 === null) {
       merged.doneDays60 = {};
+    }
+    if (typeof merged.doneRoutineParts !== "object" || merged.doneRoutineParts === null) {
+      merged.doneRoutineParts = {};
+    }
+    if (![1, 2, 3].includes(Number(merged.routinePace))) {
+      merged.routinePace = 1;
     }
     if (typeof merged.sgpaMarks !== "object" || merged.sgpaMarks === null) {
       merged.sgpaMarks = Object.assign({}, DEFAULT_STATE.sgpaMarks);
@@ -529,7 +538,7 @@ function renderTop10SubTab(container, data) {
               <div><strong>কেন আসবে:</strong> ${escapeHtml(p.reason)}</div>
             </div>
             <details class="sol-box answer-box" ${state.expandAllAnswers ? "open" : ""}>
-              <summary>খাতায় লেখার মতো পূর্ণাঙ্গ উত্তর ও বাংলা ট্রিক দেখুন</summary>
+              <summary>Exam-Script Answer (Easy English) + বাংলায় কী·কেন·কীভাবে ও ট্রিক দেখুন</summary>
               <div class="sol-content">${bodyHtml}${guideHtml}</div>
             </details>
             ${(ans?.video || ans?.playlist) ? `
@@ -784,7 +793,7 @@ function renderArchiveSubTab(container, data) {
               </div>
               <p class="pred-q">${escapeHtml(q.question)}</p>
               <details class="sol-box answer-box" ${state.expandAllArchive ? "open" : ""}>
-                <summary>পূর্ণ সমাধান + বাংলায় কী·কেন·কীভাবে ও ট্রিক দেখুন</summary>
+                <summary>Exam-Script Answer (Easy English) + বাংলায় কী·কেন·কীভাবে ও ট্রিক দেখুন</summary>
                 <div class="sol-content">${partsHtml}${guideHtml}</div>
               </details>
               <label class="check-row ${done ? "is-checked" : ""}" id="pastLabel_${escapeHtml(q.id)}">
@@ -807,8 +816,82 @@ function renderArchiveSubTab(container, data) {
 }
 
 // ============================================================================
-// TAB: 60-DAY FULL-SYLLABUS ROUTINE (ALL 9 COURSES)
+// TAB: DYNAMIC 60-DAY FULL-SYLLABUS ROUTINE (BOOKS + CLASSES + DEEP LINKS)
 // ============================================================================
+function getEffectiveStartDate() {
+  if (state.routineStartDate && /^\d{4}-\d{2}-\d{2}$/.test(state.routineStartDate)) {
+    const [y, m, d] = state.routineStartDate.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function toIsoDate(dt) {
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, "0");
+  const d = String(dt.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function formatDayDateBn(startDate, dayNum, pace) {
+  const dt = new Date(startDate.getTime());
+  const offsetDays = Math.floor((dayNum - 1) / pace);
+  dt.setDate(dt.getDate() + offsetDays);
+  try {
+    return dt.toLocaleDateString("bn-BD", { day: "numeric", month: "short" });
+  } catch {
+    return toIsoDate(dt);
+  }
+}
+
+function openDeepLink(type, course, id) {
+  if (!type || !course || !id) return;
+  if (type === "paper") {
+    state.selectedSubject = course;
+    state.radarSubTab = "archive";
+    state.archiveYear = "all";
+    state.archiveStarFilter = "all";
+    state.archiveSearch = "";
+    switchTab("radar");
+    const card = document.getElementById(`pastItem_${id}`);
+    if (card) {
+      const det = card.querySelector("details");
+      if (det) det.open = true;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("is-highlight");
+      void card.offsetWidth;
+      card.classList.add("is-highlight");
+    }
+  } else if (type === "top10") {
+    state.selectedSubject = course;
+    state.radarSubTab = "top10";
+    state.starFilter = "all";
+    switchTab("radar");
+    const card = document.getElementById(`predCard_${id}`);
+    if (card) {
+      const det = card.querySelector("details");
+      if (det) det.open = true;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("is-highlight");
+      void card.offsetWidth;
+      card.classList.add("is-highlight");
+    }
+  } else if (type === "lab") {
+    state.selectedLab = course;
+    switchTab("labs");
+    const card = document.getElementById(`labCard_${id}`);
+    if (card) {
+      const det = card.querySelector("details");
+      if (det) det.open = true;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("is-highlight");
+      void card.offsetWidth;
+      card.classList.add("is-highlight");
+    }
+  }
+}
+
 function updateRoutineBanner(todayDayObj) {
   const banner = document.getElementById("routineBannerBox");
   if (!banner) return;
@@ -816,15 +899,18 @@ function updateRoutineBanner(todayDayObj) {
     banner.innerHTML = `
       <div>
         <strong>অভিনন্দন! ৬০ দিনের পুরো সিলেবাস সম্পন্ন!</strong>
-        <div class="muted small">সব ৯টি কোর্সের ৬০ দিন শেষ হয়েছে — এবার পরীক্ষার আগের রাতে সূত্র ও বাংলা ট্রিকগুলো একবার চোখ বুলিয়ে নিন।</div>
+        <div class="muted small">সব ৯টি কোর্সের ৬০ দিন শেষ হয়েছে — এবার পরীক্ষার আগের রাতে Easy-English সূত্র ও বাংলা ট্রিকগুলো চোখ বুলিয়ে নিন।</div>
       </div>
       <a class="btn btn-primary btn-sm" href="pdfs/RU-CSE-2-1-60-Day-Routine.pdf" download>⬇ ৬০ দিনের রুটিন PDF</a>
     `;
     return;
   }
+  const pace = Number(state.routinePace) || 1;
+  const startDt = getEffectiveStartDate();
+  const dateLbl = formatDayDateBn(startDt, todayDayObj.day, pace);
   banner.innerHTML = `
     <div>
-      <strong>আজকের টার্গেট: Day ${String(todayDayObj.day).padStart(2, "0")} — ${escapeHtml(todayDayObj.title)}</strong>
+      <strong>আজকের টার্গেট (${escapeHtml(dateLbl)}): Day ${String(todayDayObj.day).padStart(2, "0")} — ${escapeHtml(todayDayObj.title)}</strong>
       <div class="muted small">${escapeHtml(todayDayObj.subjects.join(", "))} · ${escapeHtml(todayDayObj.priority)} · আনুমানিক ${escapeHtml(todayDayObj.estHours)}</div>
     </div>
     <div class="pdf-btn-row">
@@ -834,13 +920,86 @@ function updateRoutineBanner(todayDayObj) {
   `;
 }
 
+function renderPartBoxHtml(dayNum, partKey, label, partData) {
+  const isDone = !!state.doneRoutineParts[`${dayNum}_${partKey}`];
+  const taskText = partData?.task || "";
+  let resHtml = "";
+  if (partKey === "A" && partData?.book?.url) {
+    resHtml = `<div class="part-resource-list"><a class="res-mini-chip is-book" href="${escapeHtml(partData.book.url)}" target="_blank" rel="noopener noreferrer">📖 ${escapeHtml(partData.book.label)} ↗</a></div>`;
+  } else if (partKey === "B" && Array.isArray(partData?.classes) && partData.classes.length > 0) {
+    resHtml = `<div class="part-resource-list">${partData.classes.map(cl => `
+      <a class="res-mini-chip is-class" href="${escapeHtml(cl.url)}" target="_blank" rel="noopener noreferrer">
+        <span>▶ ${escapeHtml(cl.label)}</span>
+        ${cl.lang ? `<span class="chip-lang">${escapeHtml(cl.lang)}</span>` : ""}
+      </a>
+    `).join("")}</div>`;
+  } else if (partKey === "C" && Array.isArray(partData?.practice) && partData.practice.length > 0) {
+    resHtml = `<div class="part-resource-list">${partData.practice.map(pr => {
+      if (pr.type === "pdf" && pr.url) {
+        return `<a class="res-mini-chip is-pdf" href="${escapeHtml(pr.url)}" download>⬇ ${escapeHtml(pr.label)}</a>`;
+      }
+      return `<button type="button" class="res-mini-chip is-practice" data-deep-type="${escapeHtml(pr.type)}" data-deep-course="${escapeHtml(pr.course)}" data-deep-id="${escapeHtml(pr.id)}">✍ ${escapeHtml(pr.label)} →</button>`;
+    }).join("")}</div>`;
+  }
+
+  return `
+    <div class="day-part-item ${isDone ? "is-part-done" : ""}" id="partBox_${dayNum}_${partKey}">
+      <div class="part-head-row">
+        <span class="part-pill">${escapeHtml(label)}</span>
+        <label class="part-mini-check">
+          <input type="checkbox" class="part-check" data-day="${dayNum}" data-part="${partKey}" ${isDone ? "checked" : ""}>
+          <span>Done</span>
+        </label>
+      </div>
+      <div>${escapeHtml(taskText)}</div>
+      ${resHtml}
+    </div>
+  `;
+}
+
 function renderRoutine() {
   const days = Array.isArray(ROUTINE_DATA.days) ? ROUTINE_DATA.days : [];
   const phases = Array.isArray(ROUTINE_DATA.phases) ? ROUTINE_DATA.phases : [];
   const firstPending = days.find(d => !state.doneDays60[d.day]) || null;
   const todayNum = firstPending ? firstPending.day : -1;
+  const pace = [1, 2, 3].includes(Number(state.routinePace)) ? Number(state.routinePace) : 1;
+  const startDt = getEffectiveStartDate();
+  const startIso = state.routineStartDate || toIsoDate(startDt);
+  const finishDt = new Date(startDt.getTime());
+  finishDt.setDate(finishDt.getDate() + Math.ceil(days.length / pace) - 1);
+  let finishLbl = toIsoDate(finishDt);
+  try {
+    finishLbl = finishDt.toLocaleDateString("bn-BD", { day: "numeric", month: "short", year: "numeric" });
+  } catch { /* fallback ISO */ }
 
   updateRoutineBanner(firstPending);
+
+  const controlsBox = document.getElementById("routineControlsBox");
+  if (controlsBox) {
+    controlsBox.innerHTML = `
+      <label class="date-field">
+        <span>শুরুর তারিখ:</span>
+        <input type="date" id="routineStartDateInput" value="${escapeHtml(startIso)}">
+      </label>
+      <div class="pace-group">
+        <span class="muted small">গতি (Pace):</span>
+        ${[[1, "60 দিন (1/দিন)"], [2, "30 দিন (2/দিন)"], [3, "20 দিন (3/দিন)"]].map(([p, lbl]) => `
+          <button type="button" class="pill ${pace === p ? "is-active" : ""}" data-routine-pace="${p}">${lbl}</button>
+        `).join("")}
+      </div>
+      <span class="target-date-pill">🎯 শেষ হবে: ${escapeHtml(finishLbl)}</span>
+    `;
+  }
+
+  const courseChips = document.getElementById("routineCourseChips");
+  if (courseChips) {
+    courseChips.innerHTML = CURRICULUM_DATA.courses.map(c => {
+      const cDays = days.filter(d => (d.subjects || []).includes(c.code));
+      const cDone = cDays.filter(d => state.doneDays60[d.day]).length;
+      const active = state.routineCourseFilter === c.code;
+      return `<button type="button" class="pill ${active ? "is-active" : ""}" data-chip-course="${escapeHtml(c.code)}">${escapeHtml(c.code)} <span class="mono">${cDone}/${cDays.length}</span></button>`;
+    }).join("");
+  }
 
   const filterBox = document.getElementById("routineFiltersBox");
   if (filterBox) {
@@ -871,7 +1030,7 @@ function renderRoutine() {
 
   const filtered = days.filter(d => {
     if (state.routinePhaseFilter !== "all" && String(d.phase) !== state.routinePhaseFilter) return false;
-    if (state.routineCourseFilter !== "all" && !d.subjects.includes(state.routineCourseFilter)) return false;
+    if (state.routineCourseFilter !== "all" && !(d.subjects || []).includes(state.routineCourseFilter)) return false;
     if (state.routineOnlyPending && state.doneDays60[d.day]) return false;
     return true;
   });
@@ -899,36 +1058,33 @@ function renderRoutine() {
     }
     const done = !!state.doneDays60[d.day];
     const isToday = d.day === todayNum;
+    const dateLbl = formatDayDateBn(startDt, d.day, pace);
     const pStars = String(d.priority || "").includes("5") ? "stars-5" : String(d.priority || "").includes("4") ? "stars-4" : "stars-3";
+    const partA = d.parts?.A || { task: d.partA || "" };
+    const partB = d.parts?.B || { task: d.partB || "" };
+    const partC = d.parts?.C || { task: d.partC || "" };
+
     html += `
       <article class="day-card ${isToday ? "is-today" : ""} ${done ? "is-done" : ""}" id="dayCard_${d.day}">
         <div class="day-head">
-          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+          <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap">
             <span class="day-num-badge">Day ${String(d.day).padStart(2, "0")}</span>
+            <span class="day-date-badge">${escapeHtml(dateLbl)}</span>
             ${isToday ? `<span class="tier tier-S">আজকের টার্গেট</span>` : ""}
             <span class="day-title">${escapeHtml(d.title)}</span>
           </div>
           <div style="display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap">
-            ${d.subjects.map(sc => `<span class="code-badge ${LAB_CODES.includes(sc) ? "is-lab" : ""}" style="font-size:0.7rem;padding:0.12rem 0.42rem">${escapeHtml(sc)}</span>`).join("")}
+            ${(d.subjects || []).map(sc => `<span class="code-badge ${LAB_CODES.includes(sc) ? "is-lab" : ""}" style="font-size:0.7rem;padding:0.12rem 0.42rem">${escapeHtml(sc)}</span>`).join("")}
             <span class="star-badge ${pStars}">${escapeHtml(d.priority)} · ${escapeHtml(d.estHours)}</span>
           </div>
         </div>
         <div class="day-parts">
-          <div class="day-part-item">
-            <div class="part-pill">Part A · সকাল</div>
-            <div>${escapeHtml(d.partA)}</div>
-          </div>
-          <div class="day-part-item">
-            <div class="part-pill">Part B · বিকেল</div>
-            <div>${escapeHtml(d.partB)}</div>
-          </div>
-          <div class="day-part-item">
-            <div class="part-pill">Part C · রাত (খাতায়)</div>
-            <div>${escapeHtml(d.partC)}</div>
-          </div>
+          ${renderPartBoxHtml(d.day, "A", "Part A · Book PDF", partA)}
+          ${renderPartBoxHtml(d.day, "B", "Part B · Playlist & Classes", partB)}
+          ${renderPartBoxHtml(d.day, "C", "Part C · Easy-English Practice", partC)}
         </div>
         <div class="day-foot">
-          ${d.resource?.url ? `<a class="inline-class-chip" href="${escapeHtml(d.resource.url)}" target="_blank" rel="noopener noreferrer">▶ ${escapeHtml(d.resource.label)} ↗</a>` : `<span></span>`}
+          <span class="muted small">সকল ৩টি অংশ (A, B, C) টিক দিলে দিনটি স্বয়ংক্রিয়ভাবে সম্পন্ন হবে।</span>
           <label class="check-row ${done ? "is-checked" : ""}" id="dayLabel_${d.day}" style="margin:0">
             <input type="checkbox" class="day-check" data-day="${d.day}" ${done ? "checked" : ""}>
             <span>${done ? "সম্পন্ন" : "দিনটি শেষ হলে টিক দিন"}</span>
@@ -1365,6 +1521,8 @@ document.addEventListener("DOMContentLoaded", () => {
         state = Object.assign(structuredClone(DEFAULT_STATE), parsed);
         if (typeof state.bookBookmarks !== "object" || state.bookBookmarks === null) state.bookBookmarks = {};
         if (typeof state.doneDays60 !== "object" || state.doneDays60 === null) state.doneDays60 = {};
+        if (typeof state.doneRoutineParts !== "object" || state.doneRoutineParts === null) state.doneRoutineParts = {};
+        if (![1, 2, 3].includes(Number(state.routinePace))) state.routinePace = 1;
         applyTheme();
         saveState();
         switchTab(state.activeTab || "overview");
@@ -1509,6 +1667,33 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const paceBtn = e.target.closest("[data-routine-pace]");
+    if (paceBtn) {
+      state.routinePace = Number(paceBtn.getAttribute("data-routine-pace")) || 1;
+      saveState();
+      renderRoutine();
+      return;
+    }
+
+    const chipCourseBtn = e.target.closest("[data-chip-course]");
+    if (chipCourseBtn) {
+      const code = chipCourseBtn.getAttribute("data-chip-course");
+      state.routineCourseFilter = state.routineCourseFilter === code ? "all" : code;
+      saveState();
+      renderRoutine();
+      return;
+    }
+
+    const deepBtn = e.target.closest("[data-deep-type]");
+    if (deepBtn) {
+      openDeepLink(
+        deepBtn.getAttribute("data-deep-type"),
+        deepBtn.getAttribute("data-deep-course"),
+        deepBtn.getAttribute("data-deep-id")
+      );
+      return;
+    }
+
     if (e.target.closest("#toggleRoutinePendingBtn")) {
       state.routineOnlyPending = !state.routineOnlyPending;
       saveState();
@@ -1641,14 +1826,52 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.id === "archiveYearSelect") {
       state.archiveYear = e.target.value;
       renderArchiveSubTab(document.getElementById("radarSubContent"), RADAR_DATA[state.selectedSubject]);
+    } else if (e.target.id === "routineStartDateInput") {
+      state.routineStartDate = e.target.value || "";
+      saveState();
+      renderRoutine();
     } else if (e.target.id === "routineCourseSelect") {
       state.routineCourseFilter = e.target.value;
       saveState();
       renderRoutine();
+    } else if (e.target.classList.contains("part-check")) {
+      const dayNum = Number(e.target.getAttribute("data-day"));
+      const partKey = e.target.getAttribute("data-part");
+      const k = `${dayNum}_${partKey}`;
+      if (e.target.checked) state.doneRoutineParts[k] = true;
+      else delete state.doneRoutineParts[k];
+      document.getElementById(`partBox_${dayNum}_${partKey}`)?.classList.toggle("is-part-done", e.target.checked);
+      const all3 = ["A", "B", "C"].every(p => state.doneRoutineParts[`${dayNum}_${p}`]);
+      if (all3) state.doneDays60[dayNum] = true;
+      else delete state.doneDays60[dayNum];
+      const dayCb = document.querySelector(`.day-check[data-day="${dayNum}"]`);
+      if (dayCb) dayCb.checked = all3;
+      document.getElementById(`dayCard_${dayNum}`)?.classList.toggle("is-done", all3);
+      const lbl = document.getElementById(`dayLabel_${dayNum}`);
+      if (lbl) {
+        lbl.classList.toggle("is-checked", all3);
+        const span = lbl.querySelector("span");
+        if (span) span.textContent = all3 ? "সম্পন্ন" : "দিনটি শেষ হলে টিক দিন";
+      }
+      saveState();
+      const firstPending = (ROUTINE_DATA.days || []).find(d => !state.doneDays60[d.day]) || null;
+      document.querySelectorAll(".day-card.is-today").forEach(el => el.classList.remove("is-today"));
+      if (firstPending) document.getElementById(`dayCard_${firstPending.day}`)?.classList.add("is-today");
+      updateRoutineBanner(firstPending);
     } else if (e.target.classList.contains("day-check")) {
       const dayNum = Number(e.target.getAttribute("data-day"));
-      if (e.target.checked) state.doneDays60[dayNum] = true;
-      else delete state.doneDays60[dayNum];
+      if (e.target.checked) {
+        state.doneDays60[dayNum] = true;
+        ["A", "B", "C"].forEach(p => { state.doneRoutineParts[`${dayNum}_${p}`] = true; });
+      } else {
+        delete state.doneDays60[dayNum];
+        ["A", "B", "C"].forEach(p => { delete state.doneRoutineParts[`${dayNum}_${p}`]; });
+      }
+      ["A", "B", "C"].forEach(p => {
+        document.getElementById(`partBox_${dayNum}_${p}`)?.classList.toggle("is-part-done", e.target.checked);
+        const pcb = document.querySelector(`.part-check[data-day="${dayNum}"][data-part="${p}"]`);
+        if (pcb) pcb.checked = e.target.checked;
+      });
       document.getElementById(`dayCard_${dayNum}`)?.classList.toggle("is-done", e.target.checked);
       const lbl = document.getElementById(`dayLabel_${dayNum}`);
       if (lbl) {

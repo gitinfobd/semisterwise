@@ -1,60 +1,27 @@
-# RU CSE 2·1 Exam Radar (v6.0)
+# RU CSE 2·1 Exam Radar (v7.0)
 
-**University of Rajshahi (Affiliated Colleges) — Department of Computer Science & Engineering**  
-**2nd Year, 1st Semester (3rd Semester / Part-II Odd) · Curriculum Session 2024–2025 (Exam 2026)**
+রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) **B.Sc. (Engg.) in CSE — 2nd Year 1st Semester (3rd Semester / Part-II Odd)**, অফিসিয়াল কারিকুলাম **২০২৪–২০২৫** (৯টি কোর্স · ১৯ ক্রেডিট · ৪৭৫ নম্বর) এর জন্য ফোকাসড এক্সাম প্রিপারেশন ওয়েব অ্যাপ।
 
-A focused, distraction-free exam preparation dashboard built directly from **actual deduplicated RU past question papers (2017–2025)** and the **official 2024–2025 RU CSE Curriculum**.
+## v7.0 মূল ফিচারসমূহ
+- **২০৮টি Easy-English Exam-Script উত্তর + বাংলা গাইড**:
+  - বিগত ৩–৪ বছরের **১৪৮টি** আসল প্রশ্নপত্রের সেটভিত্তিক সমাধান (`CSE2121`, `CSE2111`, `CSE2131`, `MATH2131`, `STAT2111`, `ACCO2111`)।
+  - **৬০টি** Top-10 সাজেশন প্রশ্নোত্তর।
+  - খাতায় সরাসরি লেখার জন্য **সহজ ও নির্ভুল ইংরেজি (Easy English)** উত্তর — আর প্রতিটি উত্তরের নিচে **বাংলায় কী · কেন · কীভাবে**, **মনে রাখার ট্রিক** এবং **ফুল মার্কস চেকলিস্ট**।
+- **ডাইনামিক ৬০ দিনের ফুল-সিলেবাস রুটিন (সকল ৯টি কোর্স)**:
+  - Phase 1–2-এ প্রতিদিন ফোকাসড ১টি বিষয় (অথবা থিওরি + পেয়ার্ড ল্যাব)।
+  - **Part A · Book PDF**: সরাসরি ভেরিফায়েড PDF বইয়ের নির্দিষ্ট অধ্যায়/পেজ লিংক (`#page=N`)।
+  - **Part B · Playlist & Classes**: বাস্তব YouTube প্লেলিস্টের আসল ক্লাস নম্বরসহ (`Class #X–#Y`) লিংক।
+  - **Part C · Practice**: ওয়ান-ক্লিক ডিপ-লিঙ্ক যা সরাসরি সংশ্লিষ্ট সমাধান কার্ড খুলে দেয়।
+  - **Start Date পিকার**, **Pace সিলেক্টর** (`60 দিন` / `30 দিন` / `20 দিন`), লাইভ ক্যালেন্ডার তারিখ, পার্ট A/B/C সাব-চেকবক্স ও কোর্সভিত্তিক অগ্রগতি চিপ।
+- **১৪টি ডাউনলোডযোগ্য অফলাইন A4 PDF** (`pdfs/`):
+  - ১টি মাস্টার Top-10 Answer Book PDF + ৬টি বিষয়ভিত্তিক Top-10 PDF
+  - ৬টি বিগত ৩–৪ বছরের পূর্ণ সমাধান PDF (১৪৮টি প্রশ্ন)
+  - ১টি প্রিন্টেবল ৬০ দিনের ডাইনামিক রুটিন PDF (বই ও ক্লাস লিংকসহ)
+- **PDF বুকমার্ক ট্র্যাকার**, **ল্যাব ফাইনাল গাইড (`CSE2122`, `CSE2112`, `CSE2142`)**, **১৯-ক্রেডিট SGPA ও Attendance ক্যালকুলেটর**, এবং **JSON ব্যাকআপ/ইমপোর্ট**।
 
----
-
-## What's New in v6.0
-
-1. **148 Solved Questions from Recent 3–4 Years (Subject-Wise & Set-Wise)**
-   - Complete exam-script-ready multi-part answers (`(a)`, `(b)`, `(c)`, `(d)`) for every single question of:
-     - `CSE2121` (2025, 2024, 2023, 2022 — **32 Qs**)
-     - `CSE2111` (2025, 2024, 2023, 2022 — **32 Qs**)
-     - `CSE2131` (2024, 2023, 2022 — **24 Qs**, *2025 absent from merged PDF*)
-     - `MATH2131` (2025, 2024, 2023 — **24 Qs**)
-     - `STAT2111` (2025, 2024, 2023 — **18 Qs**)
-     - `ACCO2111` (2025, 2024 [40m & 35m], 2023 — **18 Qs**)
-   - Each question carries a repetition- & recency-weighted **Star Rating (`★★★★★` down to `★★☆☆☆`)** and explicit `repeatBadge`.
-2. **Bangla Deep Intuition & Memory Tricks Under EVERY Answer (208 Total Guides)**
-   - Both all **148 past-paper solutions** and all **60 Top-10 predictions** include a dedicated Bangla study guide box:
-     - **কী · কেন · কীভাবে** (plain-Bangla concept & solving logic)
-     - **মনে রাখার ট্রিক** (catchy mnemonics, shortcuts & exam traps)
-     - **ফুল মার্কস চেকলিস্ট** (exact scoring items examiners check)
-3. **Complete 60-Day Full-Syllabus Day-by-Day Routine (`৬০ দিনের রুটিন` Tab)**
-   - Maps **100% of the official 2024–2025 curriculum** (all **9 courses**: 6 Theory + 3 Labs `CSE2122`, `CSE2112`, `CSE2142`) into 4 Phases & 60 structured days (`Part A: সকাল`, `Part B: বিকেল`, `Part C: রাত — খাতা প্র্যাকটিস`), with auto "আজকের টার্গেট" tracking, filters & verified class links.
-4. **14 Offline-Downloadable A4 PDFs (`pdfs/`)**
-   - `RU-CSE-2-1-Master-Answer-Book.pdf` (60 Top-10 Q&A + Bangla Guides + TOC)
-   - `RU-CSE-2-1-60-Day-Routine.pdf` (Printable 60-Day Full-Syllabus Checklist)
-   - 6 Subject-Wise **3–4 Year Past-Paper Full-Solved PDFs** (`<CODE>-Past-Papers-Solved.pdf`)
-   - 6 Subject-Wise **Top-10 Suggestion PDFs** (`<CODE>-Answer-Book.pdf`)
-5. **100% Live-Verified Bangla & Hindi YouTube Playlists + PDF Reading Bookmarks**
-   - Every single playlist and video URL checked live via YouTube `oEmbed`, plus persistent last-page `#page=N` bookmarking on every book card.
-
----
-
-## Official 9 Courses (19 Credits · 475 Marks)
-
-| Code | Course Title | Credits | Marks | Type | Solved Recent Sets |
-|---|---|---:|---:|---|---|
-| `CSE2121` | Data Structure | 3.0 | 75 | Theory | 2022–2025 (32 Qs) |
-| `CSE2111` | Digital System Design | 3.0 | 75 | Theory | 2022–2025 (32 Qs) |
-| `CSE2131` | Discrete Mathematics | 3.0 | 75 | Theory | 2022–2024 (24 Qs)* |
-| `MATH2131` | Differential Equations & Optimization | 3.0 | 75 | Theory | 2023–2025 (24 Qs) |
-| `STAT2111` | Theory of Statistics | 2.0 | 50 | Theory | 2023–2025 (18 Qs) |
-| `ACCO2111` | Industrial Management & Accountancy | 2.0 | 50 | Theory | 2023–2025 (18 Qs) |
-| `CSE2122` | Data Structure Lab | 1.0 | 25 | Lab | 2022 & 2024 Finals |
-| `CSE2112` | Digital System Design Lab | 1.0 | 25 | Lab | 2022 & 2024 Finals |
-| `CSE2142` | Writing Professional Code Lab | 1.0 | 25 | Lab | 2022 & 2024 Finals |
-
-*\*2025 `CSE2131` question paper was not present in the merged source PDF.*
-
-## Regenerate All 14 PDFs
-
+## PDF পুনরায় তৈরি করতে
 ```bash
 node scripts/build-pdfs.js
 ```
 
-> **Disclaimer:** Past-paper analysis helps prioritize high-yield topics; always understand core syllabus concepts alongside past-paper patterns.
+> দ্রষ্টব্য: মার্জড প্রশ্নপত্র PDF-এ `CSE2131`-এর ২০২৫ প্রশ্নপত্র ছিল না (২০২২–২০২৪ সেটভিত্তিক পূর্ণ সমাধান ও ২০১৭–২০২৪ বিশ্লেষণ যুক্ত করা হয়েছে)।

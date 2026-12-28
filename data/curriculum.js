@@ -23,31 +23,31 @@ const CURRICULUM_DATA = {
     {
       group: "master",
       code: "MASTER",
-      title: "মাস্টার Top-10 Answer Book (৬০ প্রশ্নোত্তর + বাংলা ট্রিক)",
-      subtitle: "সকল ৬ কোর্সের 5★/4★/3★ উত্তর, কী·কেন·কীভাবে ও মনে রাখার ট্রিকসহ A4 PDF",
+      title: "মাস্টার Top-10 Answer Book (৬০ প্রশ্নোত্তর · Easy English + বাংলা ট্রিক)",
+      subtitle: "খাতায় লেখার সহজ ইংরেজি উত্তর + নিচে বাংলায় কী·কেন·কীভাবে ও মনে রাখার ট্রিকসহ A4 PDF",
       url: "pdfs/RU-CSE-2-1-Master-Answer-Book.pdf"
     },
     {
       group: "master",
       code: "ROUTINE60",
-      title: "৬০ দিনের পূর্ণাঙ্গ সিলেবাস রুটিন (All 9 Courses)",
-      subtitle: "দিনভিত্তিক Part A/B/C স্টাডি প্ল্যান ও চেকবক্সসহ প্রিন্টেবল A4 PDF",
+      title: "৬০ দিনের ডাইনামিক সিলেবাস রুটিন (Books + Playlist Classes)",
+      subtitle: "প্রতিদিন বইয়ের PDF পেজ, আসল YouTube ক্লাস নম্বর ও প্র্যাকটিস প্রশ্নসহ প্রিন্টেবল A4 PDF",
       url: "pdfs/RU-CSE-2-1-60-Day-Routine.pdf"
     },
     // Group: past (3-4 Year Subject-Wise & Set-Wise Solved Papers — 148 Qs!)
-    { group: "past", code: "CSE2121", title: "CSE2121 — বিগত ৪ বছরের সমাধান (২০২২–২০২৫, ৩২ প্রশ্ন)", subtitle: "সেটভিত্তিক পূর্ণ উত্তর, স্টার রেটিং ও বাংলা ট্রিক", url: "pdfs/CSE2121-Past-Papers-Solved.pdf" },
-    { group: "past", code: "CSE2111", title: "CSE2111 — বিগত ৪ বছরের সমাধান (২০২২–২০২৫, ৩২ প্রশ্ন)", subtitle: "সেটভিত্তিক পূর্ণ উত্তর, স্টার রেটিং ও বাংলা ট্রিক", url: "pdfs/CSE2111-Past-Papers-Solved.pdf" },
-    { group: "past", code: "CSE2131", title: "CSE2131 — বিগত ৩ বছরের সমাধান (২০২২–২০২৪, ২৪ প্রশ্ন)", subtitle: "সেটভিত্তিক পূর্ণ উত্তর (২০২৫ PDF-এ ছিল না)", url: "pdfs/CSE2131-Past-Papers-Solved.pdf" },
-    { group: "past", code: "MATH2131", title: "MATH2131 — বিগত ৩ বছরের সমাধান (২০২৩–২০২৫, ২৪ প্রশ্ন)", subtitle: "ধাপে ধাপে সমাধান, স্টার রেটিং ও বাংলা ট্রিক", url: "pdfs/MATH2131-Past-Papers-Solved.pdf" },
-    { group: "past", code: "STAT2111", title: "STAT2111 — বিগত ৩ বছরের সমাধান (২০২৩–২০২৫, ১৮ প্রশ্ন)", subtitle: "প্রমাণ, অংক, স্টার রেটিং ও বাংলা ট্রিক", url: "pdfs/STAT2111-Past-Papers-Solved.pdf" },
-    { group: "past", code: "ACCO2111", title: "ACCO2111 — বিগত ৩ বছরের সমাধান (২০২৩–২০২৫, ১৮ প্রশ্ন)", subtitle: "জাবেদা, রেওয়ামিল, ক্যাশবুক, থিওরি ও বাংলা ট্রিক", url: "pdfs/ACCO2111-Past-Papers-Solved.pdf" },
+    { group: "past", code: "CSE2121", title: "CSE2121 — বিগত ৪ বছরের সমাধান (২০২২–২০২৫, ৩২ প্রশ্ন)", subtitle: "Easy English উত্তর + স্টার রেটিং ও বাংলা ট্রিক", url: "pdfs/CSE2121-Past-Papers-Solved.pdf" },
+    { group: "past", code: "CSE2111", title: "CSE2111 — বিগত ৪ বছরের সমাধান (২০২২–২০২৫, ৩২ প্রশ্ন)", subtitle: "Easy English উত্তর + স্টার রেটিং ও বাংলা ট্রিক", url: "pdfs/CSE2111-Past-Papers-Solved.pdf" },
+    { group: "past", code: "CSE2131", title: "CSE2131 — বিগত ৩ বছরের সমাধান (২০২২–২০২৪, ২৪ প্রশ্ন)", subtitle: "Easy English উত্তর (২০২৫ PDF-এ ছিল না)", url: "pdfs/CSE2131-Past-Papers-Solved.pdf" },
+    { group: "past", code: "MATH2131", title: "MATH2131 — বিগত ৩ বছরের সমাধান (২০২৩–২০২৫, ২৪ প্রশ্ন)", subtitle: "Easy English ধাপে ধাপে সমাধান ও বাংলা ট্রিক", url: "pdfs/MATH2131-Past-Papers-Solved.pdf" },
+    { group: "past", code: "STAT2111", title: "STAT2111 — বিগত ৩ বছরের সমাধান (২০২৩–২০২৫, ১৮ প্রশ্ন)", subtitle: "Easy English প্রমাণ, অংক ও বাংলা ট্রিক", url: "pdfs/STAT2111-Past-Papers-Solved.pdf" },
+    { group: "past", code: "ACCO2111", title: "ACCO2111 — বিগত ৩ বছরের সমাধান (২০২৩–২০২৫, ১৮ প্রশ্ন)", subtitle: "Easy English জাবেদা, রেওয়ামিল, ক্যাশবুক ও বাংলা ট্রিক", url: "pdfs/ACCO2111-Past-Papers-Solved.pdf" },
     // Group: top10
-    { group: "top10", code: "CSE2121", title: "CSE2121 — Top-10 সাজেশন Answer Book", subtitle: "১০টি প্রশ্নোত্তর (5★ রেটিং + বাংলা ট্রিক)", url: "pdfs/CSE2121-Answer-Book.pdf" },
-    { group: "top10", code: "CSE2111", title: "CSE2111 — Top-10 সাজেশন Answer Book", subtitle: "১০টি প্রশ্নোত্তর (5★ রেটিং + বাংলা ট্রিক)", url: "pdfs/CSE2111-Answer-Book.pdf" },
-    { group: "top10", code: "CSE2131", title: "CSE2131 — Top-10 সাজেশন Answer Book", subtitle: "১০টি প্রশ্নোত্তর (5★ রেটিং + বাংলা ট্রিক)", url: "pdfs/CSE2131-Answer-Book.pdf" },
-    { group: "top10", code: "MATH2131", title: "MATH2131 — Top-10 সাজেশন Answer Book", subtitle: "১০টি পূর্ণ সমাধানসহ (5★ + বাংলা ট্রিক)", url: "pdfs/MATH2131-Answer-Book.pdf" },
-    { group: "top10", code: "STAT2111", title: "STAT2111 — Top-10 সাজেশন Answer Book", subtitle: "১০টি প্রমাণ ও অংকসহ (5★ + বাংলা ট্রিক)", url: "pdfs/STAT2111-Answer-Book.pdf" },
-    { group: "top10", code: "ACCO2111", title: "ACCO2111 — Top-10 সাজেশন Answer Book", subtitle: "১০টি ছক ও থিওরি (5★ + বাংলা ট্রিক)", url: "pdfs/ACCO2111-Answer-Book.pdf" }
+    { group: "top10", code: "CSE2121", title: "CSE2121 — Top-10 সাজেশন Answer Book", subtitle: "১০টি Easy English উত্তর (5★ + বাংলা ট্রিক)", url: "pdfs/CSE2121-Answer-Book.pdf" },
+    { group: "top10", code: "CSE2111", title: "CSE2111 — Top-10 সাজেশন Answer Book", subtitle: "১০টি Easy English উত্তর (5★ + বাংলা ট্রিক)", url: "pdfs/CSE2111-Answer-Book.pdf" },
+    { group: "top10", code: "CSE2131", title: "CSE2131 — Top-10 সাজেশন Answer Book", subtitle: "১০টি Easy English উত্তর (5★ + বাংলা ট্রিক)", url: "pdfs/CSE2131-Answer-Book.pdf" },
+    { group: "top10", code: "MATH2131", title: "MATH2131 — Top-10 সাজেশন Answer Book", subtitle: "১০টি Easy English পূর্ণ সমাধান (5★ + বাংলা ট্রিক)", url: "pdfs/MATH2131-Answer-Book.pdf" },
+    { group: "top10", code: "STAT2111", title: "STAT2111 — Top-10 সাজেশন Answer Book", subtitle: "১০টি Easy English প্রমাণ ও অংক (5★ + বাংলা ট্রিক)", url: "pdfs/STAT2111-Answer-Book.pdf" },
+    { group: "top10", code: "ACCO2111", title: "ACCO2111 — Top-10 সাজেশন Answer Book", subtitle: "১০টি Easy English ছক ও থিওরি (5★ + বাংলা ট্রিক)", url: "pdfs/ACCO2111-Answer-Book.pdf" }
   ],
 
   examRules: [
@@ -188,8 +188,8 @@ const CURRICULUM_DATA = {
   removedClutterNotice: [
     "আগের ভুয়া কোর্স কোড CSE2114 সরিয়ে অফিসিয়াল CSE2142 বসানো হয়েছে।",
     "সিলেবাস ও প্রশ্নে না থাকা টপিক বাদ: Discrete Counting/Recurrence, Statistics CRLB/Neyman-Pearson/ANOVA, Math PDE/KKT, ACCO EOQ/Ratio।",
-    "v5.0 আপগ্রেড: ৬০টি প্রশ্নের খাতায় লেখার মতো পূর্ণাঙ্গ উত্তর (5★ রেটিংসহ) + ৭টি ডাউনলোডযোগ্য A4 Answer Book PDF যুক্ত করা হয়েছে।",
-    "প্রতিটি কোর্সের জন্য ভেরিফায়েড বাংলা ও হিন্দি YouTube পূর্ণাঙ্গ প্লেলিস্ট এবং PDF বইয়ের পৃষ্ঠা বুকমার্ক ট্র্যাকার যুক্ত হয়েছে।"
+    "v7.0 আপগ্রেড: ২০৮টি প্রশ্নের খাতায় লেখার মূল উত্তর সহজ ইংরেজিতে (Easy English) — আর নিচে বাংলায় কী·কেন·কীভাবে, মনে রাখার ট্রিক ও চেকলিস্ট।",
+    "ডাইনামিক ৬০ দিনের রুটিন: প্রতিদিন বইয়ের সরাসরি PDF পেজ, আসল YouTube প্লেলিস্ট ক্লাস নম্বর (#X–#Y), পার্ট A/B/C চেকবক্স, স্টার্ট ডেট ও ২০/৩০/৬০ দিনের পেস সিলেক্টর।"
   ],
 
   semesterRoadmap: [
@@ -399,16 +399,45 @@ const CURRICULUM_DATA = {
       books: [
         {
           id: "bk_ross",
-          isPdf: false,
-          title: "Shepley L. Ross — Differential Equations 3rd Ed (Internet Archive)",
-          type: "আর্কাইভ বই",
-          url: "https://archive.org/details/DifferentialEquations3rdEditionShepleyL.Ross",
-          pages: []
+          isPdf: true,
+          title: "Shepley L. Ross — Differential Equations 3rd Ed (Direct PDF)",
+          type: "PDF বই",
+          url: "https://archive.org/download/DifferentialEquations3rdEditionShepleyL.Ross/Differential%20equations%203rd%20edition%20Shepley%20L.Ross.pdf",
+          pages: [
+            { label: "Ch.1 Intro (#16)", p: 16 },
+            { label: "Ch.2 1st-Order (#38)", p: 38 },
+            { label: "Ch.4 Higher-Order (#120)", p: 120 },
+            { label: "Ch.6 Power Series (#238)", p: 238 }
+          ]
+        },
+        {
+          id: "bk_pauls_de_pdf",
+          isPdf: true,
+          title: "Paul's Online Math Notes — Differential Equations (Complete PDF)",
+          type: "PDF বই",
+          url: "https://tutorial.math.lamar.edu/pdf/DiffEQ.pdf",
+          pages: [
+            { label: "1st Order (#15)", p: 15 },
+            { label: "Exact ODE (#38)", p: 38 },
+            { label: "Higher Order (#90)", p: 90 },
+            { label: "Series Soln (#215)", p: 215 }
+          ]
+        },
+        {
+          id: "bk_pauls_calc_pdf",
+          isPdf: true,
+          title: "Paul's Online Math Notes — Multivariable Calculus (Complete PDF)",
+          type: "PDF বই",
+          url: "https://tutorial.math.lamar.edu/pdf/Calculus.pdf",
+          pages: [
+            { label: "Partials & Gradient (#740)", p: 740 },
+            { label: "Extrema & Lagrange (#795)", p: 795 }
+          ]
         },
         {
           id: "bk_pauls_de",
           isPdf: false,
-          title: "Paul's Online Math Notes — Complete Differential Equations",
+          title: "Paul's Online Math Notes — Differential Equations (Web)",
           type: "ফ্রি ওয়েব নোট",
           url: "https://tutorial.math.lamar.edu/Classes/DE/DE.aspx",
           pages: []
@@ -416,7 +445,7 @@ const CURRICULUM_DATA = {
         {
           id: "bk_pauls_c3",
           isPdf: false,
-          title: "Paul's Online Math Notes — Multivariable Calculus (Partials & Extrema)",
+          title: "Paul's Online Math Notes — Multivariable Calculus (Web)",
           type: "ফ্রি ওয়েব নোট",
           url: "https://tutorial.math.lamar.edu/Classes/CalcIII/CalcIII.aspx",
           pages: []
@@ -451,11 +480,27 @@ const CURRICULUM_DATA = {
       books: [
         {
           id: "bk_openstax_stat",
-          isPdf: false,
-          title: "OpenStax — Introductory Statistics 2e (ফ্রি অনলাইন ও PDF)",
-          type: "ফ্রি বই",
-          url: "https://openstax.org/details/books/introductory-statistics-2e",
-          pages: []
+          isPdf: true,
+          title: "OpenStax — Introductory Statistics (Direct Full PDF)",
+          type: "PDF বই",
+          url: "https://d3bxy9euw4e147.cloudfront.net/oscms-prodcms/media/documents/IntroductoryStatistics-OP_i6tAI7e.pdf",
+          pages: [
+            { label: "Ch.8 Estimation (#425)", p: 425 },
+            { label: "Ch.9 Hypothesis (#479)", p: 479 },
+            { label: "Ch.11 Chi-Square (#591)", p: 591 },
+            { label: "Ch.13 F-Dist (#693)", p: 693 }
+          ]
+        },
+        {
+          id: "bk_openintro_stat",
+          isPdf: true,
+          title: "OpenIntro Statistics 4th Ed — Tablet PDF",
+          type: "PDF বই",
+          url: "https://www.openintro.org/go/?id=os4_tablet&referrer=/book/os/index.php",
+          pages: [
+            { label: "Inference (#180)", p: 180 },
+            { label: "Chi-Square (#235)", p: 235 }
+          ]
         }
       ],
       playlists: [

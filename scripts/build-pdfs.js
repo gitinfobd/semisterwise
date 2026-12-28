@@ -147,7 +147,7 @@ function renderQuestionCard(pred, ans, guide) {
       <h3 class="q-prompt">${escapeHtml(pred.question)}</h3>
       <div class="q-meta-box"><strong>কেন আসবে:</strong> ${escapeHtml(pred.reason)}</div>
       <div class="q-answer">
-        <div class="ans-banner">খাতায় লেখার মতো পূর্ণাঙ্গ উত্তর</div>
+        <div class="ans-banner">Exam-Script Answer (Easy English — Ready for Full Marks)</div>
         ${secsHtml}
       </div>
       ${renderGuideBox(guide?.kiKenoKivabe, guide?.memorizeTrick, ans?.examTip)}
@@ -191,7 +191,7 @@ function buildPastPaperHtml(course, yearSets) {
           </div>
           <h3 class="q-prompt">${escapeHtml(q.question)}</h3>
           <div class="q-answer">
-            <div class="ans-banner">খাতায় লেখার ও ফুল মার্ক পাওয়ার মতো উত্তর</div>
+            <div class="ans-banner">Exam-Script Answer (Easy English — Ready for Full Marks)</div>
             ${partsHtml}
           </div>
           ${renderGuideBox(q.guide?.kiKenoKivabe, q.guide?.memorizeTrick, q.guide?.fullMarksTip)}
@@ -217,7 +217,7 @@ function buildPastPaperHtml(course, yearSets) {
         <span class="cb-meta">বিগত ৩–৪ বছরের পূর্ণ সমাধান · মোট ${totalQs}টি প্রশ্ন</span>
       </div>
       <h2 class="cb-title">${escapeHtml(course.title)} — সেটভিত্তিক সম্পূর্ণ প্রশ্নোত্তর</h2>
-      <p class="cb-note">রিপিটেশন অনুযায়ী 5★ রেটিং + প্রতিটি উত্তরের নিচে বাংলায় কী·কেন·কীভাবে, মনে রাখার ট্রিক ও ফুল মার্কস চেকলিস্ট।</p>
+      <p class="cb-note">খাতায় লেখার জন্য সহজ ইংরেজি (Easy English) উত্তর + নিচে বাংলায় কী·কেন·কীভাবে, মনে রাখার ট্রিক ও ফুল মার্কস চেকলিস্ট।</p>
     </header>
   `;
   return wrapHtmlDoc(`${course.code} Past Papers Solved — RU CSE 2·1 Exam Radar`, header + yearBlocks);
@@ -227,26 +227,34 @@ function buildRoutineHtml(routine) {
   const header = `
     <header class="course-banner">
       <div class="cb-top">
-        <span class="cb-code">RU CSE 2·1 · v6.0</span>
+        <span class="cb-code">RU CSE 2·1 · v7.0</span>
         <span class="cb-meta">৯টি কোর্স (৬ থিওরি + ৩ ল্যাব) · ১৯ ক্রেডিট · ৪৭৫ নম্বর</span>
       </div>
-      <h2 class="cb-title">৬০ দিনের পূর্ণাঙ্গ সিলেবাস ডে-বাই-ডে স্টাডি রুটিন</h2>
-      <p class="cb-note">Phase 1 (৫★ Core) → Phase 2 (৪★ ও ২০২৫ শিফট) → Phase 3 (বাকি সিলেবাস ও ল্যাব ফাইনাল) → Phase 4 (টাইমড মক ও রিভিশন)</p>
+      <h2 class="cb-title">৬০ দিনের ডাইনামিক সিলেবাস রুটিন (বই PDF + আসল ক্লাস নম্বরসহ)</h2>
+      <p class="cb-note">Phase 1 (৫★ Core — ১টি ফোকাসড বিষয়) → Phase 2 (৪★ High-Yield) → Phase 3 (বাকি সিলেবাস ও ল্যাব) → Phase 4 (টাইমড মক)</p>
     </header>
   `;
 
   const blocks = routine.phases.map((ph, idx) => {
     const days = routine.days.filter(d => d.phase === ph.id);
-    const rows = days.map(d => `
-      <tr>
-        <td style="white-space:nowrap"><strong>Day ${String(d.day).padStart(2, "0")}</strong><br><span class="muted">${escapeHtml(d.priority)} · ${escapeHtml(d.estHours)}</span></td>
-        <td><strong>${escapeHtml(d.title)}</strong><br><span class="muted">${escapeHtml(d.subjects.join(", "))}</span></td>
-        <td>${escapeHtml(d.partA)}</td>
-        <td>${escapeHtml(d.partB)}</td>
-        <td>${escapeHtml(d.partC)}</td>
-        <td style="text-align:center">☐</td>
-      </tr>
-    `).join("");
+    const rows = days.map(d => {
+      const pA = d.parts?.A || { task: d.partA || "" };
+      const pB = d.parts?.B || { task: d.partB || "", classes: [] };
+      const pC = d.parts?.C || { task: d.partC || "", practice: [] };
+      const bookLink = pA.book?.url ? `<div class="pdf-res"><a href="${escapeHtml(pA.book.url)}">📖 ${escapeHtml(pA.book.label)}</a></div>` : "";
+      const classLinks = (pB.classes || []).map(cl => `<div class="pdf-res"><a href="${escapeHtml(cl.url)}">▶ ${escapeHtml(cl.label)}${cl.lang ? ` [${escapeHtml(cl.lang)}]` : ""}</a></div>`).join("");
+      const pracTags = (pC.practice || []).map(pr => `<span class="pdf-tag">${escapeHtml(pr.label)}</span>`).join(" ");
+      return `
+        <tr>
+          <td style="white-space:nowrap"><strong>Day ${String(d.day).padStart(2, "0")}</strong><br><span class="muted">${escapeHtml(d.priority)} · ${escapeHtml(d.estHours)}</span><br><span class="muted">${escapeHtml((d.subjects || []).join(", "))}</span></td>
+          <td><strong>${escapeHtml(d.title)}</strong></td>
+          <td>${escapeHtml(pA.task)}${bookLink}</td>
+          <td>${escapeHtml(pB.task)}${classLinks}</td>
+          <td>${escapeHtml(pC.task)}${pracTags ? `<div class="pdf-res">${pracTags}</div>` : ""}</td>
+          <td style="text-align:center">☐</td>
+        </tr>
+      `;
+    }).join("");
 
     return `
       <section class="routine-phase ${idx > 0 ? "page-break" : ""}">
@@ -257,11 +265,11 @@ function buildRoutineHtml(routine) {
         <table class="ans-table routine-table">
           <thead>
             <tr>
-              <th>দিন / গুরুত্ব</th>
-              <th>টপিক ও কোর্স</th>
-              <th>Part A (সকাল)</th>
-              <th>Part B (বিকেল)</th>
-              <th>Part C (রাত · খাতা)</th>
+              <th>দিন / কোর্স</th>
+              <th>ফোকাসড টপিক</th>
+              <th>Part A · Book PDF</th>
+              <th>Part B · Playlist &amp; Classes</th>
+              <th>Part C · Practice (EN)</th>
               <th>✔</th>
             </tr>
           </thead>
@@ -271,7 +279,7 @@ function buildRoutineHtml(routine) {
     `;
   }).join("");
 
-  return wrapHtmlDoc("RU CSE 2·1 — 60-Day Full-Syllabus Study Routine", header + blocks);
+  return wrapHtmlDoc("RU CSE 2·1 — 60-Day Dynamic Study Routine (v7.0)", header + blocks);
 }
 
 function buildCourseBlock(course, rData, answers, guides, pageBreakBefore) {
@@ -450,8 +458,12 @@ function wrapHtmlDoc(title, bodyHtml) {
     .ans-table th, .ans-table td { border: 1px solid #cbd5e1; padding: 3px 4.5px; text-align: left; vertical-align: top; }
     .ans-table tr { break-inside: avoid; }
     .ans-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
-    .routine-table { font-size: 7.2pt; }
-    .muted { color: #64748b; font-size: 6.9pt; }
+    .routine-table { font-size: 6.7pt; }
+    .routine-table td { word-break: break-word; }
+    .pdf-res { margin-top: 2px; font-size: 6.3pt; line-height: 1.3; }
+    .pdf-res a { color: #0f766e; text-decoration: none; font-weight: 600; }
+    .pdf-tag { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; border-radius: 3px; padding: 0 3px; margin: 1px 1px 0 0; font-size: 6.1pt; font-weight: 600; }
+    .muted { color: #64748b; font-size: 6.6pt; }
     .sec-code {
       margin: 2px 0 0;
       padding: 5px 7px;
@@ -503,7 +515,7 @@ function wrapHtmlDoc(title, bodyHtml) {
 <body>
   ${bodyHtml}
   <div class="doc-footer">
-    RU CSE 2·1 Exam Radar (v6.0) · রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) · CSE Curriculum 2024–2025 · ৬০-দিনের রুটিন ও ১৪৮টি বিগত প্রশ্নের সমাধানসহ
+    RU CSE 2·1 Exam Radar (v7.0) · Easy-English Exam Answers + Bangla Intuition/Tricks · Dynamic 60-Day Routine (Books + Playlist Classes)
   </div>
 </body>
 </html>`;
@@ -557,9 +569,9 @@ function main() {
   `).join("");
   const masterCover = `
     <div class="cover">
-      <span class="cover-badge">RU CSE 2·1 EXAM RADAR · v6.0</span>
+      <span class="cover-badge">RU CSE 2·1 EXAM RADAR · v7.0</span>
       <h1>মাস্টার Top-10 Answer Book</h1>
-      <p class="cover-sub">রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) · ২য় বর্ষ ১ম সেমিস্টার · সেশন ২০২৪–২০২৫<br>৬০টি খাতায় লেখার মতো উত্তর + বাংলায় কী·কেন·কীভাবে ও মনে রাখার ট্রিক</p>
+      <p class="cover-sub">রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) · ২য় বর্ষ ১ম সেমিস্টার · সেশন ২০২৪–২০২৫<br>৬০টি সহজ ইংরেজি (Easy English) উত্তর + নিচে বাংলায় কী·কেন·কীভাবে ও মনে রাখার ট্রিক</p>
       <div class="legend">
         <span class="star-pill st-5">★★★★★ Must-Do</span>
         <span class="star-pill st-4">★★★★☆ High Chance</span>
@@ -573,7 +585,7 @@ function main() {
     </div>
   `;
   const masterPdf = path.join(PDF_DIR, "RU-CSE-2-1-Master-Answer-Book.pdf");
-  printHtmlToPdf(browser, wrapHtmlDoc("RU CSE 2·1 Master Answer Book (v6.0)", masterCover + masterBlocks.join("")), masterPdf);
+  printHtmlToPdf(browser, wrapHtmlDoc("RU CSE 2·1 Master Answer Book (v7.0)", masterCover + masterBlocks.join("")), masterPdf);
   console.log(`Generated: pdfs/RU-CSE-2-1-Master-Answer-Book.pdf (${Math.round(fs.statSync(masterPdf).size / 1024)} KB)`);
 
   // 2. 6 Subject-Wise 3-4 Year Past-Paper Full-Solved PDFs (148 Qs)

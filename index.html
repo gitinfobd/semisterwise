@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RU CSE 2·1 Exam Radar — ২য় বর্ষ ১ম সেমিস্টার প্রশ্ন বিশ্লেষণ ও প্রস্তুতি</title>
-  <meta name="description" content="রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) CSE ২য় বর্ষ ১ম সেমিস্টারের বিগত ৩–৪ বছরের ১৪৮টি প্রশ্নের পূর্ণাঙ্গ সমাধান, বাংলা ট্রিক, ৬০ দিনের ফুল সিলেবাস রুটিন, ১৪টি Answer PDF ও বাংলা/হিন্দি প্লেলিস্ট।">
-  <meta property="og:title" content="RU CSE 2·1 Exam Radar (v6.0)">
-  <meta property="og:description" content="১৪৮টি বিগত প্রশ্নের পূর্ণ সমাধান + বাংলায় কী·কেন·কীভাবে ও ট্রিক + ৬০ দিনের রুটিন + ১৪টি A4 PDF।">
+  <meta name="description" content="রাজশাহী বিশ্ববিদ্যালয় (অধিভুক্ত কলেজ) CSE ২য় বর্ষ ১ম সেমিস্টারের ২০৮টি প্রশ্নের সহজ ইংরেজি (Easy English) উত্তর + বাংলায় কী·কেন·কীভাবে ও ট্রিক, ডাইনামিক ৬০ দিনের রুটিন (বইয়ের PDF ও YouTube ক্লাস নম্বরসহ) এবং ১৪টি A4 PDF।">
+  <meta property="og:title" content="RU CSE 2·1 Exam Radar (v7.0)">
+  <meta property="og:description" content="২০৮টি Easy English উত্তর + বাংলা ট্রিক + ডাইনামিক ৬০ দিনের রুটিন (বই PDF ও প্লেলিস্ট ক্লাস নম্বরসহ) + ১৪টি A4 PDF।">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23ffffff' stroke-width='3' opacity='.35'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23ffffff' stroke-width='3' opacity='.65'/%3E%3Cpath d='M32 32L47 17' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6.0">
+  <link rel="stylesheet" href="style.css?v=7.0">
 </head>
 <body>
   <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
@@ -30,7 +30,7 @@
         </div>
         <div class="brand-text">
           <span class="brand-title">RU CSE 2·1 <span class="brand-accent">Exam Radar</span></span>
-          <span class="brand-sub">৩য় সেমিস্টার · ১৪৮টি বিগত প্রশ্নের সমাধান · বাংলা ট্রিক · ৬০ দিনের রুটিন · ১৪ PDF</span>
+          <span class="brand-sub">৩য় সেমিস্টার · ২০৮টি Easy English উত্তর · বাংলা ট্রিক · ডাইনামিক ৬০ দিনের রুটিন · ১৪ PDF</span>
         </div>
       </div>
 
@@ -181,6 +181,8 @@
           <div id="routineStatsBadge" class="stat-badge mono">0/60 দিন (0%)</div>
         </div>
         <div id="routineBannerBox" class="routine-banner"></div>
+        <div id="routineControlsBox" class="routine-controls"></div>
+        <div id="routineCourseChips" class="pill-row"></div>
         <div id="routineFiltersBox" class="filter-bar"></div>
       </div>
       <div id="routineGrid" class="routine-list"></div>
@@ -321,21 +323,21 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="data/curriculum.js?v=6.0"></script>
-  <script src="data/radar-part1.js?v=6.0"></script>
-  <script src="data/radar-part2.js?v=6.0"></script>
-  <script src="data/answers-cs1.js?v=6.0"></script>
-  <script src="data/answers-cs2.js?v=6.0"></script>
-  <script src="data/answers-stat-acco.js?v=6.0"></script>
-  <script src="data/top10-guides.js?v=6.0"></script>
-  <script src="data/papers-cse2121.js?v=6.0"></script>
-  <script src="data/papers-cse2111.js?v=6.0"></script>
-  <script src="data/papers-cse2131.js?v=6.0"></script>
-  <script src="data/papers-math2131.js?v=6.0"></script>
-  <script src="data/papers-stat2111.js?v=6.0"></script>
-  <script src="data/papers-acco2111.js?v=6.0"></script>
-  <script src="data/routine60.js?v=6.0"></script>
-  <script src="data/labs.js?v=6.0"></script>
-  <script src="app.js?v=6.0"></script>
+  <script src="data/curriculum.js?v=7.0"></script>
+  <script src="data/radar-part1.js?v=7.0"></script>
+  <script src="data/radar-part2.js?v=7.0"></script>
+  <script src="data/answers-cs1.js?v=7.0"></script>
+  <script src="data/answers-cs2.js?v=7.0"></script>
+  <script src="data/answers-stat-acco.js?v=7.0"></script>
+  <script src="data/top10-guides.js?v=7.0"></script>
+  <script src="data/papers-cse2121.js?v=7.0"></script>
+  <script src="data/papers-cse2111.js?v=7.0"></script>
+  <script src="data/papers-cse2131.js?v=7.0"></script>
+  <script src="data/papers-math2131.js?v=7.0"></script>
+  <script src="data/papers-stat2111.js?v=7.0"></script>
+  <script src="data/papers-acco2111.js?v=7.0"></script>
+  <script src="data/routine60.js?v=7.0"></script>
+  <script src="data/labs.js?v=7.0"></script>
+  <script src="app.js?v=7.0"></script>
 </body>
 </html>

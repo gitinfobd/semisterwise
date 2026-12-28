@@ -19,33 +19,33 @@ const PAPERS_CSE2121 = [
         parts: [
           {
             label: "(a)",
-            title: "Data Structure সংজ্ঞা ও গুরুত্ব",
-            body: "Data Structure (DS) হলো কম্পিউটারের মেমোরিতে ডেটাকে সুশৃঙ্খলভাবে সংরক্ষণ, সংগঠিত ও পরিচালনা করার একটি পদ্ধতি, যাতে দ্রুত ডেটা খোঁজা (search), যোগ (insert), মোছা (delete) ও আপডেট করা যায়।\nগুরুত্ব: (১) সময় বাঁচায় (কম Time Complexity, যেমন O(n) এর বদলে O(log n)), (২) মেমোরি অপচয় কমায়, (৩) বড় সমস্যাকে সহজ ও পুনঃব্যবহারযোগ্য (reusable) করে, (৪) অ্যালগরিদমকে কার্যকরভাবে বাস্তবায়ন করতে সাহায্য করে।"
+            title: "Definition and Importance of Data Structure",
+            body: "A Data Structure (DS) is a way of storing, organizing, and managing data in computer memory so that searching, inserting, deleting, and updating can be done efficiently.\nImportance: (1) Saves time (lower time complexity, e.g., O(log n) instead of O(n)). (2) Reduces memory waste. (3) Makes large problems simple and reusable. (4) Helps implement algorithms effectively."
           },
           {
             label: "(b)",
-            title: "Static বনাম Dynamic Data Structure",
-            body: "কম্পাইল-টাইমে মেমোরি নির্ধারিত থাকে নাকি রানটাইমে পরিবর্তিত হয় তার ভিত্তিতে DS দুই প্রকার:",
+            title: "Static vs Dynamic Data Structure",
+            body: "Based on whether memory size is fixed at compile-time or changes at runtime:",
             table: {
-              headers: ["বৈশিষ্ট্য", "Static DS", "Dynamic DS"],
+              headers: ["Feature", "Static DS", "Dynamic DS"],
               rows: [
-                ["সাইজ", "Compile-time-এ ফিক্সড (বদলানো যায় না)", "Runtime-এ বাড়ে বা কমে (malloc/free)"],
-                ["মেমোরি অবস্থান", "Contiguous (পাশাপাশি ঘর)", "Non-contiguous (পয়েন্টারে যুক্ত)"],
-                ["অ্যাক্সেস স্পিড", "দ্রুত (O(1) random access)", "তুলনামূলক ধীর (O(n) traversal)"],
-                ["উদাহরণ", "Array", "Linked List, Tree, Graph"]
+                ["Size", "Fixed at compile-time (cannot resize)", "Grows or shrinks at runtime (malloc/free)"],
+                ["Memory layout", "Contiguous (adjacent blocks)", "Non-contiguous (linked by pointers)"],
+                ["Access speed", "Fast (O(1) random access)", "Slower (O(n) traversal)"],
+                ["Example", "Array", "Linked List, Tree, Graph"]
               ]
             }
           },
           {
             label: "(c)",
-            title: "DS বনাম Abstract Data Type (ADT)",
-            body: "ADT বলে ‘কী অপারেশন হবে (WHAT)’, আর DS বলে ‘মেমোরিতে কীভাবে রাখা হবে (HOW)’।",
+            title: "DS vs Abstract Data Type (ADT)",
+            body: "An ADT defines WHAT operations are performed; a DS defines HOW data is stored and implemented in memory.",
             table: {
-              headers: ["মানদণ্ড", "ADT", "Data Structure"],
+              headers: ["Criterion", "ADT", "Data Structure"],
               rows: [
-                ["ফোকাস", "লজিক্যাল ব্যবহার (push, pop, enqueue)", "বাস্তব মেমোরি স্টোরেজ ও কোড"],
-                ["ভাষা-নির্ভরতা", "Language-independent", "Language ও memory-dependent"],
-                ["উদাহরণ", "Stack ADT, List ADT, Queue ADT", "Array Stack, Singly Linked List"]
+                ["Focus", "Logical behavior (push, pop, enqueue)", "Actual memory storage and code"],
+                ["Language dependence", "Language-independent", "Language- and memory-dependent"],
+                ["Example", "Stack ADT, List ADT, Queue ADT", "Array Stack, Singly Linked List"]
               ]
             }
           }
@@ -65,29 +65,29 @@ const PAPERS_CSE2121 = [
         parts: [
           {
             label: "(a)",
-            title: "Adjacency List বনাম Matrix",
-            body: "List-এর সুবিধা: (১) Sparse গ্রাফে স্পেস O(V+E) — বিশাল মেমোরি বাঁচে, (২) একটি নোডের সব প্রতিবেশী পেতে শুধু তার লিস্ট ঘুরলেই হয় O(deg(u)), (৩) নতুন ভার্টেক্স যোগ করা সহজ।\nকখন Matrix ভালো? (১) Dense Graph (E ≈ V²), (২) বারবার edge(u,v) আছে কিনা চেক করতে হলে (O(1)), (৩) Warshall/Floyd-Warshall বা ম্যাট্রিক্স পাওয়ার অ্যালগরিদমে।"
+            title: "Adjacency List vs Adjacency Matrix",
+            body: "Advantages of Adjacency List: (1) Saves huge memory on sparse graphs with O(V + E) space. (2) Finds all neighbors of vertex u in O(deg(u)) time. (3) Easy to add a new vertex.\nWhen Matrix is preferable: (1) Dense graphs (E ≈ V²). (2) Frequent edge(u, v) lookup in O(1) time. (3) Warshall / Floyd-Warshall or matrix-power algorithms."
           },
           {
             label: "(b)",
-            title: "10,000 Vertices ও 15,000 Edges মেমোরি হিসাব",
-            body: "ধরি ১টি int = 4 bytes এবং ১টি pointer = 4 bytes (32-bit; 64-bit হলে 8 bytes)।",
+            title: "Memory Analysis for 10,000 Vertices and 15,000 Edges",
+            body: "Assume 1 integer = 4 bytes and 1 pointer = 4 bytes (32-bit; on 64-bit, pointer = 8 bytes).",
             code: `Adjacency Matrix:
-  মোট ঘর = V² = 10,000 × 10,000 = 100,000,000 cells
-  মেমোরি = 10⁸ × 4 bytes = 400,000,000 bytes ≈ 381.5 MB (~400 MB)
-  (এর ৯৯.৯৭% ঘরই ০ — মারাত্মক অপচয়!)
+  Total cells = V^2 = 10,000 x 10,000 = 100,000,000 cells
+  Memory      = 10^8 x 4 bytes = 400,000,000 bytes ≈ 381.5 MB (~400 MB)
+  (About 99.97% of cells are 0 — massive waste!)
 
 Adjacency List (Undirected):
-  Head pointers = V × 4B = 10,000 × 4 = 40 KB
-  Edge nodes (2E = 30,000, প্রতিটি {vertex+next} = 8B) = 240 KB
-  মোট মেমোরি = 280 KB ≈ 0.28 MB (64-bit হলে ~560 KB)
+  Head pointers = V x 4 B = 10,000 x 4 = 40 KB
+  Edge nodes (2E = 30,000, each {vertex + next} = 8 B) = 240 KB
+  Total memory = 280 KB ≈ 0.28 MB (64-bit ≈ 560 KB)
 
-সিদ্ধান্ত: Adjacency List ~৭০০ থেকে ১৪০০ গুণ কম মেমোরি নেয় — তাই List উত্তম!`
+Conclusion: Adjacency List uses ~700 to 1,400x less memory — choose List.`
           },
           {
             label: "(c)",
             title: "Weighted Undirected Adjacency Matrix",
-            body: "Undirected হওয়ায় M[i][j] = M[j][i] (সিমেট্রিক ম্যাট্রিক্স):",
+            body: "Since the graph is undirected, M[i][j] = M[j][i] (symmetric matrix):",
             table: {
               headers: ["Vertex", "A", "B", "C", "D"],
               rows: [
@@ -114,44 +114,44 @@ Adjacency List (Undirected):
         parts: [
           {
             label: "(a)",
-            title: "৪ ধরনের Linked List-এর পার্থক্য",
-            body: "প্রতিটি নোডে ডেটা ও পরবর্তী/পূর্ববর্তী নোডের ঠিকানা (pointer) থাকে।",
+            title: "Comparison of 4 Types of Linked Lists",
+            body: "Each node stores data and pointer(s) to the next and/or previous node.",
             table: {
-              headers: ["বৈশিষ্ট্য", "Singly LL", "Doubly LL", "Circular Singly", "Circular Doubly"],
+              headers: ["Feature", "Singly LL", "Doubly LL", "Circular Singly", "Circular Doubly"],
               rows: [
-                ["পয়েন্টার", "১টি (next)", "২টি (prev, next)", "১টি (next)", "২টি (prev, next)"],
-                ["শেষ নোডের next", "NULL", "NULL", "head", "head"],
-                ["head-এর prev", "নেই", "NULL", "নেই", "tail"],
-                ["ট্রাভার্সাল", "শুধু সামনে", "সামনে ও পেছনে", "বৃত্তাকার (সামনে)", "বৃত্তাকার (উভয়)"],
-                ["উদাহরণ", "Stack/Queue", "Browser Back/Fwd", "Round-Robin CPU", "Playlist loop"]
+                ["Pointers", "1 (next)", "2 (prev, next)", "1 (next)", "2 (prev, next)"],
+                ["Last node's next", "NULL", "NULL", "head", "head"],
+                ["head's prev", "None", "NULL", "None", "tail"],
+                ["Traversal", "Forward only", "Forward & backward", "Circular (forward)", "Circular (both ways)"],
+                ["Example", "Stack / Queue", "Browser Back/Fwd", "Round-Robin CPU", "Playlist loop"]
               ]
             }
           },
           {
             label: "(b)",
-            title: "Linked List বনাম Array",
-            body: "সুবিধা: (১) ডাইনামিক সাইজ, (২) শুরু/মাঝে O(1) insert/delete (পয়েন্টার পেলে), (৩) মেমোরি আগে থেকে ফিক্স করতে হয় না।\nঅসুবিধা: (১) Random access নেই (O(n) লাগে), (২) অতিরিক্ত পয়েন্টার মেমোরি লাগে, (৩) Cache locality খারাপ।"
+            title: "Linked List vs Array",
+            body: "Advantages: (1) Dynamic size. (2) O(1) insert/delete at beginning or at a known pointer. (3) No need to fix size in advance.\nDisadvantages: (1) No random access (O(n) search). (2) Extra memory for pointers. (3) Poor cache locality."
           },
           {
             label: "(c)",
-            title: "Reverse Singly Linked List অ্যালগরিদম ও Dry Run",
-            body: "৩টি পয়েন্টার (prev, curr, nextNode) দিয়ে একটিমাত্র লুপে O(n) সময় ও O(1) অতিরিক্ত স্পেসে উল্টে দেওয়া যায়:",
+            title: "Reverse Singly Linked List Algorithm and Dry Run",
+            body: "Uses 3 pointers (prev, curr, nextNode) in one loop — Time: O(n), Extra Space: O(1).",
             code: `Algorithm REVERSE_SLL(head):
-  1. prev ← NULL,  curr ← head
-  2. While curr ≠ NULL do:
-       nextNode   ← curr.next      // পরের নোড হারানো যাবে না!
-       curr.next  ← prev           // তীর উল্টে দিন
-       prev       ← curr           // prev এক ধাপ এগোন
-       curr       ← nextNode       // curr এক ধাপ এগোন
-  3. head ← prev
+  1. prev = NULL,  curr = head
+  2. While curr != NULL do:
+       nextNode  = curr.next      // save the next node first
+       curr.next = prev           // reverse the pointer
+       prev      = curr           // advance prev
+       curr      = nextNode       // advance curr
+  3. head = prev
   4. Return head
 
-Dry Run (10→20→30→40→NULL):
-  Step 1: 10→NULL,        prev=10, curr=20
-  Step 2: 20→10→NULL,     prev=20, curr=30
-  Step 3: 30→20→10→NULL,  prev=30, curr=40
-  Step 4: 40→30→20→10→NULL, prev=40, curr=NULL
-  Output head = 40 (40→30→20→10→NULL)`
+Dry Run (10->20->30->40->NULL):
+  Step 1: 10->NULL,            prev=10, curr=20
+  Step 2: 20->10->NULL,        prev=20, curr=30
+  Step 3: 30->20->10->NULL,    prev=30, curr=40
+  Step 4: 40->30->20->10->NULL, prev=40, curr=NULL
+  Output: head = 40  (40->30->20->10->NULL)`
           }
         ],
         guide: {
@@ -169,23 +169,23 @@ Dry Run (10→20→30→40→NULL):
         parts: [
           {
             label: "(a)",
-            title: "Tree-এর মূল সংজ্ঞাসমূহ",
-            body: "• Tree: অ-রৈখিক (non-linear), চক্রবিহীন (acyclic) সংযুক্ত গ্রাফ যেখানে একটি root থাকে।\n• Root: সবচেয়ে ওপরের নোড (parent নেই)।\n• Leaf (External Node): যার কোনো child নেই (degree = 0)।\n• Parent / Child: ওপরের সংযুক্ত নোডটি Parent, সরাসরি নিচেরটি Child।\n• Degree of a node: একটি নোডের সরাসরি কতগুলো child আছে (Binary tree-তে সর্বোচ্চ ২)।"
+            title: "Core Definitions of a Tree",
+            body: "• Tree: a non-linear, acyclic connected graph with a designated root.\n• Root: the topmost node (has no parent).\n• Leaf (External Node): a node with no children (degree = 0).\n• Parent / Child: the connected node above is the parent; the node directly below is the child.\n• Degree of a node: number of direct children of a node (at most 2 in a binary tree)."
           },
           {
             label: "(b)",
-            title: "Binary Tree-এর Array Representation",
-            body: "1-indexed অ্যারে A[1..n]-এ Complete/nearly-complete Binary Tree রাখা সহজ (0-indexed হলে left=2i+1, right=2i+2):",
+            title: "Array Representation of a Binary Tree",
+            body: "A complete or nearly complete binary tree fits cleanly in a 1-indexed array A[1..n] (for 0-indexed: left = 2i + 1, right = 2i + 2):",
             code: `       A(1)          A = [ _, A, B, C, D, E, _, F ]
       /    \\
-   B(2)    C(3)      Parent(i)      = ⌊i / 2⌋
-   /  \\       \\      Left Child(i)  = 2 × i
- D(4) E(5)    F(7)   Right Child(i) = 2 × i + 1`
+   B(2)    C(3)      Parent(i)      = floor(i / 2)
+   /  \\       \\      Left Child(i)  = 2 * i
+ D(4) E(5)    F(7)   Right Child(i) = 2 * i + 1`
           },
           {
             label: "(c)",
-            title: "৩ ধরনের Depth-First Traversal (ওপরের ট্রির জন্য)",
-            body: "• Preorder (N → L → R): আগে Root, তারপর Left, তারপর Right ⇒ A, B, D, E, C, F।\n• Inorder (L → N → R): আগে Left, তারপর Root, তারপর Right ⇒ D, B, E, A, C, F।\n• Postorder (L → R → N): আগে Left, তারপর Right, শেষে Root ⇒ D, E, B, F, C, A।"
+            title: "Three Depth-First Traversals (for the Above Tree)",
+            body: "• Preorder (N → L → R): Root, then Left, then Right ⇒ **A, B, D, E, C, F**.\n• Inorder (L → N → R): Left, then Root, then Right ⇒ **D, B, E, A, C, F**.\n• Postorder (L → R → N): Left, then Right, then Root ⇒ **D, E, B, F, C, A**."
           }
         ],
         guide: {
@@ -203,8 +203,8 @@ Dry Run (10→20→30→40→NULL):
         parts: [
           {
             label: "(a)",
-            title: "C Code: নির্দিষ্ট Position থেকে নোড Delete",
-            body: "pos == 1 হলে head এগিয়ে নিয়ে free করুন; অন্যথায় pos-1 পর্যন্ত গিয়ে লিংক বাইপাস করুন:",
+            title: "C Code: Delete a Node at a Given Position",
+            body: "If pos == 1, move head forward and free the old node; otherwise walk to pos − 1 and bypass the target node:",
             code: `struct Node* deleteAtPos(struct Node *head, int pos) {
     if (head == NULL || pos < 1) return head;
     if (pos == 1) {
@@ -225,8 +225,8 @@ Dry Run (10→20→30→40→NULL):
           },
           {
             label: "(b)",
-            title: "C Code: Linked List থেকে Max ও Min নির্ণয়",
-            body: "খালি লিস্ট চেক করে head->data কে শুরুতে max এবং min ধরুন:",
+            title: "C Code: Find Maximum and Minimum in a Linked List",
+            body: "Check for an empty list, then initialize both max and min to head->data:",
             code: `void findMaxMin(struct Node *head) {
     if (head == NULL) { printf("Empty List\\n"); return; }
     int mx = head->data, mn = head->data;
@@ -239,8 +239,8 @@ Dry Run (10→20→30→40→NULL):
           },
           {
             label: "(c)",
-            title: "C Code: Even ও Odd উপাদান গণনা",
-            body: "প্রতিটি নোডের data % 2 == 0 চেক করে কাউন্টার বাড়ান:",
+            title: "C Code: Count Even and Odd Elements",
+            body: "Traverse the list and increment even if data % 2 == 0, otherwise increment odd:",
             code: `void countEvenOdd(struct Node *head) {
     int even = 0, odd = 0;
     for (struct Node *p = head; p != NULL; p = p->next) {
@@ -266,21 +266,21 @@ Dry Run (10→20→30→40→NULL):
         parts: [
           {
             label: "(a)",
-            title: "Recursion ও এর ২টি অপরিহার্য উপাদান",
-            body: "Recursion হলো এমন একটি প্রোগ্রামিং কৌশল যেখানে একটি ফাংশন সমস্যা সমাধানের জন্য নিজেকে নিজেই কল করে।\n২টি আবশ্যিক উপাদান:\n১) Base Case (Stopping Condition): যে শর্তে কল থামে (যেমন n ≤ 1 হলে return 1)। না থাকলে Stack Overflow হয়।\n২) Recursive Case: সমস্যাটিকে ছোট একই ধরনের সাব-প্রবলেমে ভেঙে নিজেকে কল করা (যেমন n × fact(n−1))।"
+            title: "Recursion and Its 2 Essential Components",
+            body: "Recursion is a programming technique in which a function calls itself to solve a problem.\nTwo essential components:\n1) Base Case (Stopping Condition): the condition that stops further calls (e.g., if n ≤ 1 return 1). Without it, Stack Overflow occurs.\n2) Recursive Case: reduces the problem into a smaller copy of itself and calls the function again (e.g., n × fact(n − 1))."
           },
           {
             label: "(b)",
-            title: "Printer Job ম্যানেজমেন্টে Queue কেন?",
-            body: "প্রিন্টার জব ম্যানেজ করতে Queue (FIFO — First-In, First-Out) ব্যবহৃত হয়। যে ব্যবহারকারী আগে প্রিন্ট কমান্ড পাঠান, তার ফাইলটি সবার আগে প্রিন্ট হয় (ন্যায্যতা/fairness বজায় থাকে)। নতুন জব Rear-এ enqueue হয় এবং প্রিন্ট শেষ হলে Front থেকে dequeue হয়।"
+            title: "Why Is a Queue Used for Printer Jobs?",
+            body: "A Queue (FIFO — First-In, First-Out) manages printer jobs so that the first job submitted is printed first (maintaining fairness). New jobs are enqueued at the rear and completed jobs are dequeued from the front."
           },
           {
             label: "(c)",
-            title: "Recursive Factorial C Function ও Trace",
-            body: "Time Complexity: O(n), Call-Stack Space: O(n)।",
+            title: "Recursive Factorial C Function and Trace",
+            body: "Time Complexity: O(n), Call-Stack Space: O(n).",
             code: `#include <stdio.h>
 long long factorial(int n) {
-    if (n <= 1) return 1;                 // Base Case
+    if (n <= 1) return 1;                   // Base Case
     return (long long)n * factorial(n - 1); // Recursive Case
 }
 // Trace: fact(4) = 4 * fact(3) = 4 * 3 * fact(2) = 4 * 3 * 2 * 1 = 24`
@@ -301,29 +301,29 @@ long long factorial(int n) {
         parts: [
           {
             label: "(a)",
-            title: "Heap / Priority Queue-এর ২টি বাস্তব ব্যবহার",
-            body: "১) OS CPU Job Scheduling: উচ্চ অগ্রাধিকারের (high priority) প্রসেস আগে চালাতে।\n২) Graph Algorithms: Dijkstra's Shortest Path ও Prim's MST-তে O(log V) সময়ে সবচেয়ে ছোট দূরত্বের নোড বের করতে।"
+            title: "Two Real-World Applications of Heap / Priority Queue",
+            body: "1) OS CPU Job Scheduling: executes the highest-priority process first.\n2) Graph Algorithms: Dijkstra's Shortest Path and Prim's MST extract the minimum-distance node in O(log V) time."
           },
           {
             label: "(b)",
             title: "Heap Sort Step-by-Step: [25, 17, 31, 13, 2, 8, 19]",
-            body: "সর্বদা আগে Build Max-Heap, তারপর root (সর্বোচ্চ) শেষের সাথে swap করে heapify(0):",
-            code: `Build Max-Heap (i = ⌊7/2⌋-1 = 2 down to 0):
-  i=2 (31>8,19) -> OK | i=1 (17>13,2) -> OK
-  i=0 (25<31)   -> swap(25,31) ==> [31, 17, 25, 13, 2, 8, 19]
+            body: "First build a Max-Heap, then repeatedly swap the root (max) with the last element and call heapify(0):",
+            code: `Build Max-Heap (i = floor(7/2) - 1 = 2 down to 0):
+  i=2 (31 > 8,19) -> OK | i=1 (17 > 13,2) -> OK
+  i=0 (25 < 31)   -> swap(25, 31) ==> [31, 17, 25, 13, 2, 8, 19]
 
-Sorting Steps (| এর ডানপাশ Sorted):
-  Pass 1: swap(31,19) & heapify(0) -> [25, 17, 19, 13, 2, 8 | 31]
-  Pass 2: swap(25,8)  & heapify(0) -> [19, 17, 8, 13, 2 | 25, 31]
-  Pass 3: swap(19,2)  & heapify(0) -> [17, 13, 8, 2 | 19, 25, 31]
-  Pass 4: swap(17,2)  & heapify(0) -> [13, 2, 8 | 17, 19, 25, 31]
-  Pass 5: swap(13,8)  & heapify(0) -> [8, 2 | 13, 17, 19, 25, 31]
-  Pass 6: swap(8,2)                -> [2, 8, 13, 17, 19, 25, 31] ✅`
+Sorting Steps (right of | is sorted):
+  Pass 1: swap(31, 19) & heapify(0) -> [25, 17, 19, 13, 2, 8 | 31]
+  Pass 2: swap(25, 8)  & heapify(0) -> [19, 17, 8, 13, 2 | 25, 31]
+  Pass 3: swap(19, 2)  & heapify(0) -> [17, 13, 8, 2 | 19, 25, 31]
+  Pass 4: swap(17, 2)  & heapify(0) -> [13, 2, 8 | 17, 19, 25, 31]
+  Pass 5: swap(13, 8)  & heapify(0) -> [8, 2 | 13, 17, 19, 25, 31]
+  Pass 6: swap(8, 2)                -> [2, 8, 13, 17, 19, 25, 31]`
           },
           {
             label: "(c)",
-            title: "Heapify অপারেশন",
-            body: "একটি নোড i যদি তার বাম (2i+1) বা ডান (2i+2) child থেকে ছোট হয় (Max-Heap-এ), তবে সবচেয়ে বড় child-এর সাথে swap করে নিচে নামাতে থাকাকেই Heapify বলে। এর সময় জটিলতা O(log n)।"
+            title: "Heapify Operation",
+            body: "In a Max-Heap, if node i is smaller than its left (2i + 1) or right (2i + 2) child, swap it with the larger child and repeat downward until the heap property holds. Time complexity: **O(log n)**."
           }
         ],
         guide: {
@@ -341,26 +341,26 @@ Sorting Steps (| এর ডানপাশ Sorted):
         parts: [
           {
             label: "(a)",
-            title: "Graph পরিভাষা",
-            body: "• Graph G=(V,E): Vertex (নোড) ও Edge (সংযোগ রেখা)-এর সংগ্রহ।\n• Vertex: গ্রাফের একক নোড। • Edge: দুটি vertex-এর সংযোগ।\n• Degree: একটি vertex-এর সাথে কয়টি edge যুক্ত (directed গ্রাফে in-degree ও out-degree)।\n• Path: এক vertex থেকে আরেক vertex-এ যাওয়ার পরপর সংযুক্ত vertex-এর ক্রম।"
+            title: "Graph Terminology",
+            body: "• Graph G = (V, E): a collection of vertices (nodes) and edges (links).\n• Vertex: a single node in a graph. • Edge: a connection between two vertices.\n• Degree: number of edges connected to a vertex (in-degree and out-degree for directed graphs).\n• Path: a sequence of adjacent vertices leading from one vertex to another."
           },
           {
             label: "(b)",
             title: "Adjacency Matrix Representation",
-            body: "|V| × |V| সাইজের 2D অ্যারে M; (i,j)-তে edge থাকলে M[i][j]=1 (বা weight), না থাকলে 0। Space = O(V²), edge চেক = O(1)।"
+            body: "A |V| × |V| 2D array M where M[i][j] = 1 (or weight) if an edge exists from i to j, and 0 otherwise. Space: O(V²), edge check: O(1)."
           },
           {
             label: "(c)",
-            title: "Graph Traversal ও BFS বনাম DFS পার্থক্য",
-            body: "গ্রাফের প্রতিটি নোড ঠিক একবার করে ভিজিট করার পদ্ধতিকে Traversal বলে।",
+            title: "Graph Traversal and BFS vs DFS",
+            body: "Graph traversal means visiting every reachable node exactly once.",
             table: {
-              headers: ["মানদণ্ড", "BFS", "DFS"],
+              headers: ["Criterion", "BFS", "DFS"],
               rows: [
-                ["ডেটা স্ট্রাকচার", "Queue (FIFO)", "Stack (LIFO) / Recursion"],
-                ["পদ্ধতি", "Level-by-level", "গভীরে গিয়ে backtrack"],
-                ["Shortest Path (Unweighted)", "নিশ্চিত দেয়", "দেয় না"],
-                ["Time Complexity", "O(V + E)", "O(V + E)"],
-                ["প্রধান ব্যবহার", "Shortest hop, Broadcast", "Cycle detect, Topological sort"]
+                ["Data structure", "Queue (FIFO)", "Stack (LIFO) / Recursion"],
+                ["Method", "Level-by-level", "Go deep, then backtrack"],
+                ["Shortest path (unweighted)", "Guaranteed", "Not guaranteed"],
+                ["Time complexity", "O(V + E)", "O(V + E)"],
+                ["Main uses", "Shortest hop, broadcast", "Cycle detection, topological sort"]
               ]
             }
           }
@@ -386,26 +386,26 @@ Sorting Steps (| এর ডানপাশ Sorted):
         repeatBadge: "রিপিট: ৭/৮ বছর (বেসিক কনসেপ্ট)",
         question: "(a) Define DS & necessity. (b) Linear vs nonlinear DS with examples. (c) How to traverse an array?",
         parts: [
-          { label: "(a)", title: "DS ও প্রয়োজনীয়তা", body: "ডেটাকে মেমোরিতে সুসংগঠিত রেখে দ্রুত অ্যাক্সেস ও প্রসেস করার গঠনই DS। এটি সময় (Time) ও মেমোরি (Space) দক্ষতা নিশ্চিত করে।" },
+          { label: "(a)", title: "Definition and Necessity of DS", body: "A data structure organizes data in memory for fast access and processing. It ensures time and space efficiency in programs." },
           {
             label: "(b)",
-            title: "Linear বনাম Non-Linear DS",
-            body: "ডেটাগুলো এক লাইনে সাজানো নাকি শাখা-প্রশাখায় সাজানো তার পার্থক্য:",
+            title: "Linear vs Non-Linear DS",
+            body: "Difference based on whether elements form a sequence or a hierarchy/network:",
             table: {
-              headers: ["বিষয়", "Linear DS", "Non-Linear DS"],
+              headers: ["Feature", "Linear DS", "Non-Linear DS"],
               rows: [
-                ["বিন্যাস", "Sequential (পরপর একটির পর একটি)", "Hierarchical / Network"],
-                ["ট্রাভার্সাল", "একটি পাসেই সব ডেটা পড়া যায়", "Multiple levels/paths লাগে"],
-                ["উদাহরণ", "Array, Linked List, Stack, Queue", "Tree, Graph, Heap"]
+                ["Arrangement", "Sequential (one after another)", "Hierarchical / Network"],
+                ["Traversal", "Single pass visits all items", "Requires multiple levels or paths"],
+                ["Example", "Array, Linked List, Stack, Queue", "Tree, Graph, Heap"]
               ]
             }
           },
           {
             label: "(c)",
-            title: "Array Traversal অ্যালগরিদম",
-            body: "Lower Bound (LB) থেকে Upper Bound (UB) পর্যন্ত প্রতিটি উপাদান ঠিক একবার প্রসেস করা:",
+            title: "Array Traversal Algorithm",
+            body: "Process every element from Lower Bound (LB) to Upper Bound (UB) exactly once:",
             code: `for (int i = 0; i < n; i++) {
-    process(A[i]);  // যেমন: printf("%d ", A[i]);
+    process(A[i]);  // e.g., printf("%d ", A[i]);
 } // Time: O(n), Space: O(1)`
           }
         ],
@@ -422,12 +422,12 @@ Sorting Steps (| এর ডানপাশ Sorted):
         repeatBadge: "রিপিট: ৮/৮ বছর (Linked List Core)",
         question: "(a) LL advantages & disadvantages. (b) Deleting mechanism in LL. (c) Sorted LL of 105 nodes with refs p(1st), q(36th), r(71st) — faster search start?",
         parts: [
-          { label: "(a)", title: "LL সুবিধা ও অসুবিধা", body: "সুবিধা: ডাইনামিক মেমোরি, দ্রুত Insert/Delete। অসুবিধা: Random access নেই, অতিরিক্ত pointer মেমোরি, Reverse traversal কঠিন (SLL-এ)।" },
-          { label: "(b)", title: "Deletion Mechanism (৩টি কেস)", body: "১) শুরুতে: temp=head; head=head->next; free(temp)। ২) মাঝে/শেষে: আগের নোড LOCP খুঁজে LOCP->next = LOC->next; free(LOC)। ৩) খালি লিস্ট: Underflow চেক (head==NULL)।" },
+          { label: "(a)", title: "LL Advantages and Disadvantages", body: "Advantages: dynamic memory, fast insert/delete. Disadvantages: no random access, extra pointer memory, hard reverse traversal (in SLL)." },
+          { label: "(b)", title: "Deletion Mechanism (3 Cases)", body: "1) Beginning: temp = head; head = head->next; free(temp). 2) Middle / End: find previous node LOCP, set LOCP->next = LOC->next; free(LOC). 3) Empty list: check underflow (head == NULL)." },
           {
             label: "(c)",
-            title: "১০৫-নোডের Sorted LL সার্চ অপটিমাইজেশন",
-            body: "পয়েন্টার ৩টি ৩৫টি করে সমান ব্লকে ভাগ করেছে: p→[1..35], q→[36..70], r→[71..105]।\nকৌশল: টার্গেট key-কে আগে q->data এবং r->data এর সাথে তুলনা করুন!\n• key < q->data হলে p থেকে শুরু (সর্বোচ্চ ৩৫ ধাপ)।\n• q->data ≤ key < r->data হলে q থেকে শুরু (সর্বোচ্চ ৩৫ ধাপ)।\n• key ≥ r->data হলে r থেকে শুরু (সর্বোচ্চ ৩৫ ধাপ)।\nফলাফল: Worst-case সার্চ ১০৫ থেকে কমে ৩৭ তুলনায় (২ + ৩৫) নেমে আসে — প্রায় ৩ গুণ দ্রুত!"
+            title: "Faster Search in a 105-Node Sorted LL",
+            body: "The three pointers split the list into equal blocks of 35 nodes: p → [1..35], q → [36..70], r → [71..105].\nStrategy: compare the target key with q->data and r->data first:\n• If key < q->data: start from p (at most 35 steps).\n• If q->data ≤ key < r->data: start from q (at most 35 steps).\n• If key ≥ r->data: start from r (at most 35 steps).\nResult: worst-case comparisons drop from 105 to **37 (2 + 35)** — about 3× faster."
           }
         ],
         guide: {
@@ -443,11 +443,11 @@ Sorting Steps (| এর ডানপাশ Sorted):
         repeatBadge: "রিপিট: ৮/৮ বছর (২০২৫-এ স্কিপ → ২০২৬ হট!)",
         question: "(a) Stack vs queue & implementation. (b) Infix→Postfix: A + (B - C * (D + E ↑ F) * G) * H. (c) push(), pop(), qinsert(), qdelete(). (d) Priority queue.",
         parts: [
-          { label: "(a)", title: "Stack বনাম Queue", body: "Stack হলো LIFO (এক প্রান্ত TOP); Queue হলো FIFO (দুই প্রান্ত FRONT ও REAR)। উভয়ই Array বা Linked List দিয়ে বাস্তবায়ন করা যায়।" },
+          { label: "(a)", title: "Stack vs Queue", body: "Stack is LIFO (one end: TOP). Queue is FIFO (two ends: FRONT and REAR). Both can be implemented using arrays or linked lists." },
           {
             label: "(b)",
             title: "Infix → Postfix Step-by-Step: A + (B - C * (D + E ↑ F) * G) * H",
-            body: "Precedence: ↑ (right-assoc) > * / > + −। চূড়ান্ত উত্তর: A B C D E F ↑ + * G * - H * +",
+            body: "Precedence: ↑ (right-assoc) > * / > + −. Final answer: **A B C D E F ↑ + * G * - H * +**",
             table: {
               headers: ["Symbol", "Stack", "Postfix"],
               rows: [
@@ -465,14 +465,14 @@ Sorting Steps (| এর ডানপাশ Sorted):
           },
           {
             label: "(c)",
-            title: "push, pop, qinsert, qdelete (Array-based)",
-            body: "Overflow ও Underflow চেক সবসময় সবার আগে:",
+            title: "push, pop, qinsert, qdelete (Array-Based)",
+            body: "Always check overflow and underflow first:",
             code: `void push(int x){ if(top==MAX-1) printf("Overflow"); else st[++top]=x; }
 int  pop(){ return (top==-1) ? -1 : st[top--]; }
 void qinsert(int x){ if(rear==MAX-1) printf("Overflow"); else { if(front==-1) front=0; q[++rear]=x; } }
 int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
           },
-          { label: "(d)", title: "Priority Queue", body: "এমন বিশেষ Queue যেখানে প্রতিটি উপাদানের একটি priority থাকে — FIFO নয়, সর্বোচ্চ priority-র উপাদান আগে সার্ভ হয়। সমান priority হলে FIFO।" }
+          { label: "(d)", title: "Priority Queue", body: "A special queue where every item has a priority. The highest-priority item is served first (not strictly FIFO). Equal-priority items follow FIFO order." }
         ],
         guide: {
           kiKenoKivabe: "কী: Stack (LIFO) ব্যবহার করে ব্র্যাকেটযুক্ত এক্সপ্রেশন Postfix করা। কেন: কম্পিউটার ব্র্যাকেট ছাড়াই সহজে হিসাব করতে পারে। কীভাবে: আগে E↑F, তারপর D+..., তারপর C*...*G, তারপর B-..., তারপর *H, শেষে A+...।" ,
@@ -487,13 +487,13 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৭/৮ বছর (২০২৫-এ স্কিপ → ২০২৬ হট!)",
         question: "(a) Hash functions with examples. (b) Insert 12,18,13,2,3,23,5,15 into table len 10, h(k)=k mod 10 + 3 probing. (c) True/false statements for x mod 10.",
         parts: [
-          { label: "(a)", title: "প্রধান Hash Functions", body: "১) Division Method: h(k) = k mod m (m প্রাইম হলে ভালো)। ২) Mid-Square: k² এর মাঝের ডিজিট। ৩) Folding: k কে সমান অংশে ভাগ করে যোগ। ৪) Multiplication: ⌊m(kA mod 1)⌋।" },
+          { label: "(a)", title: "Main Hash Functions", body: "1) Division Method: h(k) = k mod m (best when m is prime). 2) Mid-Square: middle digits of k². 3) Folding: split k into equal parts and add them. 4) Multiplication: ⌊m(kA mod 1)⌋." },
           {
             label: "(b)",
-            title: "Plus-3 Probing (m=10): hᵢ(k) = (k mod 10 + 3i) mod 10",
-            body: "Keys: 12, 18, 13, 2, 3, 23, 5, 15। (যেহেতু gcd(3,10)=1, সব স্লট ভিজিট হয়):",
+            title: "Plus-3 Probing (m = 10): hᵢ(k) = (k mod 10 + 3i) mod 10",
+            body: "Keys: 12, 18, 13, 2, 3, 23, 5, 15. Since gcd(3, 10) = 1, every slot is visited. Final table: **[null, 5, 12, 13, 15, 2, 3, null, 18, 23]**.",
             table: {
-              headers: ["Key", "k % 10", "Probes (i=0,1,2...)", "চূড়ান্ত Slot"],
+              headers: ["Key", "k % 10", "Probes (i = 0, 1, 2...)", "Final Slot"],
               rows: [
                 ["12", "2", "2", "2"],
                 ["18", "8", "8", "8"],
@@ -506,7 +506,7 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
               ]
             }
           },
-          { label: "(c)", title: "True/False যাচাই (Linear probing x mod 10)", body: "Linear probing-এ: 12→2, 18→8, 13→3, 2→4, 3→5, 23→6, 5→7, 15→9। (সুতরাং 97 বা 5 ইত্যাদি নিয়ে প্রশ্নের স্টেটমেন্ট ওই স্লট অনুযায়ী True/False লিখবেন)।" }
+          { label: "(c)", title: "True/False Verification (Linear Probing x mod 10)", body: "With linear probing: 12 → 2, 18 → 8, 13 → 3, 2 → 4, 3 → 5, 23 → 6, 5 → 7, 15 → 9. Mark each given statement True or False using these final slots." }
         ],
         guide: {
           kiKenoKivabe: "কী: ফাংশন দিয়ে সরাসরি অ্যারের ইন্ডেক্সে ডেটা রাখা (Hashing)। কেন: O(1) সময়ে খোঁজার জন্য। কীভাবে: সংঘর্ষ (Collision) হলে প্রতিবার +3 যোগ করে mod 10 করুন।",
@@ -521,10 +521,10 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৮/৮ বছর (Tree Depth প্রতিবার আসে)",
         question: "(a) BST. (b) Array rep of BT. (c) Depth of tree with 1137 nodes. (d) Simulate preorder traversal (figure).",
         parts: [
-          { label: "(a)", title: "Binary Search Tree (BST)", body: "এমন Binary Tree যেখানে প্রতি নোডের বাম সাবট্রির সব মান < নোড < ডান সাবট্রির সব মান। Search average: O(log n), Inorder সর্বদা Sorted।" },
-          { label: "(b)", title: "Array Representation", body: "1-indexed: left = 2i, right = 2i+1, parent = ⌊i/2⌋। অনুপস্থিত নোডের ঘরে NULL/empty থাকে।" },
-          { label: "(c)", title: "1137 নোডের Complete Binary Tree-এর Depth", body: "সূত্র: Depth = ⌊log₂ n⌋ + 1। এখানে 2¹⁰ = 1024 ≤ 1137 < 2048 = 2¹¹।\nসুতরাং ⌊log₂ 1137⌋ = 10 ⇒ Depth = 10 + 1 = 11 (root level 1 ধরলে; 0 ধরলে 10)।" },
-          { label: "(d)", title: "Preorder Simulation (মডেল চিত্র ধরে স্ট্যান্ডার্ড পদ্ধতি)", body: "Stack দিয়ে Iterative Preorder: root push → pop করে প্রিন্ট → আগে Right push, তারপর Left push (যাতে Left আগে pop হয়!)। যেমন root=A, left=B(D,E), right=C(F) ⇒ A, B, D, E, C, F।" }
+          { label: "(a)", title: "Binary Search Tree (BST)", body: "A binary tree where every node satisfies: left subtree values < node < right subtree values. Average search: O(log n). Inorder traversal is always sorted." },
+          { label: "(b)", title: "Array Representation", body: "1-indexed: left = 2i, right = 2i + 1, parent = ⌊i / 2⌋. Missing nodes remain NULL / empty." },
+          { label: "(c)", title: "Depth of a Complete Binary Tree with 1137 Nodes", body: "Formula: Depth = ⌊log₂ n⌋ + 1. Since 2¹⁰ = 1024 ≤ 1137 < 2048 = 2¹¹, ⌊log₂ 1137⌋ = 10 ⇒ **Depth = 11** (root level = 1; or 10 if root level = 0)." },
+          { label: "(d)", title: "Preorder Simulation (Iterative Method Using a Stack)", body: "Push root → pop and print → push Right child first, then Left child (so Left pops first). Example: root = A, left = B(D, E), right = C(F) ⇒ **A, B, D, E, C, F**." }
         ],
         guide: {
           kiKenoKivabe: "কী: BST-র নিয়ম ও Complete Tree-র গভীরতা সূত্র। কেন: ব্যালান্সড ট্রিতে কতগুলো তুলনা লাগবে তা Depth থেকেই জানা যায়। কীভাবে: n এর চেয়ে ছোট বা সমান ২-এর ঘাত খুঁজে +১ করুন।",
@@ -539,18 +539,18 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৫/৮ বছর (Huffman/Threaded অল্টারনেট)",
         question: "(a) Huffman coding tree. (b) Two-way threaded binary tree. (c) BT vs threaded BT.",
         parts: [
-          { label: "(a)", title: "Huffman Coding", body: "Greedy ডেটা কমপ্রেশন অ্যালগরিদম যা বেশি ব্যবহৃত অক্ষরে ছোট কোড এবং কম ব্যবহৃত অক্ষরে বড় কোড দেয় (Prefix-free)। ধাপ: Min-heap/list-এ ফ্রিকোয়েন্সি সাজিয়ে প্রতিবার সবচেয়ে ছোট ২টি যোগ করে নতুন parent বানান (বাম=0, ডান=1)।" },
-          { label: "(b)", title: "Two-Way Threaded Binary Tree", body: "সাধারণ Binary Tree-এর n+1টি NULL পয়েন্টার অপচয় না করে খালি left পয়েন্টারে Inorder Predecessor এবং খালি right পয়েন্টারে Inorder Successor রাখা হয়। পার্থক্য বোঝাতে lthread/rthread (0=thread, 1=child) ফ্ল্যাগ থাকে।" },
+          { label: "(a)", title: "Huffman Coding", body: "A greedy compression algorithm that gives shorter codes to frequent characters and longer codes to rare ones (prefix-free). Steps: sort frequencies, repeatedly merge the two smallest nodes into a new parent (left = 0, right = 1)." },
+          { label: "(b)", title: "Two-Way Threaded Binary Tree", body: "Instead of wasting the n + 1 NULL pointers in a binary tree, an empty left pointer stores the inorder predecessor and an empty right pointer stores the inorder successor. Flags (lthread / rthread: 0 = thread, 1 = child) tell them apart." },
           {
             label: "(c)",
-            title: "Binary Tree বনাম Threaded BT",
-            body: "তুলনামূলক টেবিল:",
+            title: "Binary Tree vs Threaded Binary Tree",
+            body: "Comparison table:",
             table: {
-              headers: ["বৈশিষ্ট্য", "Standard BT", "Threaded BT"],
+              headers: ["Feature", "Standard BT", "Threaded BT"],
               rows: [
-                ["NULL পয়েন্টার", "n+1টি খালি (অপচয়)", "পুনঃব্যবহৃত (Thread)"],
-                ["Inorder Traversal", "Recursion / Stack লাগে", "Stack ছাড়াই O(1) স্পেসে হয়"],
-                ["Insert / Delete", "সহজ", "জটিল (Thread আপডেট করতে হয়)"]
+                ["NULL pointers", "n + 1 empty (wasted)", "Reused as threads"],
+                ["Inorder traversal", "Needs recursion or stack", "No stack needed; O(1) space"],
+                ["Insert / Delete", "Simple", "Complex (must update threads)"]
               ]
             }
           }
@@ -568,23 +568,23 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৬/৮ বছর (২০২২–২০২৫ টানা ৪ বছর!)",
         question: "(a) Heap & advantages. (b) Maxheap: 67, 29, 90, 48, 12, 34, 90, 9, 12. (c) Recursion. (d) Pointer array saving memory for 2D array.",
         parts: [
-          { label: "(a)", title: "Heap ও সুবিধা", body: "Complete Binary Tree যেখানে প্রতিটি parent ≥ child (Max-Heap)। সুবিধা: O(1) max lookup, O(log n) insert/delete, O(n log n) in-place Heap Sort।" },
+          { label: "(a)", title: "Heap and Its Advantages", body: "A complete binary tree where every parent ≥ its children (Max-Heap). Advantages: O(1) max lookup, O(log n) insert/delete, O(n log n) in-place Heap Sort." },
           {
             label: "(b)",
             title: "Insertion-by-Insertion Max-Heap: 67, 29, 90, 48, 12, 34, 90, 9, 12",
-            body: "শেষে বসিয়ে parent-এর চেয়ে বড় হলে ওপরে swap (sift-up):",
+            body: "Insert at the end and swap upward while larger than the parent (sift-up):",
             code: `1. [67]
 2. [67, 29]
-3. [67, 29, 90] -> swap(90,67) -> [90, 29, 67]
-4. [90, 29, 67, 48] -> swap(48,29) -> [90, 48, 67, 29]
-5. [90, 48, 67, 29, 12] (12 < 48 OK)
-6. [90, 48, 67, 29, 12, 34] (34 < 67 OK)
-7. [90, 48, 67, 29, 12, 34, 90] -> swap(90,67) -> [90, 48, 90, 29, 12, 34, 67]
-8. [90, 48, 90, 29, 12, 34, 67, 9] (9 < 29 OK)
-9. [90, 48, 90, 29, 12, 34, 67, 9, 12] (12 < 29 OK) ✅`
+3. [67, 29, 90] -> swap(90, 67) -> [90, 29, 67]
+4. [90, 29, 67, 48] -> swap(48, 29) -> [90, 48, 67, 29]
+5. [90, 48, 67, 29, 12] (12 < 48, OK)
+6. [90, 48, 67, 29, 12, 34] (34 < 67, OK)
+7. [90, 48, 67, 29, 12, 34, 90] -> swap(90, 67) -> [90, 48, 90, 29, 12, 34, 67]
+8. [90, 48, 90, 29, 12, 34, 67, 9] (9 < 29, OK)
+9. [90, 48, 90, 29, 12, 34, 67, 9, 12] (12 < 29, OK)`
           },
-          { label: "(c)", title: "Recursion", body: "ফাংশন নিজেকে কল করা; Base case + Recursive case আবশ্যিক।" },
-          { label: "(d)", title: "Pointer Array (Jagged Array) দিয়ে মেমোরি সাশ্রয়", body: "একটি 2D string/data টেবিলে সারিগুলোর দৈর্ঘ্য অসমান হলে rectangular array-তে সর্বোচ্চ কলামের সমান ফাঁকা জায়গা নষ্ট হয়। Array of Pointers (`char *names[]`) ব্যবহার করলে প্রতিটি সারি শুধু তার প্রয়োজনীয় সাইজের মেমোরি নেয় — প্রচুর RAM বাঁচে!" }
+          { label: "(c)", title: "Recursion", body: "A function calling itself. Must include a base case and a recursive case." },
+          { label: "(d)", title: "Saving Memory with a Pointer Array (Jagged Array)", body: "When rows of a 2D table or string list have unequal lengths, a rectangular array wastes space equal to the longest row. An array of pointers (char *names[]) allocates only the exact bytes needed for each row, saving significant RAM." }
         ],
         guide: {
           kiKenoKivabe: "কী: একেক করে Max-Heap তৈরি + Jagged Pointer Array। কেন: নামের লিস্টে 'Ali'(4B) আর 'Mohammad'(9B) একই 50B ঘরে রাখা অপচয়। কীভাবে: Heap insert-এ প্রতিটি সংখ্যার পরেই parent ⌊i/2⌋ চেক করুন।",
@@ -599,9 +599,9 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৮/৮ বছর (Graph + Path Matrix)",
         question: "(a) Strongly connected, directed & weighted graph. (b) Find A², A³, A⁴, B₄ & path matrix; strongly connected? (c) Reachable nodes from C using DFS (adjacency list table).",
         parts: [
-          { label: "(a)", title: "Graph সংজ্ঞা", body: "• Directed Graph (Digraph): এজগুলোর নির্দিষ্ট দিক থাকে (u→v)। • Weighted Graph: প্রতি এজের একটি খরচ/মান থাকে। • Strongly Connected: প্রতিটি u,v জোড়ার জন্য u→v এবং v→u উভয় দিকেই directed path থাকে।" },
-          { label: "(b)", title: "B₄ ও Path Matrix P নিয়ম (মডেল চিত্র ধরে পদ্ধতি)", body: "m=4 হলে: B₄ = A + A² + A³ + A⁴ (সাধারণ ম্যাট্রিক্স গুণ)। যেখানে Aᵏ[i][j] = i থেকে j-তে ঠিক k-দৈর্ঘ্যের পথ সংখ্যা। Path Matrix P[i][j] = 1 যদি B₄[i][j] > 0, নাহলে 0। P-এর সবগুলো ঘর 1 হলেই গ্রাফটি Strongly Connected!" },
-          { label: "(c)", title: "DFS Reachability Trace পদ্ধতি", body: "শুরুতে Stack=[C], STATUS[C]=2। pop করে প্রিন্ট করুন (STATUS=3) এবং তার সব unvisited (STATUS=1) প্রতিবেশী push করুন (STATUS=2)। Stack খালি হলে যা যা প্রিন্ট হয়েছে সেগুলোই C থেকে reachable nodes।" }
+          { label: "(a)", title: "Graph Definitions", body: "• Directed Graph (Digraph): edges have a direction (u → v).\n• Weighted Graph: each edge has a cost or weight.\n• Strongly Connected: for every pair (u, v), there is a directed path from u to v and from v to u." },
+          { label: "(b)", title: "B₄ and Path Matrix P Rule (Standard Method)", body: "For m = 4: B₄ = A + A² + A³ + A⁴ (using normal matrix multiplication), where Aᵏ[i][j] counts paths of exact length k from i to j. Set P[i][j] = 1 if B₄[i][j] > 0, else 0. If every entry of P is 1, the graph is **strongly connected**." },
+          { label: "(c)", title: "DFS Reachability Trace Method", body: "Start with Stack = [C], STATUS[C] = 2. Pop a node, print it (STATUS = 3), and push all unvisited neighbors (STATUS = 1 → 2). When the stack becomes empty, all printed nodes are reachable from C." }
         ],
         guide: {
           kiKenoKivabe: "কী: Aᵏ মানে k-ধাপের পথ, আর সব যোগ করে Bₘ নিলে সব পথ পাওয়া যায়। কেন: কোনো ঘর ০ থাকলে এক নোড থেকে আরেক নোডে যাওয়ার রাস্তাই নেই। কীভাবে: B₄-এর অ-শূন্য ঘর = 1 বসালেই Path Matrix P।",
@@ -624,9 +624,9 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৭/৮ বছর (২০২৫-এ স্কিপ)",
         question: "(a) Linear array & number of elements. (b) Binary search simulation on 11..143 searching 120. (c) 2D array in memory.",
         parts: [
-          { label: "(a)", title: "Linear Array ও দৈর্ঘ্য", body: "একই টাইপের ডেটার ক্রমিক (contiguous) সংগ্রহ। উপাদান সংখ্যা: Length = UB − LB + 1।" },
-          { label: "(b)", title: "Binary Search (120 খোঁজা — O(log n))", body: "Sorted অ্যারেতে Beg=1, End=n, Mid=⌊(Beg+End)/2⌋। A[Mid]<120 হলে Beg=Mid+1; A[Mid]>120 হলে End=Mid−1; Beg>End হলে Not Found (120 না থাকলে ঠিক সেটাই রিপোর্ট করুন)।" },
-          { label: "(c)", title: "2D Array Address সূত্র", body: "A[LB₁:UB₁, LB₂:UB₂]:\n• Row-Major: LOC(A[i,j]) = Base + w [ n₂(i − LB₁) + (j − LB₂) ]\n• Column-Major: LOC(A[i,j]) = Base + w [ n₁(j − LB₂) + (i − LB₁) ]।" }
+          { label: "(a)", title: "Linear Array and Number of Elements", body: "A contiguous collection of same-type data items. Number of elements: **Length = UB − LB + 1**." },
+          { label: "(b)", title: "Binary Search (Target = 120, O(log n))", body: "In a sorted array, set Beg = 1, End = n, Mid = ⌊(Beg + End) / 2⌋. If A[Mid] < 120, set Beg = Mid + 1; if A[Mid] > 120, set End = Mid − 1. If Beg > End, report Not Found." },
+          { label: "(c)", title: "2D Array Address Formulas", body: "For A[LB₁:UB₁, LB₂:UB₂]:\n• Row-Major: LOC(A[i, j]) = Base + w [ n₂(i − LB₁) + (j − LB₂) ]\n• Column-Major: LOC(A[i, j]) = Base + w [ n₁(j − LB₂) + (i − LB₁) ]" }
         ],
         guide: {
           kiKenoKivabe: "কী: অর্ধেক অর্ধেক করে খোঁজা ও 2D গ্রিডকে 1D RAM-এ বসানো। কেন: RAM লিনিয়ার, তাই সূত্র দিয়ে ঠিকানা বের হয়। কীভাবে: প্রতিটি iteration-এ Beg, End, Mid, A[Mid] টেবিলে দেখান।",
@@ -641,9 +641,9 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৮/৮ বছর (Linked List Insert)",
         question: "(a) When array is better than LL. (b) Insert into LL: beginning, after node, end, sorted list. (c) Overflow & underflow.",
         parts: [
-          { label: "(a)", title: "কখন Array উত্তম?", body: "যখন সাইজ আগে থেকে জানা, ঘন ঘন index দিয়ে random access লাগে (O(1)), মেমোরি খুব সীমিত (no pointer overhead), বা Binary Search করতে হয়।" },
-          { label: "(b)", title: "LL Insertion-এর ৪টি ধাপ", body: "১) Beginning: new->next=head; head=new। ২) After node P: new->next=P->next; P->next=new। ৩) End: tail->next=new; new->next=NULL। ৪) Sorted List: item > p->data থাকা পর্যন্ত prev, p এগিয়ে শেষে prev-এর পরে বসান।" },
-          { label: "(c)", title: "Overflow বনাম Underflow", body: "Overflow: মেমোরি/অ্যারে পূর্ণ থাকা অবস্থায় নতুন ডেটা ঢোকানোর চেষ্টা (malloc returns NULL)। Underflow: খালি স্ট্রাকচার থেকে ডেটা মুছতে/পড়তে চাওয়া (head==NULL বা top==-1)।" }
+          { label: "(a)", title: "When Is an Array Better Than a Linked List?", body: "When size is known in advance, frequent O(1) index access is needed, memory is tight (no pointer overhead), or binary search is required." },
+          { label: "(b)", title: "4 Cases of Insertion into a Linked List", body: "1) Beginning: new->next = head; head = new. 2) After node P: new->next = P->next; P->next = new. 3) End: tail->next = new; new->next = NULL. 4) Sorted list: move prev and p forward while item > p->data, then insert after prev." },
+          { label: "(c)", title: "Overflow vs Underflow", body: "Overflow: trying to insert when memory/array is full (malloc returns NULL). Underflow: trying to delete or read from an empty structure (head == NULL or top == -1)." }
         ],
         guide: {
           kiKenoKivabe: "কী: নতুন নোডকে ঠিক জায়গায় জোড়া দেওয়া। কেন: পয়েন্টারের ক্রম ভুললে পুরো লিস্ট হারিয়ে যায়। কীভাবে: আগে নতুন নোডের next ঠিক করুন, তারপর আগের নোডকে নতুনে পয়েন্ট করুন।",
@@ -658,21 +658,21 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৫/৮ বছর (Huffman Coding)",
         question: "(a) Fixed-length code bits for FDEGAACAAGAAFABAAB. (b) Huffman tree for 'data structure'. (c) Threaded BT advantages/disadvantages.",
         parts: [
-          { label: "(a)", title: "Fixed-Length Bits হিসাব", body: "স্ট্রিং 'FDEGAACAAGAAFABAAB'-এর দৈর্ঘ্য = 18 অক্ষর। ইউনিক অক্ষর 7টি (A,B,C,D,E,F,G)।\nপ্রতি অক্ষরে ন্যূনতম বিট = ⌈log₂ 7⌉ = 3 bits।\nমোট বিট = 18 × 3 = 54 bits।" },
+          { label: "(a)", title: "Fixed-Length Bits Calculation", body: "String 'FDEGAACAAGAAFABAAB' has length = 18 characters and **7 unique characters** (A, B, C, D, E, F, G).\nMinimum bits per character = ⌈log₂ 7⌉ = 3 bits.\nTotal bits = 18 × 3 = **54 bits**." },
           {
             label: "(b)",
-            title: "Huffman Tree for 'data structure' (১৪ অক্ষর, space সহ)",
-            body: "ফ্রিকোয়েন্সি: t:3, a:2, r:2, u:2, d:1, s:1, c:1, e:1, space:1। প্রতিবার সর্বনিম্ন ২টি মার্জ করে prefix-free কোড:",
+            title: "Huffman Tree for 'data structure' (14 chars, including space)",
+            body: "Frequencies: {d:1, a:2, t:3, ' ':1, s:1, r:2, u:2, c:1, e:1}. Repeatedly merge the two lowest frequencies to build prefix-free codes (total **44 bits** vs 14 × 4 = **56 fixed bits**):",
             table: {
-              headers: ["অক্ষর", "Freq", "সর্বনিম্ন দৈর্ঘ্য (Optimal Len)", "Freq × Len"],
+              headers: ["Character", "Freq", "Code Length", "Freq × Len"],
               rows: [
                 ["t", "3", "2 bits", "6"],
-                ["a, r, u", "2 প্রতিটি (মোট 6)", "3 bits প্রতিটি", "18"],
-                ["d, s, c, e, space", "1 প্রতিটি (মোট 5)", "4 bits প্রতিটি", "20"]
+                ["a, r, u", "2 each (6 total)", "3 bits each", "18"],
+                ["d, s, c, e, space", "1 each (5 total)", "4 bits each", "20"]
               ]
             }
           },
-          { label: "(c)", title: "Threaded BT সুবিধা/অসুবিধা", body: "সুবিধা: Stack/Recursion ছাড়াই দ্রুত Inorder, খালি পয়েন্টার সাশ্রয়। অসুবিধা: insert/delete জটিল, extra flag বিট লাগে।" }
+          { label: "(c)", title: "Threaded BT Advantages and Disadvantages", body: "Advantages: fast inorder traversal without stack or recursion; reuses NULL pointers. Disadvantages: harder insert/delete; needs extra flag bits." }
         ],
         guide: {
           kiKenoKivabe: "কী: বেশি আসা অক্ষরে ছোট কোড দিয়ে ডেটা কম্প্রেস করা। কেন: 'data structure'-এ space সহ ৯টি ইউনিক অক্ষর → Fixed-length 4-bit-এ 14×4=56 bits লাগত, Huffman-এ মাত্র 44 bits! কীভাবে: প্রতিবার টেবিলের সবচেয়ে ছোট ২টি যোগ করে ট্রি বানান।",
@@ -687,17 +687,17 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৭/৮ বছর (একই keys ৩ বার রিপিট!)",
         question: "(a) Collision resolution techniques. (b) Chaining hash table size 9, k%9 for 5,29,20,0,27,26,17,18. (c) Linear probing h(k)=k mod 10 MCQ for 12,18,13,2,3,23,5,15.",
         parts: [
-          { label: "(a)", title: "Collision Resolution", body: "Open Hashing (Separate Chaining) এবং Closed Hashing / Open Addressing (Linear, Quadratic, Double Hashing, Plus-3)।" },
+          { label: "(a)", title: "Collision Resolution", body: "Open Hashing (Separate Chaining) and Closed Hashing / Open Addressing (Linear Probing, Quadratic Probing, Double Hashing, Plus-3 Probing)." },
           {
             label: "(b)",
             title: "Chaining (k % 9) — 5, 29, 20, 0, 27, 26, 17, 18",
-            body: "প্রতিটি বাকেট একটি লিংকড লিস্ট রাখে:",
+            body: "Each bucket holds a linked list:",
             table: {
               headers: ["Bucket", "0", "1", "2", "3", "4", "5", "6", "7", "8"],
               rows: [["List", "0→27→18", "—", "29→20", "—", "—", "5", "—", "—", "26→17"]]
             }
           },
-          { label: "(c)", title: "Linear Probing (k mod 10) — 12,18,13,2,3,23,5,15", body: "চূড়ান্ত টেবিল: [0:—, 1:—, 2:12, 3:13, 4:2, 5:3, 6:23, 7:5, 8:18, 9:15]। (15 রাখা হয়েছে স্লট 9-এ, 5 রাখা হয়েছে 7-এ, 23 রাখা হয়েছে 6-এ)।" }
+          { label: "(c)", title: "Linear Probing (k mod 10) — 12, 18, 13, 2, 3, 23, 5, 15", body: "Final table: **[0:—, 1:—, 2:12, 3:13, 4:2, 5:3, 6:23, 7:5, 8:18, 9:15]**. (15 is in slot 9, 5 is in slot 7, and 23 is in slot 6.)" }
         ],
         guide: {
           kiKenoKivabe: "কী: একই ভাগশেষে একাধিক সংখ্যা পড়লে কোথায় রাখব। কেন: ডেটা ওভাররাইট রোধ করতে। কীভাবে: Chaining-এ বাকেটে লিস্ট জোড়া দিন; Linear Probing-এ +1 করে পরের খালি ঘরে বসান।",
@@ -712,13 +712,13 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৮/৮ বছর (Postfix eval 18,6,/... রিপিট!)",
         question: "(a) Stack vs queue. (b) Infix→Prefix & Postfix: (i) A+(B*C/5-(D/E^F)*G)*H (ii) (1/2)*3+4^5+6*7. (c) Postfix eval: 18,6,/,6,2,+,*,12,4,/,-.",
         parts: [
-          { label: "(a)", title: "Stack vs Queue", body: "Stack = LIFO (১ প্রান্ত, Recursion/Undo); Queue = FIFO (২ প্রান্ত, Printer/BFS)।" },
+          { label: "(a)", title: "Stack vs Queue", body: "Stack = LIFO (1 end; used in recursion and undo). Queue = FIFO (2 ends; used in printer queue and BFS)." },
           {
             label: "(b)",
-            title: "Infix → Postfix & Prefix ফলাফল",
-            body: "(i) A + (B*C/5 − (D/E^F)*G)*H:\n• Postfix: A B C * 5 / D E F ^ / G * - H * +\n• Prefix:  + A * - / * B C 5 * / D ^ E F G H\n\n(ii) (1/2)*3 + 4^5 + 6*7:\n• Postfix: 1 2 / 3 * 4 5 ^ + 6 7 * +\n• Prefix:  + + * / 1 2 3 ^ 4 5 * 6 7"
+            title: "Infix → Postfix and Prefix Results",
+            body: "(i) A + (B * C / 5 − (D / E ^ F) * G) * H:\n• Postfix: **A B C * 5 / D E F ^ / G * - H * +**\n• Prefix:  **+ A * - / * B C 5 * / D ^ E F G H**\n\n(ii) (1 / 2) * 3 + 4 ^ 5 + 6 * 7:\n• Postfix: **1 2 / 3 * 4 5 ^ + 6 7 * +**\n• Prefix:  **+ + * / 1 2 3 ^ 4 5 * 6 7**"
           },
-          { label: "(c)", title: "Postfix Eval: 18,6,/,6,2,+,*,12,4,/,-", body: "18/6=3 → [3] | 6+2=8 → [3,8] | 3×8=24 → [24] | 12/4=3 → [24,3] | 24−3 = 21।" }
+          { label: "(c)", title: "Postfix Eval: 18, 6, /, 6, 2, +, *, 12, 4, /, -", body: "18 / 6 = 3 → [3] | 6 + 2 = 8 → [3, 8] | 3 × 8 = 24 → [24] | 12 / 4 = 3 → [24, 3] | 24 − 3 = **21**." }
         ],
         guide: {
           kiKenoKivabe: "কী: অপারেটরকে পেছনে (Postfix) বা সামনে (Prefix) নিয়ে যাওয়া। কেন: অপারেটর অগ্রাধিকারের ঝামেলা ছাড়া দ্রুত মূল্যায়ন। কীভাবে: Prefix করতে স্ট্রিং উল্টে, ব্র্যাকেট বদলে, Postfix করে আবার উল্টে দিন!",
@@ -733,9 +733,9 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৮/৮ বছর (Tree + BST)",
         question: "(a) Siblings, successor, level. (b) Pre/In/Postorder on fig 6. (c) Search '14' & insert '5' in BST fig 6.",
         parts: [
-          { label: "(a)", title: "Tree পরিভাষা", body: "• Siblings: একই parent-এর একাধিক child নোড। • Successor (Inorder): কোনো নোডের right subtree-এর সর্বনিম্ন নোড। • Level: Root থেকে কোনো নোডের দূরত্ব (root level 0 বা 1)।" },
-          { label: "(b)", title: "Traversal পদ্ধতি (মডেল চিত্র ধরে)", body: "Pre: N-L-R | In: L-N-R | Post: L-R-N। (যেমন ট্রির মূল সংখ্যাগুলো BST-তে দিলে Inorder সর্বদা ছোট→বড় ক্রমে আসবে)।" },
-          { label: "(c)", title: "BST Search ‘14’ ও Insert ‘5’ পদ্ধতি", body: "Root থেকে শুরু করে ছোট হলে বামে, বড় হলে ডানে যান। ‘14’ মিললে Found! ‘5’ খালি NULL পজিশনে না পৌঁছানো পর্যন্ত তুলনা করে leaf হিসেবে জোড়া দিন।" }
+          { label: "(a)", title: "Tree Terminology", body: "• Siblings: children that share the same parent.\n• Successor (Inorder): the smallest node in a node's right subtree.\n• Level: distance from the root (root is at level 0 or 1)." },
+          { label: "(b)", title: "Traversal Method (Apply to Given Figure)", body: "Preorder: N–L–R | Inorder: L–N–R | Postorder: L–R–N. (For any BST, Inorder always outputs values in sorted ascending order.)" },
+          { label: "(c)", title: "BST Search '14' and Insert '5' Method", body: "Start at the root: go left if smaller, right if larger. When '14' matches, report Found. For '5', follow comparisons until reaching NULL, then attach 5 as a new leaf." }
         ],
         guide: {
           kiKenoKivabe: "কী: BST-র অবস্থান ও তুলনা নিয়ম। কেন: সার্চিং ও ডিলিশন O(log n)-এ করতে। কীভাবে: ইনসার্ট করার সময় কখনো আগের কোনো নোডের জায়গা বদলাবেন না — সবসময় নতুন leaf হিসেবে বসে!",
@@ -753,7 +753,7 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
           {
             label: "(a)",
             title: "BST Insert: 55, 77, 50, 83, 45, 20",
-            body: "ASCII ডায়াগ্রাম ও Inorder চেক (20,45,50,55,77,83):",
+            body: "Tree diagram and inorder check (20, 45, 50, 55, 77, 83):",
             code: `       55
       /  \\
     50    77
@@ -762,20 +762,20 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
  /
 20`
           },
-          { label: "(b)", title: "Linked Representation of BT", body: "`struct Node { int data; struct Node *left, *right; };` — যেকোনো আকারের ট্রিতে কোনো মেমোরি অপচয় হয় না (skewed tree হলেও)।" },
+          { label: "(b)", title: "Linked Representation of Binary Tree", body: "struct Node { int data; struct Node *left, *right; }; — wastes no array slots even for skewed trees." },
           {
             label: "(c)",
             title: "Max-Heap Build: 88, 56, 95, 84, 56, 48, 90, 19, 12",
             body: "Insert-by-insert sift-up:",
             code: `1. [88]
 2. [88, 56]
-3. [88, 56, 95] -> swap(95,88) -> [95, 56, 88]
-4. [95, 56, 88, 84] -> swap(84,56) -> [95, 84, 88, 56]
+3. [88, 56, 95] -> swap(95, 88) -> [95, 56, 88]
+4. [95, 56, 88, 84] -> swap(84, 56) -> [95, 84, 88, 56]
 5. [95, 84, 88, 56, 56] (OK)
 6. [95, 84, 88, 56, 56, 48] (OK)
-7. [95, 84, 88, 56, 56, 48, 90] -> swap(90,88) -> [95, 84, 90, 56, 56, 48, 88]
+7. [95, 84, 88, 56, 56, 48, 90] -> swap(90, 88) -> [95, 84, 90, 56, 56, 48, 88]
 8. [95, 84, 90, 56, 56, 48, 88, 19] (OK)
-9. [95, 84, 90, 56, 56, 48, 88, 19, 12] (OK) ✅`
+9. [95, 84, 90, 56, 56, 48, 88, 19, 12] (OK)`
           }
         ],
         guide: {
@@ -791,9 +791,9 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৮/৮ বছর (Graph Traversal)",
         question: "(a) Graph traversal ways & STATUS field. (b) Adjacency matrix. (c) DFS path from city E to K with min stops.",
         parts: [
-          { label: "(a)", title: "Traversal ও STATUS ফিল্ড", body: "২টি উপায়: BFS (Queue) এবং DFS (Stack)। ৩টি STATUS মান: 1 (Ready / unvisited), 2 (Waiting / in queue or stack), 3 (Processed / visited & done) — এটি cycle/infinite loop আটকায়।" },
-          { label: "(b)", title: "Adjacency Matrix", body: "n×n বুলিয়ান ম্যাট্রিক্স যেখানে edge থাকলে 1, না থাকলে 0। Sparse গ্রাফে মেমোরি অপচয় বেশি।" },
-          { label: "(c)", title: "City E→K Path (মডেল চিত্র ধরে স্ট্যান্ডার্ড নোট)", body: "সঠিক min-stops (অন্যতম কম সংখ্যক শহর) পাথ নিশ্চিত করতে BFS ব্যবহার করা উচিত, তবে DFS দিলে ব্যাকট্র্যাকিং করে E থেকে K পর্যন্ত সবকটি simple path বের করে সবচেয়ে কম edge-এর পাথটি নির্বাচন করবেন।" }
+          { label: "(a)", title: "Traversal Ways and STATUS Field", body: "Two ways: BFS (Queue) and DFS (Stack). Three STATUS values: 1 (Ready / unvisited), 2 (Waiting / in queue or stack), 3 (Processed / visited and finished). STATUS prevents cycles and infinite loops." },
+          { label: "(b)", title: "Adjacency Matrix", body: "An n × n Boolean matrix with 1 where an edge exists and 0 otherwise. Wastes memory on sparse graphs." },
+          { label: "(c)", title: "City E → K Path (Standard Note)", body: "To guarantee minimum stops (fewest edges), BFS should be used. If DFS is required, use backtracking to list all simple paths from E to K and select the path with the fewest edges." }
         ],
         guide: {
           kiKenoKivabe: "কী: গ্রাফ ভিজিট করার STATUS ট্র্যাকার। কেন: গ্রাফে চক্র (cycle) থাকলে STATUS না রাখলে প্রোগ্রাম অসীম লুপে আটকে যাবে। কীভাবে: 1→2→3 পরিবর্তন ধাপে দেখান।",
@@ -816,17 +816,17 @@ int  qdelete(){ return (front==-1||front>rear) ? -1 : q[front++]; }`
         repeatBadge: "রিপিট: ৩D Address (২০২৩–২৫ আসেনি, ব্যাকআপ)",
         question: "Linear vs nonlinear DS; Binary search 110; 3D Maze(2:6,-4:-1,1:5) base=100, w=4 → Maze[5,-1,4].",
         parts: [
-          { label: "(a)", title: "Linear vs Non-Linear ও Binary Search 110", body: "Linear: Array/LL/Stack/Queue; Non-linear: Tree/Graph। Binary Search: Beg/End/Mid নিয়ে প্রতিবার অর্ধেক বাদ দিন।" },
+          { label: "(a)", title: "Linear vs Non-Linear and Binary Search for 110", body: "Linear: Array, LL, Stack, Queue. Non-linear: Tree, Graph. Binary Search: repeatedly check Mid = ⌊(Beg + End) / 2⌋ and discard half the array each step." },
           {
             label: "(b)",
             title: "3D Array Address Calculation: Maze[5, -1, 4]",
-            body: "Row-Major সূত্র: Base + w × [ ((E₁·L₂ + E₂)·L₃) + E₃ ]",
-            code: `L₁ = 6 − 2 + 1 = 5,   L₂ = (−1) − (−4) + 1 = 4,   L₃ = 5 − 1 + 1 = 5
-E₁ = 5 − 2 = 3,       E₂ = (−1) − (−4) = 3,       E₃ = 4 − 1 = 3
+            body: "Row-Major formula: Base + w × [ ((E₁ · L₂ + E₂) · L₃) + E₃ ]",
+            code: `L1 = 6 - 2 + 1 = 5,     L2 = (-1) - (-4) + 1 = 4,     L3 = 5 - 1 + 1 = 5
+E1 = 5 - 2 = 3,         E2 = (-1) - (-4) = 3,         E3 = 4 - 1 = 3
 
-Row-Major Index = ((3 × 4 + 3) × 5) + 3 = (15 × 5) + 3 = 78
-LOC(Maze[5,-1,4]) = 100 + 4 × 78 = 100 + 312 = 412 ✅
-(Col-Majorও এখানে একই: ((3×4+3)×5)+3 = 78 → 412!)`
+Row-Major Index = ((3 * 4 + 3) * 5) + 3 = (15 * 5) + 3 = 78
+LOC(Maze[5, -1, 4]) = 100 + 4 * 78 = 100 + 312 = 412
+(Column-Major also gives 412: ((3 * 4 + 3) * 5) + 3 = 78 -> 412)`
           }
         ],
         guide: {
@@ -842,16 +842,16 @@ LOC(Maze[5,-1,4]) = 100 + 4 × 78 = 100 + 312 = 412 ✅
         repeatBadge: "রেয়ার টপিক (শুধু ২০২২ ৬০m সেটে ১ বার)",
         question: "Vector in STL; graph program using vector; connected components (or LL vs array & insert in 52.5m set).",
         parts: [
-          { label: "(a)", title: "C++ STL Vector ও Graph Adjacency List", body: "`vector<int>` হলো ডাইনামিক সাইজের অ্যারে (`push_back`, `size`, `O(1)` access)। গ্রাফের জন্য `vector<int> adj[V];` ব্যবহার করলে Sparse গ্রাফে O(V+E) স্পেস লাগে।" },
+          { label: "(a)", title: "C++ STL Vector and Graph Adjacency List", body: "vector<int> is a dynamic array with push_back(), size(), and O(1) access. Using vector<int> adj[V]; stores sparse graphs in O(V + E) space." },
           {
             label: "(b)",
-            title: "Connected Components Count (DFS)",
-            body: "সব নোডের জন্য loop চালিয়ে unvisited পেলে DFS কল ও count বাড়ান:",
+            title: "Count Connected Components Using DFS",
+            body: "Loop through all nodes; whenever a node is unvisited, increment count and start DFS:",
             code: `void dfs(int u) {
     vis[u] = 1;
     for (int v : adj[u]) if (!vis[v]) dfs(v);
 }
-// Main: int comp=0; for(i=1..n) if(!vis[i]){ comp++; dfs(i); }`
+// In main(): int comp = 0; for (i = 1..n) if (!vis[i]) { comp++; dfs(i); }`
           }
         ],
         guide: {
@@ -867,9 +867,9 @@ LOC(Maze[5,-1,4]) = 100 + 4 × 78 = 100 + 312 = 412 ✅
         repeatBadge: "রিপিট: ৮/৮ বছর (Infix→Postfix + Sparse)",
         question: "Sparse matrix 1D location; Infix→Prefix/Postfix (A+(B-C+D)*E/F+G↑H); array vs LL access time.",
         parts: [
-          { label: "(a)", title: "Lower-Triangular Sparse Matrix 1D Formula", body: "Row i এর আগে (1+2+...+(i−1)) = i(i−1)/2 টি উপাদান থাকে। সুতরাং A[i,j] (1-indexed, i≥j) এর 1D অবস্থান = `i(i − 1)/2 + j`। (0-indexed হলে `i(i+1)/2 + j`)।" },
-          { label: "(b)", title: "Infix → Postfix & Prefix: A+(B−C+D)*E/F+G↑H", body: "• Postfix: A B C - D + E * F / + G H ↑ +\n• Prefix:  + + A / * + - B C D E F ↑ G H" },
-          { label: "(c)", title: "Array vs LL Access Time", body: "Array: O(1) (Base + w×(i−LB))। Linked List: O(n) (head থেকে ধাপে ধাপে পয়েন্টার ফলো করতে হয়)।" }
+          { label: "(a)", title: "Lower-Triangular Sparse Matrix 1D Formula", body: "Before row i there are 1 + 2 + ... + (i − 1) = i(i − 1)/2 elements. So the 1D index of A[i, j] (1-indexed, i ≥ j) is **i(i − 1)/2 + j** (0-indexed: i(i + 1)/2 + j)." },
+          { label: "(b)", title: "Infix → Postfix & Prefix: A + (B − C + D) * E / F + G ↑ H", body: "• Postfix: **A B C - D + E * F / + G H ↑ +**\n• Prefix:  **+ + A / * + - B C D E F ↑ G H**" },
+          { label: "(c)", title: "Array vs Linked List Access Time", body: "Array: **O(1)** via Base + w × (i − LB). Linked List: **O(n)** because traversal must follow pointers from head." }
         ],
         guide: {
           kiKenoKivabe: "কী: Sparse Triangular Matrix-এর শূন্য বাদ দিয়ে 1D-তে সাজানো। কেন: অর্ধেক ঘরই ০ তাই ৫০% RAM বাঁচে। কীভাবে: i-তম সারির আগে i(i−1)/2 ঘর যোগ করে j যোগ করুন।",
@@ -886,8 +886,8 @@ LOC(Maze[5,-1,4]) = 100 + 4 × 78 = 100 + 312 = 412 ✅
         parts: [
           {
             label: "(a)",
-            title: "Recursive Delete k-th Node in SLL (C)",
-            body: "Base case: head==NULL হলে return NULL; k==1 হলে এই নোড free করে head->next ফেরত দিন:",
+            title: "Recursive Delete of k-th Node in SLL (C)",
+            body: "Base case: if head == NULL return NULL; if k == 1, free this node and return head->next:",
             code: `struct Node* delK(struct Node *head, int k) {
     if (head == NULL || k < 1) return head;
     if (k == 1) {
@@ -899,7 +899,7 @@ LOC(Maze[5,-1,4]) = 100 + 4 × 78 = 100 + 312 = 412 ✅
     return head;
 }`
           },
-          { label: "(b)", title: "Collision Techniques & Chaining k%9", body: "Collision: Separate Chaining vs Open Addressing (Linear/Quad/Double/Plus-3)।\nChaining m=9 (5,29,20,0,27,26,17,18): Bucket 0:[0→27→18], Bucket 2:[29→20], Bucket 5:[5], Bucket 8:[26→17]; বাকি সব NULL।" }
+          { label: "(b)", title: "Collision Techniques and Chaining (k % 9)", body: "Techniques: Separate Chaining vs Open Addressing (Linear, Quadratic, Double Hashing, Plus-3).\nChaining m = 9 (5, 29, 20, 0, 27, 26, 17, 18): Bucket 0: [0 → 27 → 18], Bucket 2: [29 → 20], Bucket 5: [5], Bucket 8: [26 → 17]; all other buckets are NULL." }
         ],
         guide: {
           kiKenoKivabe: "কী: Recursion দিয়ে k-তম নোড মোছা। কেন: k প্রতি কলে ১ করে কমতে কমতে যখন k==1 হয়, ঠিক তখনই টার্গেট নোডটি সামনে থাকে। কীভাবে: `head->next = delK(head->next, k-1)` এক লাইনেই লিংক জোড়া লেগে যায়।",
@@ -914,8 +914,8 @@ LOC(Maze[5,-1,4]) = 100 + 4 × 78 = 100 + 312 = 412 ✅
         repeatBadge: "রেয়ার (BIT শুধু ২০২২-এ ১ বার; Stack নিয়মিত)",
         question: "Binary Indexed Tree (60m) / Stack array rep & Postfix eval 18,6,/,6,2,+,*,12,4,/,- (52.5m).",
         parts: [
-          { label: "(a)", title: "Binary Indexed Tree (Fenwick Tree)", body: "Array-ভিত্তিক ট্রির মাধ্যমে O(log n) সময়ে Point Update ও Prefix Sum বের করা হয়। মূল বিট ট্রিক: `LSB(i) = i & (-i)`। Update: `i += i & (-i)` (n পর্যন্ত); Query Sum: `i -= i & (-i)` (1 পর্যন্ত)।" },
-          { label: "(b)", title: "Postfix Eval (52.5m সেট)", body: "18/6=3 | 6+2=8 | 3×8=24 | 12/4=3 | 24−3 = 21।" }
+          { label: "(a)", title: "Binary Indexed Tree (Fenwick Tree)", body: "An array-based tree that supports point updates and prefix-sum queries in O(log n) time. Key bit trick: LSB(i) = i & (-i). Update: i += i & (-i) while i ≤ n. Query sum: i -= i & (-i) while i ≥ 1." },
+          { label: "(b)", title: "Postfix Evaluation (52.5m Set)", body: "18 / 6 = 3 | 6 + 2 = 8 | 3 × 8 = 24 | 12 / 4 = 3 | 24 − 3 = **21**." }
         ],
         guide: {
           kiKenoKivabe: "কী: Prefix Sum দ্রুত আপডেট করার স্মার্ট অ্যারে (BIT)। কেন: সাধারণ Prefix Sum-এ ১টি মান বদলালে O(n) লাগে, BIT-তে O(log n)। কীভাবে: শুধু `i += i & -i` এবং `i -= i & -i` দুটো লাইন মনে রাখুন।",
@@ -930,9 +930,9 @@ LOC(Maze[5,-1,4]) = 100 + 4 × 78 = 100 + 312 = 412 ✅
         repeatBadge: "রিপিট: ৬/৮ বছর (Heap টানা ৪ বছর!)",
         question: "CBT 1129 nodes depth; maxheap vs minheap; maxheap 67,29,90,12,34,90,9,12.",
         parts: [
-          { label: "(a)", title: "Depth of CBT (n=1129)", body: "2¹⁰=1024 ≤ 1129 < 2048=2¹¹ ⇒ Depth = ⌊log₂ 1129⌋ + 1 = 10 + 1 = 11।" },
-          { label: "(b)", title: "Max-Heap বনাম Min-Heap", body: "Max-Heap: parent ≥ children (root সর্ববৃহৎ, Heap Sort ascending-এ ব্যবহৃত)। Min-Heap: parent ≤ children (root সর্বনিম্ন, Dijkstra/Prim-এ ব্যবহৃত)।" },
-          { label: "(c)", title: "Max-Heap: 67,29,90,12,34,90,9,12", body: "67→[67] | 29→[67,29] | 90→[90,29,67] | 12→[90,29,67,12] | 34→[90,34,67,12,29] | 90→[90,34,90,12,29,67] | 9→[90,34,90,12,29,67,9] | 12→[90,34,90,12,29,67,9,12] ✅।" }
+          { label: "(a)", title: "Depth of Complete Binary Tree (n = 1129)", body: "2¹⁰ = 1024 ≤ 1129 < 2048 = 2¹¹ ⇒ Depth = ⌊log₂ 1129⌋ + 1 = 10 + 1 = **11**." },
+          { label: "(b)", title: "Max-Heap vs Min-Heap", body: "Max-Heap: parent ≥ children (root is largest; used in ascending Heap Sort). Min-Heap: parent ≤ children (root is smallest; used in Dijkstra and Prim)." },
+          { label: "(c)", title: "Max-Heap: 67, 29, 90, 12, 34, 90, 9, 12", body: "67 → [67] | 29 → [67, 29] | 90 → [90, 29, 67] | 12 → [90, 29, 67, 12] | 34 → [90, 34, 67, 12, 29] | 90 → [90, 34, 90, 12, 29, 67] | 9 → [90, 34, 90, 12, 29, 67, 9] | 12 → **[90, 34, 90, 12, 29, 67, 9, 12]**." }
         ],
         guide: {
           kiKenoKivabe: "কী: 1129 নোডের ট্রির উচ্চতা ও Max-Heap গঠন। কেন: 2024 Q7-এর সাথে প্রায় হুবহু একই সংখ্যা! কীভাবে: `34` বসানোর পর তার parent `29` ছোট হওয়ায় swap হয়।",
@@ -949,8 +949,8 @@ LOC(Maze[5,-1,4]) = 100 + 4 × 78 = 100 + 312 = 412 ✅
         parts: [
           {
             label: "(a)",
-            title: "BST Insert: 40,60,50,33,35,55,11,12",
-            body: "Inorder: 11,12,33,35,40,50,55,60 | Preorder: 40,33,11,12,35,60,50,55 | Postorder: 12,11,35,33,55,50,60,40।",
+            title: "BST Insert: 40, 60, 50, 33, 35, 55, 11, 12",
+            body: "Inorder: **11, 12, 33, 35, 40, 50, 55, 60** | Preorder: **40, 33, 11, 12, 35, 60, 50, 55** | Postorder: **12, 11, 35, 33, 55, 50, 60, 40**.",
             code: `         40
        /    \\
      33      60
@@ -959,7 +959,7 @@ LOC(Maze[5,-1,4]) = 100 + 4 × 78 = 100 + 312 = 412 ✅
     \\        \\
      12       55`
           },
-          { label: "(b)", title: "CBT 10,00,000 (10⁶) নোডের Depth", body: "2¹⁹ = 524,288 ≤ 1,000,000 < 1,048,576 = 2²⁰ ⇒ Depth = ⌊log₂ 10⁶⌋ + 1 = 19 + 1 = 20।" }
+          { label: "(b)", title: "Depth of CBT with 1,000,000 (10⁶) Nodes", body: "2¹⁹ = 524,288 ≤ 1,000,000 < 1,048,576 = 2²⁰ ⇒ Depth = ⌊log₂ 10⁶⌋ + 1 = 19 + 1 = **20**." }
         ],
         guide: {
           kiKenoKivabe: "কী: BST নির্মাণ ও ১০ লক্ষ নোডের উচ্চতা! কেন: মাত্র ২০ ধাপেই ১০ লক্ষ ডেটার মধ্যে খোঁজা সম্ভব — এটাই O(log n)-এর শক্তি! কীভাবে: 2¹⁰ ≈ 10³, তাই 2²⁰ ≈ 10⁶।",
@@ -974,8 +974,8 @@ LOC(Maze[5,-1,4]) = 100 + 4 × 78 = 100 + 312 = 412 ✅
         repeatBadge: "রিপিট: ৮/৮ বছর (Warshall + DFS)",
         question: "Warshall's shortest path matrix; DFS reachable from C; STATUS field significance.",
         parts: [
-          { label: "(a)", title: "Warshall's Shortest Path Recurrence", body: "Q₀ তৈরি করুন (0→∞)। তারপর প্রতিটি k=1..n এর জন্য: `Q_k[i][j] = min(Q_{k−1}[i][j], Q_{k−1}[i][k] + Q_{k−1}[k][j])`। Time: O(n³)।" },
-          { label: "(b)", title: "DFS Reachable & STATUS Field", body: "STATUS: 1=Ready, 2=Waiting (Stack-এ আছে), 3=Processed। এটি না থাকলে একই নোড বারবার ভিজিট হয়ে ইনফিনিট লুপ হতো।" }
+          { label: "(a)", title: "Warshall's Shortest Path Recurrence", body: "Create Q₀ (replace 0 with ∞). Then for each k = 1..n: Q_k[i][j] = min(Q_{k−1}[i][j], Q_{k−1}[i][k] + Q_{k−1}[k][j]). Time complexity: **O(n³)**." },
+          { label: "(b)", title: "DFS Reachable and STATUS Field", body: "STATUS: 1 = Ready, 2 = Waiting (in stack), 3 = Processed. Without STATUS, cycles would cause nodes to be visited forever (infinite loop)." }
         ],
         guide: {
           kiKenoKivabe: "কী: সব জোড়া শহরের সবচেয়ে ছোট রাস্তা বের করা। কেন: সরাসরি রাস্তা না থাকলে বা লম্বা হলে মাঝের শহর k দিয়ে ঘুরপথে ছোট হতে পারে। কীভাবে: প্রতি ধাপে k-তম সারি ও কলাম অপরিবর্তিত থাকে!",
